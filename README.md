@@ -1,5 +1,7 @@
 # Ketchup and Doll Wiki
 
+https://ketchup-and-doll.github.io
+
 遊戲的中英雙語 Wiki。純靜態網頁，沒有伺服器、沒有資料庫、不用裝套件（只要 Node 20 以上）。
 這個資料夾裡沒有遊戲原始碼，只有文字、圖片和從遊戲抓出來的名稱 / 數值。
 
@@ -30,6 +32,6 @@ node serve.mjs     本機看：http://localhost:8090
 ## 上線之後怎麼審批
 
 - 別人只能送 Pull Request，按下合併的人只有庫的擁有者。沒有合併 = 網站不會變。
-- `main` 要設保護規則：一定要走 Pull Request、一定要 `CODEOWNERS` 同意、`check` 要通過。
+- `main` 有保護規則：一定要走 Pull Request、一定要 `CODEOWNERS` 同意、`check` 要通過。組織管理員可以直接推，不用審自己。
 - 合併之後 GitHub 會自己建站發布，大約一兩分鐘。
 - `data/site.json` 的 `repo` 填「帳號/庫名」，每一頁就會出現「編輯這一頁」。
