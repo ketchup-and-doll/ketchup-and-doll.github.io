@@ -1,0 +1,18 @@
+{
+  "0.3.3": { "shots": [["0.3.3-news", "Ketchup NEWS 辦公室", "Ketchup NEWS Office"], ["0.3.3-mattle", "MattleGround：開船躲隕石區", "MattleGround: sailing past a meteor zone"], ["0.3.3-builder", "快速建造器：相鄰的建築會合併", "Quick Builder: neighbouring rooms merge"]],
+    "clips": [["033-mattle", "MattleGround 絕境茄生", "MattleGround"], ["033-office", "Ketchup NEWS 辦公室", "Ketchup NEWS Office"], ["033-chair", "上了油的辦公椅", "An oiled office chair"], ["033-builder", "快速建造器", "Quick Builder"], ["033-tape", "封鎖線", "Barrier tape"], ["033-pot", "鍋釜煮東西", "Cooking in the cauldron"], ["033-balance", "NPC 有真的重心", "NPCs have a real center of gravity"], ["033-bodycam", "頭盔側邊鏡頭", "Helmet side camera"]] },
+  "0.3.2": { "shots": [["0.3.2-firework", "推力開大、黏在人身上的煙火", "A sticky firework with extra thrust"], ["0.3.2-meteor", "用手機叫來隕石雨", "Calling in meteors from the phone"], ["0.3.2-katana", "自由切割", "Free cutting"]],
+    "clips": [["032-circuit", "玩家可以分享的電路裝置", "Circuit contraptions you can share"], ["032-firework", "煙火", "Fireworks"], ["032-mower", "騎乘式除草機", "Riding mower"], ["032-suction", "遙控車吸盤套件", "RC car suction kit"], ["032-roach", "蟑螂", "Roaches"], ["032-worm", "沙蟲", "Sandworm"]] },
+  "0.3.1": {},
+  "0.3.0": { "shots": [["0.3.0-police", "被 K 城警察包圍", "Surrounded by the K Town police"]],
+    "clips": [["030-gta", "Grand Tomato Adventure", "Grand Tomato Adventure"], ["030-heist", "搶劫情境", "The robbery scenario"], ["030-chainsaw", "電鋸", "Chainsaw"], ["030-syringe", "注射槍", "Syringe gun"]] },
+  "0.2.3": {},
+  "0.2.2": { "shots": [["0.2.2-horde", "屍潮下水道", "Horde Sewer"], ["0.2.2-box", "祭壇的抽獎木箱", "The weapon crate at the altar"], ["0.2.2-trench", "戰地的戰壕", "Trenches on the battlefield"]] },
+  "0.2.1": { "shots": [["0.2.1-room", "第一版的多人房間", "The first multiplayer rooms"]] },
+  "0.2.0": {},
+  "0.1.5": {},
+  "0.1.4": {},
+  "0.1.3": {},
+  "0.1.2": { "shots": [["0.1.2-cqb", "CQB 預告圖", "CQB teaser"]] },
+  "0.1.1": { "shots": [["0.1.1-cars", "最早的車：轎車、電動車、機車、公車", "The first vehicles: sedan, electric car, motorcycle and bus"], ["0.1.1-fire", "透視、噴火器、燒起來的停車場", "X-ray, flamethrower and a burning car park"]] }
+}

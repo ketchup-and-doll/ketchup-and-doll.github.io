@@ -1,0 +1,13 @@
+# 有人投稿：試建一次，有壞連結 / 少圖 / 中英文對不上就不會過。只讀，不會發布。
+name: check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node build.mjs

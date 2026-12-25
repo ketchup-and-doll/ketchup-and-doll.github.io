@@ -1,0 +1,6 @@
+{
+  "name": "ketchup-and-doll-wiki",
+  "private": true,
+  "type": "module",
+  "scripts": { "pull": "node tools/pull.mjs", "build": "node build.mjs", "serve": "node serve.mjs" }
+}

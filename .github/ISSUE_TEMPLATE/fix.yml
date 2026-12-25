@@ -1,0 +1,14 @@
+name: 回報錯誤或建議 / Report a mistake or suggest something
+description: 不用會寫程式 / No coding needed
+body:
+  - type: input
+    id: page
+    attributes: { label: 哪一頁 / Which page, placeholder: "/zh/weapons/ak/" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: 哪裡要改 / What should change }
+    validations: { required: true }
+  - type: input
+    id: ver
+    attributes: { label: 遊戲版本 / Game version, placeholder: "0.3.3" }

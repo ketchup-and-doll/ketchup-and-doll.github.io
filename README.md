@@ -1,0 +1,35 @@
+# Ketchup and Doll Wiki
+
+遊戲的中英雙語 Wiki。純靜態網頁，沒有伺服器、沒有資料庫、不用裝套件（只要 Node 20 以上）。
+這個資料夾裡沒有遊戲原始碼，只有文字、圖片和從遊戲抓出來的名稱 / 數值。
+
+```
+node build.mjs     建站（輸出到 site/），順便檢查壞連結、缺圖、中英文有沒有對上
+node serve.mjs     本機看：http://localhost:8090
+```
+
+## 改內容
+
+| 要改什麼 | 改哪裡 |
+|---|---|
+| 地圖、情境、武器、道具、載具、物品、天氣的說明 | `content/zh/*.md`、`content/en/*.md`，每個 `## id` 一段 |
+| 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
+| 版本歷史的圖、短片 | `data/history.json` + `assets/img/history/`、`assets/clips/` |
+| 名稱、武器數值、更新日誌、按鍵 | 不用改，從遊戲抓 |
+
+寫法：`` `Q` `` = 按鍵、`[[weapons/ak]]` = 站內連結、`![說明](places/police.webp)` = 圖片、`::clip 033-mattle` = 短片。
+原始 HTML 會被當成普通文字，圖片只能用這裡面的檔案，所以投稿塞不進程式。
+
+## 遊戲出新版
+
+1. `node tools/pull.mjs`（預設讀隔壁的 `../ketchup_and_doll`，只讀不寫）
+2. `data/history.json` 最上面加新版本，封面放 `assets/img/history/版本.webp`
+3. 新武器 / 新地圖：把 id 加進 `tools/pull.mjs` 開頭的白名單，再到 `content/` 寫說明。沒列到的不會出現（支持者功能、彩蛋、還沒上市的東西就是靠這個擋掉）
+4. `node build.mjs`
+
+## 上線之後怎麼審批
+
+- 別人只能送 Pull Request，按下合併的人只有庫的擁有者。沒有合併 = 網站不會變。
+- `main` 要設保護規則：一定要走 Pull Request、一定要 `CODEOWNERS` 同意、`check` 要通過。
+- 合併之後 GitHub 會自己建站發布，大約一兩分鐘。
+- `data/site.json` 的 `repo` 填「帳號/庫名」，每一頁就會出現「編輯這一頁」。
