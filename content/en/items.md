@@ -2,7 +2,7 @@ Open the "Items" tab in the pause menu and double-click to place something in th
 
 ## pot
 A very heavy iron cauldron, and the best lab equipment in the game. Fill it with water or lava, mix liquids, heat it, cook things.
-- Some mixtures turn into special injections. Finding the recipes is up to you. This wiki will not list them.
+- Some mixtures turn into special injections. The one shared so far is in [[lore/eggs]]. The rest are up to you.
 
 ## jerrycan
 Open the cap and tip it to pour a trail of fuel, then light it.

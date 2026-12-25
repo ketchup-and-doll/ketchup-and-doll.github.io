@@ -16,7 +16,7 @@ The largest map: a one-kilometre island surrounded by sea. There is a harbour to
 - The phone's Map app works in 2D and 3D, and can show floors inside buildings.
 - With "Realistic emergency calls" on, police, fire engines and ambulances drive over from their own stations.
 - If your device is low on memory, turn on "Fog Town mode".
-- There are quite a few urban legends here. No spoilers on this wiki.
+- There are quite a few urban legends here. The ones already found are in [[lore/eggs]].
 
 ## drtc
 The ragdoll research centre: an island ringed by mountains, built for crashing things.
