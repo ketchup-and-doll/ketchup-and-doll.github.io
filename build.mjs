@@ -148,6 +148,7 @@ const video = (n, R, cap) => `<figure class="clip"><video src="${R}assets/clips/
 const VER = Date.now().toString(36);
 /** at = 這一頁在語言底下的路徑（'' = 首頁、'maps/ktown/'…）*/
 function page({ l, at, sec = '', title, desc = '', body, home = false, up = '' }) {
+  const B = body('../'.repeat(at.split('/').filter(Boolean).length + 1)), og = (!home && B.match(/<img src="[./]*assets\/img\/((?:maps|weapons|vehicles|items|places|history|weather)\/[\w./-]+)"/)?.[1]) || 'history/' + G.version + '.webp';   // 分享時的預覽圖 = 這一頁第一張照片
   const u = UI[l], R = '../'.repeat(at.split('/').filter(Boolean).length + 1), o = l === 'zh' ? 'en' : 'zh';
   const full = home ? u.wiki : `${title} | ${u.wiki}`;
   const nav = home ? '' : `<header class="u-nav" id="nav">
@@ -172,18 +173,28 @@ ${SECS.map((s, i) => `<a class="u-nb${s === sec ? ' on' : ''}" href="${R}${l}/${
 <meta name="description" content="${esc(desc.slice(0, 150))}">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="${R}assets/img/ui/icon.png">
-<link rel="alternate" hreflang="${UI[o].html}" href="${R}${o}/${at}">
+<link rel="canonical" href="${SITE.url}${l}/${at}">
+${LANGS.map((x) => `<link rel="alternate" hreflang="${UI[x].html}" href="${SITE.url}${x}/${at}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${SITE.url}en/${at}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(u.wiki)}">
+<meta property="og:title" content="${esc(home ? full : title)}">
+<meta property="og:description" content="${esc(desc.slice(0, 150))}">
+<meta property="og:url" content="${SITE.url}${l}/${at}">
+<meta property="og:image" content="${SITE.url}assets/img/${og}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${R}assets/style.css?${VER}">
 <script src="${R}assets/app.js?${VER}" defer></script>
 </head>
 <body class="${home ? 'home' : 'in'}">
-${home ? '' : `<a class="skip" href="#main">${u.skip}</a>`}${nav}${body(R)}
+${home ? '' : `<a class="skip" href="#main">${u.skip}</a>`}${nav}${B}
 </body>
 </html>
 `;
 }
 const write = (f, s) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
-const put = (o) => { write(`${o.l}/${o.at}index.html`, page(o)); };
+const urls = [];   // sitemap 用
+const put = (o) => { urls.push(o.at); write(`${o.l}/${o.at}index.html`, page(o)); };
 const editUrl = (f) => (SITE.repo ? `https://github.com/${SITE.repo}/edit/main/${f}` : '');
 const foot = (l) => `<footer><p>${esc(UI[l].from.replace('{v}', G.version))}</p><p>${esc(UI[l].gore)}</p></footer>`;
 
@@ -343,12 +354,16 @@ ${foot(l)}</main>`,
 write('index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ketchup and Doll Wiki</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>var s=null;try{s=localStorage.getItem('kdw.l')}catch(e){}location.replace((s==='zh'||s==='en'?s:/^zh/i.test(navigator.language)?'zh':'en')+'/')</script><meta http-equiv="refresh" content="2;url=en/"><style>body{background:#0a0a0b;color:#f2f2f2;font:15px monospace;padding:24px}a{color:inherit}</style></head><body><a href="zh/">中文</a> / <a href="en/">English</a></body></html>`);
 write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#0a0a0b;color:#f2f2f2;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:24px}a{color:inherit}</style></head><body><h1>404</h1><p>這一頁不存在。 / This page does not exist.</p><script>var p=location.pathname.match(/^(.*?)\\/(zh|en)\\//);document.write('<a href="'+(p?p[1]:'')+'/">Ketchup and Doll Wiki</a>')</script></body></html>`);
 write('.nojekyll', '');
+// 給搜尋引擎：網站地圖（每頁中英兩個版本互相對應）、robots；root/ 裡的檔案原封不動放到網站根目錄（Google 的擁有權驗證檔）
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...new Set(urls)].flatMap((at) => LANGS.map((l) => `<url><loc>${SITE.url}${l}/${at}</loc>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${UI[x].html}" href="${SITE.url}${x}/${at}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}sitemap.xml\n`);
+fs.cpSync(path.join(HERE, 'root'), OUT, { recursive: true, filter: (f) => !path.basename(f).startsWith('.') });
 fs.cpSync(path.join(HERE, 'assets'), path.join(OUT, 'assets'), { recursive: true, filter: (f) => !path.basename(f).startsWith('.') });
 
 // ── 檢查 ──────────────────────────────────────────────────
 const files = fs.readdirSync(OUT, { recursive: true }).map(String), set = new Set(files.map((f) => path.join(OUT, f)));
 let links = 0;
-for (const f of files.filter((x) => x.endsWith('.html') && x !== '404.html')) {
+for (const f of files.filter((x) => x.endsWith('.html') && x !== '404.html' && !/^google/.test(x))) {
   const s = fs.readFileSync(path.join(OUT, f), 'utf8');
   for (const [, u] of s.matchAll(/(?:href|src|poster)="([^"#]+)"/g)) {
     if (/^https?:/.test(u)) continue;
