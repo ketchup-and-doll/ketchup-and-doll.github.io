@@ -15,6 +15,8 @@ node serve.mjs     本機看：http://localhost:8090
 | 要改什麼 | 改哪裡 |
 |---|---|
 | 地圖、情境、武器、道具、載具、物品、天氣的說明 | `content/zh/*.md`、`content/en/*.md`，每個 `## id` 一段 |
+| 配件 | `content/zh/attachments.md`、`content/en/attachments.md`，照片在 `assets/img/attachments/`（`id-old.webp` = 以前的樣子）。效果的數字由 `tools/pull.mjs` 從遊戲算，哪一版加入寫在 `build.mjs` 的 `SINCE` |
+| Tier list | 不用改，照上面的條目自動產生。哪幾區可以排：`build.mjs` 的 `TIERS`；互動在 `assets/tier.js`，排名只存在看的人的瀏覽器裡 |
 | 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
 | 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`）|
 | 槍的圖表 | `tools/charts.mjs`（數字由 `tools/pull.mjs` 從遊戲抓，不用手改）|
@@ -28,7 +30,7 @@ node serve.mjs     本機看：http://localhost:8090
 ## 遊戲出新版
 
 1. `node tools/pull.mjs`（預設讀隔壁的 `../ketchup_and_doll`，只讀不寫）
-2. `data/history.json` 最上面加新版本，封面放 `assets/img/history/版本.webp`
+2. `data/history.json` 最上面加新版本，封面放 `assets/img/history/版本.webp`（沒有更新日誌的舊版可以用 `note` 寫一段介紹，`top` = 橫幅從圖片最上面開始切）
 3. 新武器 / 新地圖：把 id 加進 `tools/pull.mjs` 開頭的白名單，再到 `content/` 寫說明。沒列到的不會出現（支持者功能、彩蛋、還沒上市的東西就是靠這個擋掉）
 4. `node build.mjs`
 

@@ -97,6 +97,27 @@ for (const [cat, G] of Object.entries(WHEEL)) for (const [grp, L] of Object.entr
 }
 const ATT = {};
 for (const w of weapons) for (const L of Object.values(w.att || {})) for (const k of L) ATT[k] ??= { name: T('mods.' + k), desc: T('mods.d.' + k) };
+/**
+ * 每個配件實際改了什麼：直接跑遊戲的 overrides()（attachments.js），跟原廠的數字比。用第一把裝得上的槍來算
+ *   r = 變成幾倍、a = 多幾秒、set = 直接換成多少、cap = 每把槍的彈匣變成幾發、guns = 哪些槍裝得上
+ */
+const OVER = (() => { const s = read('src/weapons/attachments.js'), a = s.indexOf('function overrides('), b = s.indexOf('\n}\n', a); if (a < 0 || b < 0) throw new Error('attachments.js 裡找不到 overrides'); return new Function(`const bulletOver = () => {}; ${s.slice(a, b + 2)}; return overrides;`)(); })();
+for (const [k, A] of Object.entries(ATT)) {
+  const on = weapons.flatMap((w) => Object.entries(w.att || {}).filter(([, L]) => L.includes(k)).map(([slot]) => [w.id, slot]));
+  A.slot = on[0][1]; A.guns = on.map((x) => x[0]);
+  const B = GUNS[A.guns[0]], o = OVER(A.guns[0], { [A.slot]: k }, B), r = {}, set = {};
+  for (const p of ['loud', 'recoilKickUp', 'recoilKickSide', 'spreadAds', 'spreadPerShot', 'pelletSpread', 'muzzleVelocity', 'penetrationCm']) {
+    if (o[p] === undefined) continue;
+    const f = +(o[p] / (B[p] ?? 1)).toFixed(3);
+    // 彈種的初速 / 穿透差太多（橡膠球、豆袋）：寫實際的數字比較好懂；單發的散佈跟鹿彈比沒有意義
+    if (p === 'pelletSpread' && o.pellets === 1) continue;
+    if ((p === 'muzzleVelocity' || p === 'penetrationCm') && f < 0.9) set[p] = o[p]; else if (f !== 1) r[p] = f;
+  }
+  if (o.pellets) set.pellets = o.pellets;
+  if (o.maxRange) set.maxRange = o.maxRange;
+  A.eff = { r, set, a: Object.fromEntries(['adsTime', 'reloadTime'].filter((p) => o[p] !== undefined && B[p] !== undefined).map((p) => [p, +(o[p] - B[p]).toFixed(2)])) };
+  if (o.magSize) A.eff.cap = Object.fromEntries(on.map(([g, slot]) => [g, OVER(g, { [slot]: k }, GUNS[g]).magSize]));
+}
 
 const old = fs.existsSync(path.join(HERE, 'data/shape.json')) ? JSON.parse(fs.readFileSync(path.join(HERE, 'data/shape.json'), 'utf8')) : { items: {}, veh: {} };
 const out = {

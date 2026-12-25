@@ -1,5 +1,5 @@
 /**
- * Wiki 的互動：選單、篩選、互動地圖、首頁輪播、目錄、搜尋（/）、武器輪盤（按住 Q）、看大圖、圖表
+ * Wiki 的互動：選單、篩選、互動地圖、首頁輪播、目錄、搜尋（/）、武器輪盤（按住 Q）、看大圖、圖表、Tier list 的小視窗
  * ---------------------------------------------------------------
  * 沒有這支程式網站照樣能看（全部都是一般的連結和文字），這裡只加上方便的東西。
  */
@@ -340,6 +340,36 @@ for (const w of $$('[data-tgt]')) {
   sl.addEventListener('input', draw);
   for (const b of $$('[data-m]', w)) b.addEventListener('click', () => { mode = b.dataset.m; for (const x of $$('[data-m]', w)) x.classList.toggle('on', x === b); draw(); });
   draw();
+}
+
+// ── Tier list：記住排好的（每一區一份）、逛的時候下面那一小塊 ────
+const ranks = {
+  get(s) { try { return JSON.parse(localStorage.getItem(`kdw.t.${s}`)) || { r: {} }; } catch { return { r: {} }; } },
+  set(s, v) { try { localStorage.setItem(`kdw.t.${s}`, JSON.stringify(v)); } catch { /* 無痕模式 */ } },
+};
+const tp = $('[data-tp]');
+let quiet = false;
+try { quiet = sessionStorage.getItem('kdw.tp') === '0'; } catch { /* 無痕模式 */ }
+if (tp && !quiet) {
+  const s = tp.dataset.tp, id = tp.dataset.id, B = $$('.gb button', tp);
+  const paint = () => {
+    const R = ranks.get(s).r || {};
+    $('[data-n]', tp).textContent = `${Object.values(R).flat().length} / ${tp.dataset.c}`;
+    for (const b of B) { const on = !!R[b.dataset.r]?.includes(id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+  };
+  for (const b of B) b.addEventListener('click', () => {
+    const v = ranks.get(s), R = v.r ||= {}, was = R[b.dataset.r]?.includes(id);
+    for (const k of Object.keys(R)) R[k] = R[k].filter((x) => x !== id);
+    if (!was) (R[b.dataset.r] ||= []).push(id);   // 再按一次同一級 = 拿掉
+    ranks.set(s, v);
+    paint();
+  });
+  const far = () => { if (scrollY > 240) up(); };
+  const up = () => { clearTimeout(tm); removeEventListener('scroll', far); if (tp.hidden) { paint(); tp.hidden = false; D.body.classList.add('tpon'); } };
+  const tm = setTimeout(up, 2500);   // 開始往下看，或停了一下才出現
+  addEventListener('scroll', far, { passive: true });
+  $('.x', tp).addEventListener('click', () => { tp.hidden = true; D.body.classList.remove('tpon'); try { sessionStorage.setItem('kdw.tp', '0'); } catch { /* 無痕模式 */ } });
+  addEventListener('pageshow', paint);   // 從排名頁按上一頁回來
 }
 
 // ── 鍵盤 ──────────────────────────────────────────────────

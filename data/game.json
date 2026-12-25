@@ -2280,7 +2280,35 @@
    "desc": [
     "原廠槍口。",
     "Factory muzzle."
-   ]
+   ],
+   "slot": "muzzle",
+   "guns": [
+    "pistol",
+    "pistol",
+    "revolver",
+    "uzi",
+    "uzi",
+    "mp5",
+    "mp5",
+    "ak",
+    "ak",
+    "ak",
+    "ar",
+    "ar",
+    "ar",
+    "barrett",
+    "vss",
+    "shotgun",
+    "shotgun",
+    "aa12",
+    "aa12",
+    "musket"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "suppressor": {
    "name": [
@@ -2290,7 +2318,29 @@
    "desc": [
     "聲音小很多、沒有槍口火光，NPC 比較聽不到。",
     "Much quieter, no muzzle flash. NPCs hear less."
-   ]
+   ],
+   "slot": "muzzle",
+   "guns": [
+    "pistol",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "barrett",
+    "shotgun",
+    "aa12"
+   ],
+   "eff": {
+    "r": {
+     "loud": 0.3,
+     "recoilKickUp": 0.9,
+     "muzzleVelocity": 1.03
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.03
+    }
+   }
   },
   "comp": {
    "name": [
@@ -2300,7 +2350,25 @@
    "desc": [
     "槍口上揚較小，聲音稍大。",
     "Less muzzle climb, a little louder."
-   ]
+   ],
+   "slot": "muzzle",
+   "guns": [
+    "pistol",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {
+     "loud": 1.1,
+     "recoilKickUp": 0.68,
+     "recoilKickSide": 0.6,
+     "spreadPerShot": 0.8
+    },
+    "set": {},
+    "a": {}
+   }
   },
   "iron": {
    "name": [
@@ -2310,7 +2378,21 @@
    "desc": [
     "原廠瞄具。",
     "Factory sights."
-   ]
+   ],
+   "slot": "optic",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "reddot": {
    "name": [
@@ -2320,7 +2402,25 @@
    "desc": [
     "無視差紅點，瞄準稍微更穩。",
     "Parallax-free dot, slightly tighter aim."
-   ]
+   ],
+   "slot": "optic",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {
+     "spreadAds": 0.85
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.02
+    }
+   }
   },
   "light": {
    "name": [
@@ -2330,7 +2430,24 @@
    "desc": [
     "戰術手電筒，按 I 開 / 關。暗的地方開著燈，敵人也看得到你在哪。",
     "Tactical flashlight. Press I to switch it on / off. In the dark, a lit light gives your position away."
-   ]
+   ],
+   "slot": "under",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "vss",
+    "shotgun",
+    "aa12"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "laser": {
    "name": [
@@ -2340,7 +2457,24 @@
    "desc": [
     "雷射指示器。短按 I 開 / 關，長按 I 換顏色（紅 / 綠 / 藍）。",
     "Laser sight. Tap I to switch it on / off, hold I to change colour (red / green / blue)."
-   ]
+   ],
+   "slot": "under",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "vss",
+    "shotgun",
+    "aa12"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "fmj": {
    "name": [
@@ -2350,7 +2484,22 @@
    "desc": [
     "原廠彈藥。",
     "Factory ammunition."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "barrett"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "ap": {
    "name": [
@@ -2360,7 +2509,25 @@
    "desc": [
     "硬芯彈頭：打得穿防彈背心和掩體。彈殼上有一圈紅色標記。",
     "Hardened core: goes through armor and cover. Red band on the case."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "pistol",
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "barrett"
+   ],
+   "eff": {
+    "r": {
+     "muzzleVelocity": 1.06,
+     "penetrationCm": 1.7
+    },
+    "set": {},
+    "a": {}
+   }
   },
   "pepper": {
    "name": [
@@ -2370,7 +2537,29 @@
    "desc": [
     "低致命。辣椒粉彈：很痛、睜不開眼、打得倒人、可以把武器打掉。沒有彈殼。",
     "Less lethal. OC powder ball: stings, blinds, knocks down, can knock the weapon away. No casing."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "pistol",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar",
+    "barrett"
+   ],
+   "eff": {
+    "r": {
+     "loud": 0.3,
+     "recoilKickUp": 0.3,
+     "recoilKickSide": 0.4
+    },
+    "set": {
+     "muzzleVelocity": 90,
+     "penetrationCm": 1,
+     "maxRange": 70
+    },
+    "a": {}
+   }
   },
   "holo": {
    "name": [
@@ -2380,7 +2569,24 @@
    "desc": [
     "大視窗、圓圈準心。",
     "Wide window with a ring reticle."
-   ]
+   ],
+   "slot": "optic",
+   "guns": [
+    "revolver",
+    "uzi",
+    "mp5",
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {
+     "spreadAds": 0.8
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.03
+    }
+   }
   },
   "std": {
    "name": [
@@ -2390,7 +2596,22 @@
    "desc": [
     "原廠容量。",
     "Factory capacity."
-   ]
+   ],
+   "slot": "mag",
+   "guns": [
+    "mp5",
+    "ak",
+    "ar",
+    "barrett",
+    "vss",
+    "shotgun",
+    "aa12"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "ext": {
    "name": [
@@ -2400,7 +2621,32 @@
    "desc": [
     "容量更大，操作稍慢。",
     "More rounds, slightly slower handling."
-   ]
+   ],
+   "slot": "mag",
+   "guns": [
+    "mp5",
+    "ak",
+    "ar",
+    "barrett",
+    "vss",
+    "shotgun"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {
+     "adsTime": 0.02,
+     "reloadTime": 0.25
+    },
+    "cap": {
+     "mp5": 40,
+     "ak": 45,
+     "ar": 45,
+     "barrett": 15,
+     "vss": 20,
+     "shotgun": 8
+    }
+   }
   },
   "prism": {
    "name": [
@@ -2410,7 +2656,21 @@
    "desc": [
     "開鏡時 2~4 倍放大（瞄準時滾輪調整），舉槍較慢。",
     "2x to 4x magnification when aiming (mouse wheel while aiming). Slower to raise."
-   ]
+   ],
+   "slot": "optic",
+   "guns": [
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {
+     "spreadAds": 0.6
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.07
+    }
+   }
   },
   "gl": {
    "name": [
@@ -2420,7 +2680,22 @@
    "desc": [
     "40mm 單發。短按 K 切換步槍 / 榴彈，R 裝填，榴彈模式長按 K 換彈種：高爆 / 閃光 / 自訂。引信要飛 7m 左右才會解除保險：太近打出去不會爆，只會像一記很重的鈍器砸過去。",
     "40 mm, single shot. Tap K to switch between rifle and launcher, R reloads it, hold K (launcher mode) changes ammo: HE / flash / custom. The fuze arms after about 7 m: closer than that the round does not explode, it just hits like a heavy club."
-   ]
+   ],
+   "slot": "under",
+   "guns": [
+    "ak",
+    "ar"
+   ],
+   "eff": {
+    "r": {
+     "recoilKickUp": 0.88,
+     "recoilKickSide": 0.9
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.06
+    }
+   }
   },
   "drum": {
    "name": [
@@ -2430,7 +2705,26 @@
    "desc": [
     "容量很大，換彈慢、很重。",
     "Huge capacity, slow reload, heavy."
-   ]
+   ],
+   "slot": "mag",
+   "guns": [
+    "ak",
+    "ar",
+    "aa12"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {
+     "adsTime": 0.08,
+     "reloadTime": 0.9
+    },
+    "cap": {
+     "ak": 75,
+     "ar": 75,
+     "aa12": 35
+    }
+   }
   },
   "choke": {
    "name": [
@@ -2440,7 +2734,19 @@
    "desc": [
     "彈丸散佈較集中。",
     "Tighter pellet pattern."
-   ]
+   ],
+   "slot": "muzzle",
+   "guns": [
+    "shotgun",
+    "aa12"
+   ],
+   "eff": {
+    "r": {
+     "pelletSpread": 0.55
+    },
+    "set": {},
+    "a": {}
+   }
   },
   "12ga": {
    "name": [
@@ -2450,7 +2756,18 @@
    "desc": [
     "九顆大彈丸，近距離威力極大。",
     "Nine heavy pellets. Brutal up close."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "shotgun",
+    "sawnoff",
+    "aa12"
+   ],
+   "eff": {
+    "r": {},
+    "set": {},
+    "a": {}
+   }
   },
   "20ga": {
    "name": [
@@ -2460,7 +2777,25 @@
    "desc": [
     "二十顆小彈丸：散得比較開、打得比較淺。",
     "Twenty smaller pellets: wider, shallower."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "shotgun",
+    "sawnoff",
+    "aa12"
+   ],
+   "eff": {
+    "r": {
+     "loud": 0.9,
+     "recoilKickUp": 0.75,
+     "pelletSpread": 1.15
+    },
+    "set": {
+     "penetrationCm": 24,
+     "pellets": 20
+    },
+    "a": {}
+   }
   },
   "bean": {
    "name": [
@@ -2470,7 +2805,26 @@
    "desc": [
     "低致命。打倒、打暈、打痛、可以把武器打掉，打得破門窗玻璃。",
     "Less lethal. Knocks down, stuns, hurts, can knock the weapon away, smashes through glass."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "shotgun",
+    "sawnoff",
+    "aa12"
+   ],
+   "eff": {
+    "r": {
+     "loud": 0.75,
+     "recoilKickUp": 0.7
+    },
+    "set": {
+     "muzzleVelocity": 85,
+     "penetrationCm": 2,
+     "pellets": 1,
+     "maxRange": 90
+    },
+    "a": {}
+   }
   },
   "dragon": {
    "name": [
@@ -2480,7 +2834,26 @@
    "desc": [
     "燃燒的鎂顆粒，打到人或東西會燒起來。射程短。",
     "Burning magnesium pellets. Sets people and surfaces on fire. Short range."
-   ]
+   ],
+   "slot": "ammo",
+   "guns": [
+    "shotgun",
+    "sawnoff",
+    "aa12"
+   ],
+   "eff": {
+    "r": {
+     "recoilKickUp": 0.8,
+     "pelletSpread": 2.4
+    },
+    "set": {
+     "muzzleVelocity": 320,
+     "penetrationCm": 5,
+     "pellets": 14,
+     "maxRange": 45
+    },
+    "a": {}
+   }
   },
   "bayonet": {
    "name": [
@@ -2490,7 +2863,20 @@
    "desc": [
     "插座式刺刀。沒子彈時左鍵 = 刺，只能按 R 裝填。舉槍稍慢。",
     "Socket bayonet. Empty: LMB stabs, only R reloads. A bit slower to raise."
-   ]
+   ],
+   "slot": "muzzle",
+   "guns": [
+    "musket"
+   ],
+   "eff": {
+    "r": {
+     "recoilKickUp": 0.92
+    },
+    "set": {},
+    "a": {
+     "adsTime": 0.06
+    }
+   }
   }
  },
  "slots": {
