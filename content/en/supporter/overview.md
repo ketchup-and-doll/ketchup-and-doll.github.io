@@ -13,6 +13,7 @@ The game is free. Every weapon, map and scenario costs nothing. The supporter ve
 | Custom phone wallpaper, Do Not Disturb | No | Yes |
 | DollKiiMon save slots | 1 | 3 |
 | Shop type in the heist | Random | You choose |
+| All NPCs severely depressed | No | Can be turned on |
 | Multiplayer rooms | Public | Can have a 6-digit password |
 | Sharing music with the room | No | Yes |
 | Text on Discord shares | 50 characters | 150 characters |

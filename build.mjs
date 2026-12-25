@@ -312,7 +312,7 @@ const editUrl = (f) => (SITE.repo ? `https://github.com/${SITE.repo}/edit/main/$
 const foot = (l, R) => { const u = UI[l]; return `<footer class="bot"><div class="wrap">
 <div><b>${u.wiki}</b><p>${esc(u.from.replace('{v}', G.version))}</p><p>${esc(u.gore)}</p></div>
 <nav aria-label="${u.wiki2}">${SECS.map((s) => `<a href="${R}${l}/${s}/">${u[s]}</a>`).join('')}</nav>
-<nav aria-label="${u.game}"><a href="${esc(SITE.play)}" rel="noopener">${u.play}</a><a href="${esc(SITE.discord)}" rel="noopener">Discord</a>${SITE.repo ? `<a href="https://github.com/${SITE.repo}" rel="noopener">GitHub</a>` : ''}<a href="${R}${l}/contribute/">${u.contribute}</a></nav>
+<nav aria-label="${u.game}"><a href="${esc(SITE.play)}" rel="noopener">${u.play}</a><a href="${esc(SITE.discord)}" rel="noopener">Discord</a><a href="${esc(SITE.youtube)}" rel="noopener">YouTube</a><a href="${R}${l}/contribute/">${u.contribute}</a></nav>
 </div></footer>`; };
 const crumb = (l, R, sec, here) => `<nav class="crumb"><a href="${R}${l}/">${UI[l].home}</a>${sec ? `<a href="${R}${l}/${sec}/">${NAV[l][sec]}</a>` : ''}<span>${esc(here)}</span></nav>`;
 /** 一張卡片（點一下就進去）*/
