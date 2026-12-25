@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { md, split, esc } from './tools/md.mjs';
+import { gunCharts, compare, chartTitle, compareTitle } from './tools/charts.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'site');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8'));
@@ -19,34 +20,37 @@ const has = (f) => fs.existsSync(path.join(HERE, 'assets', f));
 // ── 介面文字 ──────────────────────────────────────────────
 const UI = {
   zh: {
-    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', controls: '操作', history: '版本歷史',
+    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', lore: '世界觀', controls: '操作', history: '版本歷史',
     contribute: '投稿與修正', home: '主選單', menu: '選單', close: '關閉', search: '搜尋', wheel: '武器輪盤', hold: '按住 Q', other: 'English', open: '開啟頁面', edit: '編輯這一頁', next: '下一個', prev: '上一個', none: '找不到。換個字試試。', hint: '輸入名稱，Enter 開啟',
     mag: '彈匣', rpm: '射速', rpmU: '發 / 分', mode: '擊發', auto: '全自動', semi: '半自動', reload: '換彈', sec: '秒', perShell: '秒 / 發', v: '初速', vU: '公尺 / 秒', pen: '穿透', penU: '公分', pellets: '彈丸', rounds: '發', kick: '每發槍口上揚', ads: '舉槍瞄準',
     weight: '重量', material: '材質', hit: '重擊', cut: '開槍 / 刀割', fire: '遇火', people: '對人', cars: '對車', none1: '沒反應', stats: '數值', kinds: '種類', att: '可用配件', kits: '套件', gear: '車頭設備', wheels: '輪框', drive: '駕駛操作', same: '更多', combos: '互相影響', combosT: '兩種極端天氣同時發生時，會互相影響：',
     main: '一般操作', notes: '更新日誌', shots: '當時的畫面', clips: '短片', noNotes: '這一版沒有留下更新日誌，只有當時的圖。', cover: '封面', latest: '目前版本', gore: '遊戲內容包含大量血腥與暴力。', from: '數值取自遊戲 {v}，依改裝、距離和命中部位會有差異。', kg: '公斤', t: '公噸', skip: '跳到內容', pick: '選一個', part: '元件', does: '作用', key: '按鍵', act: '動作', wclick: '再點一次開啟', back: '返回',
   },
   en: {
-    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', controls: 'Controls', history: 'Version history',
+    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', lore: 'Lore', controls: 'Controls', history: 'Version history',
     contribute: 'Contribute', home: 'Main menu', menu: 'Menu', close: 'Close', search: 'Search', wheel: 'Weapon wheel', hold: 'Hold Q', other: '中文', open: 'Open page', edit: 'Edit this page', next: 'Next', prev: 'Previous', none: 'Nothing found. Try another word.', hint: 'Type a name, Enter to open',
     mag: 'Magazine', rpm: 'Fire rate', rpmU: 'rpm', mode: 'Action', auto: 'Automatic', semi: 'Semi-auto', reload: 'Reload', sec: 's', perShell: 's / shell', v: 'Velocity', vU: 'm/s', pen: 'Penetration', penU: 'cm', pellets: 'Pellets', rounds: 'rounds', kick: 'Muzzle rise per shot', ads: 'Aim time',
     weight: 'Weight', material: 'Material', hit: 'Hit hard', cut: 'Shot or cut', fire: 'In fire', people: 'On people', cars: 'On cars', none1: 'Nothing', stats: 'Stats', kinds: 'Types', att: 'Attachments', kits: 'Kits', gear: 'Front gear', wheels: 'Wheels', drive: 'Driving', same: 'More', combos: 'Combinations', combosT: 'Two kinds of extreme weather at once affect each other:',
     main: 'Basics', notes: 'Changelog', shots: 'From the time', clips: 'Clips', noNotes: 'No changelog survives from this version, only pictures.', cover: 'Cover', latest: 'Current version', gore: 'The game contains a lot of blood and violence.', from: 'Numbers are from game version {v}. Attachments, distance and where you hit all change the result.', kg: 'kg', t: 't', skip: 'Skip to content', pick: 'Choose', part: 'Part', does: 'What it does', key: 'Key', act: 'Action', wclick: 'Tap again to open', back: 'Back',
   },
 };
-const SECS = ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather', 'guide', 'controls', 'history'];
+const SECS = ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'controls', 'history'];   // 前十個有數字鍵（app.js 同一張）
 /** 玩法頁的順序跟縮圖 */
-const GUIDES = { start: 'maps/lab', body: 'places/xray', firstaid: 'weapons/aed', survival: 'places/police', multiplayer: 'history/0.2.1-room', phone: 'places/phone', circuit: 'clips/032-circuit', mods: 'maps/dklab', account: 'places/people' };
+const GUIDES = { start: 'maps/lab', body: 'places/xray', firstaid: 'weapons/aed', survival: 'places/police', multiplayer: 'history/0.2.1-room', phone: 'places/phone', circuit: 'clips/032-circuit', mods: 'maps/dklab', account: 'places/people', ballistics: 'maps/range' };
+/** 世界觀頁（同玩法頁：content/<語言>/lore/<id>.md）*/
+const LORE = { uma: 'lore/camp', news: 'lore/tower', offshore: 'lore/ship', hospital: 'lore/well', stores: 'maps/heist', eggs: 'maps/ktown' };
+const DOCS = { guide: GUIDES, lore: LORE };
 
 // ── 內容 ──────────────────────────────────────────────────
 const content = {};
 for (const l of LANGS) {
-  content[l] = { guide: {} };
+  content[l] = { guide: {}, lore: {} };
   for (const s of ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather']) content[l][s] = split(fs.readFileSync(path.join(HERE, `content/${l}/${s}.md`), 'utf8'));
-  for (const g of Object.keys(GUIDES)) {
-    const s = fs.readFileSync(path.join(HERE, `content/${l}/guide/${g}.md`), 'utf8'), m = s.match(/^# (.+)\n([\s\S]*)/);
-    if (!m) throw new Error(`content/${l}/guide/${g}.md 第一行要是「# 標題」`);
+  for (const k of Object.keys(DOCS)) for (const g of Object.keys(DOCS[k])) {
+    const s = fs.readFileSync(path.join(HERE, `content/${l}/${k}/${g}.md`), 'utf8'), m = s.match(/^# (.+)\n([\s\S]*)/);
+    if (!m) throw new Error(`content/${l}/${k}/${g}.md 第一行要是「# 標題」`);
     const body = m[2].trim();
-    content[l].guide[g] = { title: m[1].trim(), body, lead: body.split('\n')[0] };
+    content[l][k][g] = { title: m[1].trim(), body, lead: body.split('\n')[0] };
   }
   content[l].contribute = fs.readFileSync(path.join(HERE, `content/${l}/contribute.md`), 'utf8');
 }
@@ -68,7 +72,7 @@ const li = (l) => (l === 'zh' ? 0 : 1);
 const nm = (x, l) => (x ? x[li(l)] : '');
 /** 說明的第一段純文字（清單 / 搜尋用）*/
 const plain = (s) => s.split('\n').find((r) => r.trim() && !/^(#|!|::|\||>|\{)/.test(r))?.replace(/^(- |\d+\. )/, '').replace(/\[\[[\w/.-]+\|([^\]]+)\]\]/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*]/g, '') || '';
-const nameOf = (sec, id, l) => (sec === 'guide' ? content[l].guide[id]?.title : nm(list[sec]?.find((x) => x.id === id)?.name, l));
+const nameOf = (sec, id, l) => (DOCS[sec] ? content[l][sec][id]?.title : nm(list[sec]?.find((x) => x.id === id)?.name, l));
 const unref = (s, l) => s.replace(/\[\[([\w-]+)(?:\/([\w.-]+))?\]\]/g, (_, a, b) => (b ? nameOf(a, b, l) : UI[l][a]) || '');
 
 for (const s of Object.keys(list)) for (const x of list[s]) for (const l of LANGS) if (content[l][s].by[x.id] === undefined && s !== 'items') bad.push(`content/${l}/${s}.md 沒有「## ${x.id}」`);
@@ -117,6 +121,18 @@ function keys(line, l) {
 
 const cards = (L, l) => `<div class="rows">${L.map((x) => `<div class="r"><span><b>${esc(nm(x.name, l) || '')}</b>${x.desc ? `<small>${esc(nm(x.desc, l))}</small>` : ''}</span></div>`).join('')}</div>`;
 
+/** {{名稱}}：從遊戲抓來的資料畫成的區塊 */
+const sign = (x) => `<div class="sign" style="background:${x.bg};color:${x.fg}"><b>${esc(x.n)}</b><span>${esc(x.sub)}</span></div>`;
+const KIND = { mart: ['超商', 'Convenience stores'], jewelry: ['珠寶店', 'Jewelers'], gun: ['槍店', 'Gun shops'], antique: ['古董店', 'Antique shops'], bank: ['銀行', 'Banks'], tech: ['電腦店', 'Electronics stores'] };
+const VB = [['tomata', 'sedan', 'ambulance', 'firetruck'], ['elong', 'ev'], ['omato', 'moto'], ['urabus', 'bus'], ['sdall', 'g550'], ['fall', 'heli'], ['thinking', 'boat', 'jetski'], ['weeder', 'mower']];
+const BLOCK = {
+  ballistics: (l, R) => compare(G.weapons, l, (w) => nm(w.name, l), (w) => `${R}${l}/weapons/${w.id}/`),
+  stores: (l) => G.stores.map((s) => `<h3>${esc(nm(KIND[s.kind], l))}</h3><div class="signs">${s.list.map((x) => `<figure>${sign(x)}${x.ad ? `<figcaption><b>${esc(x.ad[0])}</b><small>${esc(x.ad[1])}</small></figcaption>` : ''}</figure>`).join('')}</div>`).join(''),
+  ads: () => `<div class="signs">${G.ads.map((x) => `<figure>${sign({ ...x, sub: x.head })}<figcaption><small>${esc(x.line)}</small></figcaption></figure>`).join('')}</div>`,
+  vehbrands: (l, R) => `<div class="brands">${VB.map(([b, ...V]) => `<figure><div${b === 'sdall' ? ' class="lt"' : ''}><img src="${R}assets/img/brands/${b}.webp" alt="${esc(b)}" loading="lazy"></div><figcaption>${V.map((v) => `<a href="${R}${l}/vehicles/${v}/">${esc(nameOf('vehicles', v, l))}</a>`).join(l === 'zh' ? '、' : ', ')}</figcaption></figure>`).join('')}</div>`,
+  tips: (l) => `<ul class="tips">${G.tips.map((x) => `<li>${esc(nm(x, l))}</li>`).join('')}</ul>`,
+};
+
 /** Markdown 裡的連結 / 圖片 / 短片怎麼變成網頁 */
 const ctxOf = (l, R, where) => ({
   bad: (m) => bad.push(`${where}：${m}`),
@@ -137,6 +153,7 @@ const ctxOf = (l, R, where) => ({
     return video(n, R, c ? c[1 + li(l)] : '');
   },
   block: (n) => {
+    if (BLOCK[n]) return BLOCK[n](l, R);
     if (n !== 'circuit') { bad.push(`${where}：沒有 {{${n}}}`); return ''; }
     return `<div class="rows parts">${G.circuit.map((c) => `<div class="r"><img src="${R}assets/img/circuit/${c.id}.webp" alt="" width="160" height="100" loading="lazy"><span><b>${esc(nm(c.name, l))}</b><small>${esc(nm(c.desc, l))}</small></span></div>`).join('')}</div>`;
   },
@@ -148,7 +165,7 @@ const video = (n, R, cap) => `<figure class="clip"><video src="${R}assets/clips/
 const VER = Date.now().toString(36);
 /** at = 這一頁在語言底下的路徑（'' = 首頁、'maps/ktown/'…）*/
 function page({ l, at, sec = '', title, desc = '', body, home = false, up = '' }) {
-  const B = body('../'.repeat(at.split('/').filter(Boolean).length + 1)), og = (!home && B.match(/<img src="[./]*assets\/img\/((?:maps|weapons|vehicles|items|places|history|weather)\/[\w./-]+)"/)?.[1]) || 'history/' + G.version + '.webp';   // 分享時的預覽圖 = 這一頁第一張照片
+  const B = body('../'.repeat(at.split('/').filter(Boolean).length + 1)), og = (!home && B.match(/<img src="[./]*assets\/img\/((?:maps|weapons|vehicles|items|places|history|weather|lore)\/[\w./-]+)"/)?.[1]) || 'history/' + G.version + '.webp';   // 分享時的預覽圖 = 這一頁第一張照片
   const u = UI[l], R = '../'.repeat(at.split('/').filter(Boolean).length + 1), o = l === 'zh' ? 'en' : 'zh';
   const full = home ? u.wiki : `${title} | ${u.wiki}`;
   const nav = home ? '' : `<header class="u-nav" id="nav">
@@ -156,7 +173,7 @@ function page({ l, at, sec = '', title, desc = '', body, home = false, up = '' }
 <div class="bar"><button type="button" data-search>${u.search}</button><button type="button" data-menu aria-expanded="false" aria-controls="tabs">${u.menu}</button></div>
 <nav id="tabs" aria-label="${u.menu}">
 <a class="u-nb go" href="${esc(SITE.play)}" rel="noopener"><span>${u.play}</span><small>itch.io</small></a>
-${SECS.map((s, i) => `<a class="u-nb${s === sec ? ' on' : ''}" href="${R}${l}/${s}/"${s === sec ? ' aria-current="page"' : ''}><span>${u[s]}</span><small class="k">${(i + 1) % 10}</small></a>`).join('\n')}
+${SECS.map((s, i) => `<a class="u-nb${s === sec ? ' on' : ''}" href="${R}${l}/${s}/"${s === sec ? ' aria-current="page"' : ''}><span>${u[s]}</span><small class="k">${i < 10 ? (i + 1) % 10 : ''}</small></a>`).join('\n')}
 <button type="button" class="u-nb sep" data-search><span>${u.search}</span><small class="k">/</small></button>
 <button type="button" class="u-nb" data-wheel><span>${u.wheel}</span><small class="k">${u.hold}</small></button>
 <span class="u-fill"></span>
@@ -253,7 +270,7 @@ ${['maps', 'weapons', 'guide'].map((s) => `<a href="${s}/"><img src="${R}assets/
 </nav>
 <div class="tr"><button type="button" data-search>${u.search}</button><button type="button" data-wheel>${u.wheel}</button><a href="${R}${l === 'zh' ? 'en' : 'zh'}/" lang="${UI[l === 'zh' ? 'en' : 'zh'].html}" data-lang="${l === 'zh' ? 'en' : 'zh'}">${u.other}</a></div>
 <a class="ver" href="history/${G.version}/">v${G.version}</a>
-<nav class="br">${['scen', 'vehicles', 'tools', 'weather', 'history'].map((s) => `<a href="${s}/">${u[s]}</a>`).join('')}<a class="go" href="${esc(SITE.play)}" rel="noopener">${u.play}</a>${DISC ? `<a class="dc" href="${esc(SITE.discord)}" rel="noopener"><img src="${R}assets/img/ui/discord.png" alt="Discord" width="64" height="64"></a>` : ''}</nav>
+<nav class="br">${['scen', 'vehicles', 'tools', 'weather', 'lore', 'history'].map((s) => `<a href="${s}/">${u[s]}</a>`).join('')}<a class="go" href="${esc(SITE.play)}" rel="noopener">${u.play}</a>${DISC ? `<a class="dc" href="${esc(SITE.discord)}" rel="noopener"><img src="${R}assets/img/ui/discord.png" alt="Discord" width="64" height="64"></a>` : ''}</nav>
 </main>`,
   });
 
@@ -274,6 +291,7 @@ ${['maps', 'weapons', 'guide'].map((s) => `<a href="${s}/"><img src="${R}assets/
         l, at, sec, up: '../', title, desc: lead || unref(plain(src), l),
         body: (R) => {
           let h = md(src.replace(/^### /gm, '## '), ctx(R, `${sec}.md#${x.id}`));
+          if (x.stat && x.bal) h += `<h2>${chartTitle(l)}</h2>${gunCharts(x, G.weapons, l, (w) => nm(w.name, l))}<p><a href="${R}${l}/guide/ballistics/">${compareTitle(l)}</a></p>`;
           if (x.vars?.length) h += `<h2>${u.kinds}</h2>${cards(x.vars, l)}`;
           const AT = Object.entries(x.att || {}).filter(([, A]) => A.some((a) => !STOCK.includes(a)));
           for (const [k, A] of AT) { if (k === AT[0][0]) h += `<h2>${u.att}</h2>`; h += `<h3>${esc(nm(G.slots[k], l))}</h3>${cards(A.filter((a) => !STOCK.includes(a)).map((a) => G.att[a]).filter((a) => a.name), l)}`; }
@@ -289,23 +307,25 @@ ${['maps', 'weapons', 'guide'].map((s) => `<a href="${s}/"><img src="${R}assets/
     });
   }
 
-  // 玩法
-  const GL = Object.keys(GUIDES);
+  // 玩法、世界觀
+  for (const K of Object.keys(DOCS)) {
+  const IM = DOCS[K], GL = Object.keys(IM);
   put({
-    l, at: 'guide/', sec: 'guide', up: '../', title: u.guide, desc: unref(plain(C.guide.start.body), l),
-    body: (R) => board(l, R, [{ list: GL.map((g) => ({ id: g, href: `${g}/`, title: C.guide[g].title, pic: pic({ img: GUIDES[g] }, R), desc: unref(plain(C.guide[g].body), l) })) }], ''),
+    l, at: `${K}/`, sec: K, up: '../', title: u[K], desc: unref(plain(C[K][GL[0]].body), l),
+    body: (R) => board(l, R, [{ list: GL.map((g) => ({ id: g, href: `${g}/`, title: C[K][g].title, pic: pic({ img: IM[g] }, R), desc: unref(plain(C[K][g].body), l) })) }], ''),
   });
-  add('guide', '', u.guide, UI[l === 'zh' ? 'en' : 'zh'].guide, '');
+  add(K, '', u[K], UI[l === 'zh' ? 'en' : 'zh'][K], '');
   GL.forEach((g, i) => {
-    const D = C.guide[g];
-    add('guide', g, D.title, content[l === 'zh' ? 'en' : 'zh'].guide[g].title, unref(D.body, l).replace(/[#*`|>!]|\{\{\w+\}\}|::clip \S+|\([\w./-]+webp\)/g, ' ').replace(/\s+/g, ' ').slice(0, 1500));
+    const D = C[K][g];
+    add(K, g, D.title, content[l === 'zh' ? 'en' : 'zh'][K][g].title, unref(D.body, l).replace(/[#*`|>!]|\{\{\w+\}\}|::clip \S+|\([\w./-]+webp\)/g, ' ').replace(/\s+/g, ' ').slice(0, 1500));
     put({
-      l, at: `guide/${g}/`, sec: 'guide', up: '../', title: D.title, desc: unref(plain(D.body), l),
-      body: (R) => entry(l, R, { sec: 'guide', img: D.body.includes(GUIDES[g].replace('clips/', '::clip ')) ? '' : pic({ img: GUIDES[g] }, R, false), title: D.title, html: md(D.body, ctxOf(l, R, `content/${l}/guide/${g}.md`)), edit: editUrl(`content/${l}/guide/${g}.md`),
-        same: GL.filter((y) => y !== g).slice(0, 6).map((y) => ({ href: `../${y}/`, title: C.guide[y].title, pic: pic({ img: GUIDES[y] }, R) })),
-        prev: GL[i - 1] && { id: GL[i - 1], title: C.guide[GL[i - 1]].title }, next: GL[i + 1] && { id: GL[i + 1], title: C.guide[GL[i + 1]].title } }),
+      l, at: `${K}/${g}/`, sec: K, up: '../', title: D.title, desc: unref(plain(D.body), l),
+      body: (R) => entry(l, R, { sec: K, img: D.body.includes(IM[g].replace('clips/', '::clip ')) ? '' : pic({ img: IM[g] }, R, false), title: D.title, html: md(D.body, ctxOf(l, R, `content/${l}/${K}/${g}.md`)), edit: editUrl(`content/${l}/${K}/${g}.md`),
+        same: GL.filter((y) => y !== g).slice(0, 6).map((y) => ({ href: `../${y}/`, title: C[K][y].title, pic: pic({ img: IM[y] }, R) })),
+        prev: GL[i - 1] && { id: GL[i - 1], title: C[K][GL[i - 1]].title }, next: GL[i + 1] && { id: GL[i + 1], title: C[K][GL[i + 1]].title } }),
     });
   });
+  }
 
   // 操作
   add('controls', '', u.controls, UI[l === 'zh' ? 'en' : 'zh'].controls, '');

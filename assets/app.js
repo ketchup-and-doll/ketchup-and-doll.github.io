@@ -207,6 +207,61 @@ for (const v of $$('.clip video')) {
 // 一次只放一支
 D.addEventListener('play', (e) => { for (const v of $$('video')) if (v !== e.target) v.pause(); }, true);
 
+// ── 圖表：滑過去看數字 ─────────────────────────────────────
+for (const pl of $$('[data-ch]')) {
+  const C = JSON.parse(pl.dataset.ch), svg = $('svg', pl), shot = pl.dataset.shot, NS = 'http://www.w3.org/2000/svg', ln = D.createElementNS(NS, 'line'), tip = D.createElement('div');
+  ln.setAttribute('class', 'cur'); ln.setAttribute('y1', C.T); ln.setAttribute('y2', C.B); ln.style.display = 'none';
+  svg.append(ln);
+  tip.className = 'tip'; tip.hidden = true;
+  pl.append(tip);
+  const val = (p, x) => { if (x < p[0][0] - 1e-6 || x > p[p.length - 1][0] + 1e-6) return null; const i = Math.max(1, p.findIndex((q) => q[0] >= x)), a = p[i - 1], b = p[i]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+  const off = () => { tip.hidden = true; ln.style.display = 'none'; };
+  const at = (e) => {
+    const b = svg.getBoundingClientRect(), k = b.width / svg.viewBox.baseVal.width, u = ((e.clientX - b.left) / k - C.L) / (C.R - C.L);
+    if (u < -0.05 || u > 1.05) { off(); return; }
+    const x = Math.max(C.x[0], Math.min(C.x[1], Math.round((C.x[0] + u * (C.x[1] - C.x[0])) / C.st) * C.st)), px = C.L + (x - C.x[0]) / (C.x[1] - C.x[0]) * (C.R - C.L);
+    ln.setAttribute('x1', px); ln.setAttribute('x2', px); ln.style.display = '';
+    const R = C.s.map((s) => [s, val(s.p, x)]).filter((r) => r[1] !== null);
+    if (!R.length) { off(); return; }
+    tip.innerHTML = `<b>${esc(shot ? shot.replace('{n}', x) : `${x} ${C.xu}`)}</b>` + R.map(([s, v]) => `<span><i class="${s.c}"></i>${C.s.length > 1 ? esc(s.n) + ' ' : ''}<em>${Math.abs(v) >= 100 ? Math.round(v) : +v.toFixed(1)}${C.yu === '%' ? '%' : C.yu ? ' ' + esc(C.yu) : ''}</em></span>`).join('');
+    tip.hidden = false;
+    const w = tip.offsetWidth, l = px * k;
+    tip.style.left = `${l + 12 + w > b.width ? Math.max(0, l - w - 12) : l + 12}px`;
+  };
+  svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at);
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
+}
+
+// ── 靶子：散佈的圓 + 模擬的彈著點，算平均打中幾成 ─────────────
+for (const w of $$('[data-tgt]')) {
+  const C = JSON.parse(w.dataset.tgt), svg = $('svg', w), rg = $('.rg', svg), dots = $('.dots', svg), sl = $('input', w), out = $('output', w), res = $('.res', w), PX = 110, rad = Math.PI / 180;
+  let mode = 'ads';
+  // 跟 tools/charts.mjs inBody 同一個輪廓（公尺，胸口 1.3）
+  const body = (x, y) => Math.hypot(x, y - 1.62) < 0.12 || (Math.abs(x) < 0.21 && y > 0.92 && y < 1.5) || (Math.abs(x) >= 0.21 && Math.abs(x) < 0.3 && y > 0.8 && y < 1.46) || (Math.abs(x) > 0.02 && Math.abs(x) < 0.19 && y > 0 && y <= 0.92);
+  const fire = (d, r) => {
+    const P = [];
+    for (const s of C[mode]) {
+      const a = r() * 6.2832, q = d * Math.tan(Math.sqrt(r()) * s * rad), x0 = Math.cos(a) * q, y0 = 1.3 + Math.sin(a) * q;
+      for (let i = 0; i < C.n; i++) { const b = r() * 6.2832, p = d * Math.tan(Math.sqrt(r()) * C.pel * rad); P.push([x0 + Math.cos(b) * p, y0 + Math.sin(b) * p]); }
+    }
+    return P;
+  };
+  const draw = () => {
+    const d = +sl.value; let s = 7 + d * 31;
+    const r = () => (s = (s * 16807) % 2147483647) / 2147483647, m = Math.max(...C[mode]) + C.pel, R = d * Math.tan(m * rad);
+    for (let i = 0; i < 5; i++) r();
+    out.textContent = `${d} ${C.t.m}`;
+    rg.setAttribute('r', (R * PX).toFixed(1));
+    dots.innerHTML = fire(d, r).map(([x, y]) => `<circle cx="${(180 + x * PX).toFixed(1)}" cy="${(216 - y * PX).toFixed(1)}" r="3.5"${body(x, y) ? ' class="in"' : ''}/>`).join('');
+    let h = 0, n = 0, f = 0;
+    for (let i = 0; i < 400; i++) fire(d, r).forEach(([x, y], j) => { n++; if (body(x, y)) { h++; if (!j) f++; } });
+    res.innerHTML = `${C[mode].length > 1 ? `${esc(C.t.first)} <b>${Math.round(f / 4)}%</b><br>` : ''}${esc(C.t.hit)} <b>${Math.round(100 * h / n)}%</b><br>${esc(C.t.ring)} <b>${R * 2 >= 1 ? `${(R * 2).toFixed(1)} ${esc(C.t.m)}` : `${Math.round(R * 200)} ${esc(C.t.cm)}`}</b>`;
+  };
+  sl.addEventListener('input', draw);
+  for (const b of $$('[data-m]', w)) b.addEventListener('click', () => { mode = b.dataset.m; for (const x of $$('[data-m]', w)) x.classList.toggle('on', x === b); draw(); });
+  draw();
+}
+
 // ── 主選單的槍：點下去開一槍再換頁 ─────────────────────────
 for (const a of $$('.guns a')) a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -217,14 +272,14 @@ for (const a of $$('.guns a')) a.addEventListener('click', (e) => {
 addEventListener('pageshow', () => { for (const a of $$('.fire')) a.classList.remove('fire'); });
 
 // ── 鍵盤 ──────────────────────────────────────────────────
-const SECS = ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather', 'guide', 'controls', 'history'];
+const SECS = ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'controls', 'history'];
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (pop) { wheelOn = false; hide(); } else if ($('#tabs.show')) mb.click(); else if (H.dataset.up) location.href = H.dataset.up;
     return;
   }
   if (pop) { pop.onKey?.(e); return; }
-  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName) && e.target.type !== 'range') || (e.target.type === 'range' && /^Arrow/.test(e.key))) return;
   if (e.key === '/') { e.preventDefault(); search(); } else if (e.code === 'KeyQ') { if (!e.repeat) wheel(true); } else if (/^Digit\d$/.test(e.code)) go(SECS[(+e.code[5] + 9) % 10] + '/');
   else if (side && !narrow.matches && /^Arrow/.test(e.key)) { e.preventDefault(); step((e.key === 'ArrowRight') - (e.key === 'ArrowLeft'), (e.key === 'ArrowDown') - (e.key === 'ArrowUp')); }
 });

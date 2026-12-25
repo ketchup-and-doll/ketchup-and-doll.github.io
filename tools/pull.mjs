@@ -62,6 +62,12 @@ GUNS.pistol = S.weapon;
 const OPTS = pick('src/weapons/attachments.js', 'GUN_OPTS');
 const ICON = pick('src/ui/weaponwheel.js', 'ICON');
 const NOTES = pick('src/ui/changelog.js', 'NOTES');
+const { STORE_BRANDS, AD_COPY } = await import(pathToFileURL(path.join(GAME, 'src/world/brands.js')).href);
+/** K 城的假廣告（ads.js FUN）：[底色, 字色, 牌子, 大標, 小標] */
+const FUN = (() => { const s = read('src/world/ktown/ads.js'), a = s.indexOf('export const FUN = ['), b = s.indexOf('\n];', a); return new Function(`return ${s.slice(s.indexOf('[', a), b + 2)}`)(); })();
+const css = (n) => '#' + n.toString(16).padStart(6, '0');
+/** 載入畫面的小提示裡，跟世界觀 / 彩蛋有關的那幾則（本來就公開給每個玩家看的）*/
+const TIPS = [3, 4, 5, 6, 9, 10, 11, 12, 15, 17];
 const VERSION = read('src/core/version.js').match(/VERSION = '([^']+)'/)[1];
 
 /** 更新日誌照原文，只拿掉講支持者功能的那幾行 / 那一段 */
@@ -83,6 +89,8 @@ for (const [cat, G] of Object.entries(WHEEL)) for (const [grp, L] of Object.entr
     id: id.replace('.', '-'), cat, grp, name: T(id.startsWith('drag.') ? id : 'tool.' + id), icon: ICON[id] || '', nz: ['grenade', 'flash', 'molotov'].includes(id),
     vars: variant(id),
     stat: g ? { mag: g.magSize, rpm: g.rpm, auto: !!g.auto, reload: g.shellReload || +g.reloadTime.toFixed(1), shell: !!g.shellReload, v: g.muzzleVelocity, pen: g.penetrationCm, pellets: g.pellets || 0, kick: g.recoilKickUp, ads: g.adsTime } : null,
+    // 彈道：重量 kg、阻力（每公尺）、重力倍率、歸零距離、最遠、散佈（度：腰射 / 開鏡 / 每發加多少 / 每秒收多少）、彈丸自己的散佈
+    bal: g ? { m: g.bulletMass, k: g.dragK || 0, g: g.gravK || 1, zero: g.zero || 0, max: g.maxRange || 250, hip: g.spreadHip, ads: g.spreadAds, per: g.spreadPerShot, rec: g.spreadRecover, pel: g.pelletSpread || 0 } : undefined,
     att: o ? Object.fromEntries(['muzzle', 'optic', 'under', 'side', 'mag', 'ammo'].filter((k) => o[k]).map((k) => [k, o[k]])) : null,
   });
 }
@@ -107,6 +115,9 @@ const out = {
   combos: COMBO.map((k) => T('dis.cb.' + k)).filter(Boolean),
   controls: Object.fromEntries(Object.entries(CONTROLS).map(([k, v]) => [k, T(v)])),
   circuit: (old.cir || []).map((k) => ({ id: k, name: T('it.cir.' + k), desc: T(`it.cir.${k}.d`) })),
+  stores: Object.entries(STORE_BRANDS).map(([kind, L]) => ({ kind, list: L.map(([n, bg, fg, sub]) => ({ n, bg, fg, sub, ad: AD_COPY[n] || null })) })),
+  ads: FUN.map(([bg, fg, n, head, line]) => ({ bg: css(bg), fg: css(fg), n, head, line })),
+  tips: TIPS.map((k) => T('tip.' + k)).filter(Boolean),
   notes: Object.fromEntries(Object.entries(NOTES).map(([v, n]) => [v, { zh: clean(n.zh), en: clean(n.en) }])),
 };
 for (const k of out.weapons) if (!k.icon) k.icon = old.wheel?.[k.id.replace('-', '.')] || '';

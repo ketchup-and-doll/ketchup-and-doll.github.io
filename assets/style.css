@@ -121,6 +121,86 @@ figure img,figure video{display:block;width:100%;height:auto;background:var(--na
 .clip{max-width:800px;margin-top:16px}
 .shots .clip{margin-top:0}
 .clip{position:relative}
+
+/* ── 圖表（tools/charts.mjs）：紅 = 這把 / 開鏡、白 = 腰射、灰 = 其他槍 ── */
+:root{--hot:#e5484d;--gone:#5a5f66}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:12px;max-width:800px}
+.charts.one{grid-template-columns:minmax(0,1fr)}
+.ch{background:var(--row);padding:14px;min-width:0}
+.ch.tgt:nth-child(odd){grid-column:1/-1}
+.ch figcaption{display:block;padding:0;margin-bottom:8px;background:none;font-size:13px;color:var(--ink)}
+.ch figcaption b{display:block;font-size:15px}
+.ch figcaption small{display:block;font-size:12px;color:var(--dim);line-height:1.5}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:12px;color:var(--dim)}
+.key i,.tip i{flex:none;width:14px;height:3px;background:var(--ink)}
+.key span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ch.sm{display:none}
+@media (max-width:560px){.ch.lg{display:none}.ch.sm{display:block}}
+.key i.hot,.tip i.hot{background:var(--hot)}
+.key i.dim{background:var(--gone)}
+.key i.mid,.tip i.mid{background:#8b9097}
+.pl{position:relative}
+.ch svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.ch svg text{font:12px var(--font);fill:var(--dim)}
+.ch svg .tg-l{fill:var(--ink)}
+.gr{stroke:#33373c;stroke-width:1}
+.cur{stroke:var(--dim);stroke-width:1;pointer-events:none}
+.ch polyline{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ch polyline.hot{stroke:var(--hot);stroke-width:2.5}
+.ch polyline.dim{stroke:var(--gone);stroke-width:1.5}
+.ch polyline.mid{stroke:#8b9097}
+.pl circle{fill:var(--ink);stroke:var(--row);stroke-width:2}
+.pl circle.hot{fill:var(--hot)}
+.tip{position:absolute;top:4px;background:var(--nav);padding:6px 10px;font-size:12px;line-height:1.5;pointer-events:none;white-space:nowrap;z-index:2}
+.tip b{display:block;color:var(--dim);font-weight:400}
+.tip span{display:flex;align-items:center;gap:6px}
+.tip em{font-style:normal;font-weight:700;margin-left:auto;padding-left:8px}
+.bars>div{display:grid;gap:2px}
+.bars a{display:grid;grid-template-columns:minmax(96px,24%) 1fr 76px;align-items:center;gap:10px;min-height:28px;font-size:13px;text-decoration:none;line-height:1.3}
+.bars a:hover{background:var(--hover)}
+.bars a>i{display:block;position:relative;height:14px}
+.bars a u{display:block;height:100%;background:var(--ink)}
+.bars a>b{text-align:right;font-variant-numeric:tabular-nums}
+.dumb a>i::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:#33373c}
+.dumb s{position:absolute;top:6px;height:2px;background:var(--dim)}
+.dumb em{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;background:var(--ink)}
+.dumb em.hot{background:var(--hot)}
+.tgw{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px;align-items:center}
+@media (min-width:861px){.ch.tgt:nth-child(even) .tgw{grid-template-columns:minmax(0,1fr);gap:12px}}
+.tgw svg{background:var(--nav);overflow:hidden}
+.man{fill:#4a4e55}
+.rg{fill:var(--hot);fill-opacity:.12;stroke:var(--hot);stroke-width:2}
+.dots circle{fill:var(--dim);stroke:var(--nav);stroke-width:1.5}
+.dots circle.in{fill:var(--ink)}
+.seg{display:flex;gap:2px}
+.seg button{flex:1;min-height:40px;background:var(--hover);text-align:center;font-size:13px}
+.seg button:hover{background:#3a3e43}
+.seg button.on{background:var(--ink);color:var(--nav);font-weight:700}
+.tgc label{display:block;margin-top:16px;font-size:13px}
+.tgc label span{display:flex;justify-content:space-between}
+.tgc .res{margin-top:12px;font-size:13px;color:var(--dim)}
+.tgc .res b{color:var(--ink);font-size:20px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:4px 0 0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--key)}
+input[type=range]::-moz-range-track{height:4px;background:var(--key)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:24px;margin-top:-10px;background:var(--ink);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:12px;height:24px;background:var(--ink);border:0;border-radius:0}
+.nums{margin-top:12px;max-width:800px}
+.nums summary{cursor:pointer;font-size:13px;color:var(--dim)}
+.nums summary:hover{color:var(--ink)}
+
+/* ── 招牌 / 品牌（世界觀）── */
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px;max-width:800px}
+.sign{min-height:92px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;font-family:Arial,Helvetica,sans-serif}
+.sign b{font-size:20px;line-height:1.15}
+.sign span{font-size:12px;line-height:1.3}
+.signs figcaption,.brands figcaption{padding:8px 10px;background:var(--row);font-size:13px;color:var(--ink);line-height:1.4}
+.signs figcaption b,.signs figcaption small{display:block}
+.signs figcaption small{font-size:12px;color:var(--dim)}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:10px;max-width:800px}
+.brands div{height:92px;padding:16px;background:var(--key);display:flex;align-items:center;justify-content:center}
+.brands .lt{background:#d9dadc}
+.brands img{background:none;max-width:100%;max-height:60px;width:auto;height:auto}
 .pb{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9}
 .pb::before,.pb::after{content:'';position:absolute}
 .pb::before{left:0;top:0;width:46px;height:46px;background:var(--red)}
@@ -243,6 +323,7 @@ footer{margin-top:32px;font-size:12px;color:var(--dim)}
   .shots.n2{grid-template-columns:1fr}
   .rows,.keys{grid-template-columns:1fr}
 }
+@media (max-width:560px){.tgw{grid-template-columns:minmax(0,1fr)}.bars a{grid-template-columns:104px 1fr 72px;gap:8px;font-size:12px}}
 @media (max-width:860px) and (orientation:portrait){
   .mm{background-position:66% center}
   .mm h1{left:5vw;top:9vh;width:90vw}

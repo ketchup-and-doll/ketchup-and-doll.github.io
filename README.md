@@ -16,6 +16,8 @@ node serve.mjs     本機看：http://localhost:8090
 |---|---|
 | 地圖、情境、武器、道具、載具、物品、天氣的說明 | `content/zh/*.md`、`content/en/*.md`，每個 `## id` 一段 |
 | 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
+| 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`）|
+| 槍的圖表 | `tools/charts.mjs`（數字由 `tools/pull.mjs` 從遊戲抓，不用手改）|
 | 版本歷史的圖、短片 | `data/history.json` + `assets/img/history/`、`assets/clips/` |
 | 名稱、武器數值、更新日誌、按鍵 | 不用改，從遊戲抓 |
 

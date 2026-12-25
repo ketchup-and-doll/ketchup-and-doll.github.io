@@ -408,6 +408,18 @@
     "kick": 2.2,
     "ads": 0.13
    },
+   "bal": {
+    "m": 0.008,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 1.2,
+    "ads": 0.12,
+    "per": 0.8,
+    "rec": 6,
+    "pel": 0
+   },
    "att": {
     "muzzle": [
      "none",
@@ -453,6 +465,18 @@
     "kick": 11,
     "ads": 0.17
    },
+   "bal": {
+    "m": 0.0117,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 1.6,
+    "ads": 0.1,
+    "per": 3.6,
+    "rec": 3.5,
+    "pel": 0
+   },
    "att": {
     "optic": [
      "iron",
@@ -492,6 +516,18 @@
     "pellets": 0,
     "kick": 1,
     "ads": 0.15
+   },
+   "bal": {
+    "m": 0.0075,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 2.2,
+    "ads": 0.3,
+    "per": 0.45,
+    "rec": 6,
+    "pel": 0
    },
    "att": {
     "muzzle": [
@@ -538,6 +574,18 @@
     "pellets": 0,
     "kick": 0.7,
     "ads": 0.17
+   },
+   "bal": {
+    "m": 0.0075,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 1.9,
+    "ads": 0.18,
+    "per": 0.3,
+    "rec": 7,
+    "pel": 0
    },
    "att": {
     "muzzle": [
@@ -588,6 +636,18 @@
     "pellets": 0,
     "kick": 1.5,
     "ads": 0.2
+   },
+   "bal": {
+    "m": 0.0079,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 2.4,
+    "ads": 0.22,
+    "per": 0.55,
+    "rec": 5,
+    "pel": 0
    },
    "att": {
     "muzzle": [
@@ -645,6 +705,18 @@
     "kick": 0.8,
     "ads": 0.16
    },
+   "bal": {
+    "m": 0.004,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 2,
+    "ads": 0.3,
+    "per": 0.35,
+    "rec": 6,
+    "pel": 0
+   },
    "att": {
     "muzzle": [
      "none",
@@ -701,6 +773,18 @@
     "kick": 8,
     "ads": 0.42
    },
+   "bal": {
+    "m": 0.042,
+    "k": 0.00032,
+    "g": 7,
+    "zero": 30,
+    "max": 1500,
+    "hip": 4.5,
+    "ads": 0,
+    "per": 3,
+    "rec": 2.2,
+    "pel": 0
+   },
    "att": {
     "muzzle": [
      "none",
@@ -740,6 +824,18 @@
     "kick": 1,
     "ads": 0.24
    },
+   "bal": {
+    "m": 0.016,
+    "k": 0.0005,
+    "g": 0.7,
+    "zero": 100,
+    "max": 900,
+    "hip": 2.6,
+    "ads": 0.1,
+    "per": 0.6,
+    "rec": 5,
+    "pel": 0
+   },
    "att": {
     "side": [
      "none",
@@ -774,6 +870,18 @@
     "pellets": 9,
     "kick": 5.5,
     "ads": 0.2
+   },
+   "bal": {
+    "m": 0.0035,
+    "k": 0,
+    "g": 1,
+    "zero": 0,
+    "max": 250,
+    "hip": 1,
+    "ads": 0.2,
+    "per": 1.5,
+    "rec": 4,
+    "pel": 2.4
    },
    "att": {
     "muzzle": [
@@ -821,6 +929,18 @@
     "kick": 7.8,
     "ads": 0.15
    },
+   "bal": {
+    "m": 0.0035,
+    "k": 0.012,
+    "g": 1,
+    "zero": 0,
+    "max": 70,
+    "hip": 1.5,
+    "ads": 0.45,
+    "per": 1.9,
+    "rec": 3.6,
+    "pel": 4.1
+   },
    "att": {
     "ammo": [
      "12ga",
@@ -852,6 +972,18 @@
     "pellets": 9,
     "kick": 10.5,
     "ads": 0.26
+   },
+   "bal": {
+    "m": 0.0035,
+    "k": 0.006,
+    "g": 1,
+    "zero": 0,
+    "max": 120,
+    "hip": 1.3,
+    "ads": 0.32,
+    "per": 2.4,
+    "rec": 3,
+    "pel": 3.2
    },
    "att": {
     "muzzle": [
@@ -1027,6 +1159,18 @@
     "pellets": 0,
     "kick": 17,
     "ads": 0.55
+   },
+   "bal": {
+    "m": 0.031,
+    "k": 0.0055,
+    "g": 1.6,
+    "zero": 50,
+    "max": 400,
+    "hip": 3.2,
+    "ads": 0.7,
+    "per": 4,
+    "rec": 1.6,
+    "pel": 0
    },
    "att": {
     "muzzle": [
@@ -4128,6 +4272,348 @@
     "F shrinks you inside: a 10 m board to build on, people and animals can be spawned in there too. Its four corner posts are the same points as the four corners outside, power and heat go both ways. Boards can go two levels deep."
    ]
   }
+ ],
+ "stores": [
+  {
+   "kind": "mart",
+   "list": [
+    {
+     "n": "DAILY MART",
+     "bg": "#c8141e",
+     "fg": "#ffffff",
+     "sub": "24 HOURS FRESH",
+     "ad": [
+      "ALWAYS OPEN",
+      "THE REGISTER IS RIGHT BY THE DOOR."
+     ]
+    },
+    {
+     "n": "CORNER STOP",
+     "bg": "#1f6b3a",
+     "fg": "#ffffff",
+     "sub": "GROCERY  ·  COFFEE  ·  ATM",
+     "ad": [
+      "COFFEE  ·  LOTTO  ·  ATM",
+      "GRAB WHAT YOU NEED. THEN PAY. PLEASE."
+     ]
+    },
+    {
+     "n": "NITE OWL",
+     "bg": "#1c2b3a",
+     "fg": "#f3d03e",
+     "sub": "OPEN LATE  ·  7 DAYS",
+     "ad": [
+      "OPEN LATE",
+      "NIGHT SHIFT: ONE CLERK. ONE CAMERA."
+     ]
+    },
+    {
+     "n": "QUIK & GO",
+     "bg": "#e86a1a",
+     "fg": "#ffffff",
+     "sub": "SNACKS  ·  DRINKS  ·  LOTTO",
+     "ad": [
+      "IN AND OUT IN 60 SECONDS",
+      "THE FASTEST CHECKOUT IN K TOWN."
+     ]
+    },
+    {
+     "n": "CAONI MART",
+     "bg": "#f3d03e",
+     "fg": "#1d1f22",
+     "sub": "CONVENIENCE STORE",
+     "ad": [
+      "NEW: WINTER HATS",
+      "SKI MASKS NOW IN AISLE 3."
+     ]
+    },
+    {
+     "n": "FRESH POINT",
+     "bg": "#1f63b6",
+     "fg": "#ffffff",
+     "sub": "24/7 CONVENIENCE",
+     "ad": [
+      "HOT COFFEE  ·  COLD DRINKS",
+      "SMILE. YOU ARE ON FOUR CAMERAS."
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "jewelry",
+   "list": [
+    {
+     "n": "LUMIERE JEWELERS",
+     "bg": "#151719",
+     "fg": "#d4af37",
+     "sub": "FINE JEWELRY  ·  WATCHES",
+     "ad": [
+      "DIAMONDS ARE FOREVER",
+      "OUR GLASS CASES ARE ALMOST FOREVER."
+     ]
+    },
+    {
+     "n": "GOLDEN HOUR",
+     "bg": "#2b2522",
+     "fg": "#e9d9b8",
+     "sub": "GOLD  ·  DIAMONDS  ·  REPAIRS",
+     "ad": [
+      "WE BUY GOLD",
+      "NO QUESTIONS ASKED. MOSTLY."
+     ]
+    },
+    {
+     "n": "MERIDIAN & CO.",
+     "bg": "#1c2b3a",
+     "fg": "#e8e8e8",
+     "sub": "JEWELERS SINCE 1962",
+     "ad": [
+      "ENGAGEMENT RINGS 30% OFF",
+      "ONLY ROBBED TWICE SINCE 1962."
+     ]
+    },
+    {
+     "n": "VANGELICO",
+     "bg": "#f2f0ea",
+     "fg": "#1d1f22",
+     "sub": "YOU FORGET A THOUSAND THINGS EVERY DAY",
+     "ad": null
+    }
+   ]
+  },
+  {
+   "kind": "gun",
+   "list": [
+    {
+     "n": "FRONTIER ARMS",
+     "bg": "#2e3a2b",
+     "fg": "#e9d9b8",
+     "sub": "FIREARMS  ·  AMMO  ·  RANGE GEAR",
+     "ad": [
+      "RANGE GEAR SALE",
+      "EVERYTHING MUST GO. QUICKLY."
+     ]
+    },
+    {
+     "n": "IRONSIGHT GUNS",
+     "bg": "#1d1f22",
+     "fg": "#d63a2a",
+     "sub": "BUY  ·  SELL  ·  TRADE",
+     "ad": [
+      "TRADE-IN WEEK",
+      "OUR CLERKS ARE ALSO ARMED."
+     ]
+    },
+    {
+     "n": "LIBERTY OUTFITTERS",
+     "bg": "#3d2f26",
+     "fg": "#f3d03e",
+     "sub": "GUNS  ·  KNIVES  ·  OPTICS",
+     "ad": [
+      "OPTICS 20% OFF",
+      "SEE THEM BEFORE THEY SEE YOU."
+     ]
+    },
+    {
+     "n": "PEANUT LAUNCHER SHOP",
+     "bg": "#c9a25a",
+     "fg": "#2a1d14",
+     "sub": "FIREARMS  ·  AMMO  ·  NO REFUNDS",
+     "ad": [
+      "NO REFUNDS",
+      "ALL SALES ARE FINAL. SO ARE ALL SHOTS."
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "antique",
+   "list": [
+    {
+     "n": "OLD TOWN ANTIQUES",
+     "bg": "#3d2f26",
+     "fg": "#eadfcc",
+     "sub": "CURIOS  ·  CLOCKS  ·  ESTATE",
+     "ad": [
+      "ESTATE SALE THIS WEEK",
+      "SOME PIECES STILL HAVE OWNERS."
+     ]
+    },
+    {
+     "n": "THE GILDED ATTIC",
+     "bg": "#2a3a32",
+     "fg": "#e8d48a",
+     "sub": "ANTIQUES & COLLECTIBLES",
+     "ad": [
+      "GRANDFATHER CLOCKS IN STOCK",
+      "HEAVY CLOCKS. LIGHT SECURITY."
+     ]
+    },
+    {
+     "n": "HALVERSON & SONS",
+     "bg": "#5a1f1d",
+     "fg": "#efe6d6",
+     "sub": "FINE ANTIQUES",
+     "ad": [
+      "A FAMILY BUSINESS",
+      "THE SONS ARE NOT FOR SALE."
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "bank",
+   "list": [
+    {
+     "n": "HARBOR SAVINGS",
+     "bg": "#1f4a3a",
+     "fg": "#f2f2f2",
+     "sub": "CHECKING  ·  SAVINGS  ·  LOANS",
+     "ad": [
+      "NEW VAULT. SAME RATES.",
+      "YOUR MONEY HAS NEVER BEEN SAFER. PROBABLY."
+     ]
+    },
+    {
+     "n": "K TOWN CREDIT UNION",
+     "bg": "#1c2b5a",
+     "fg": "#f3d03e",
+     "sub": "MEMBER OWNED SINCE 1931",
+     "ad": [
+      "LOW RATES. HIGH WALLS.",
+      "LARGE WITHDRAWALS BY APPOINTMENT ONLY."
+     ]
+    },
+    {
+     "n": "TOMATO TRUST BANK",
+     "bg": "#b3161c",
+     "fg": "#ffffff",
+     "sub": "WE KETCH YOUR SAVINGS",
+     "ad": [
+      "OPEN AN ACCOUNT TODAY",
+      "NOW WITH A THICKER VAULT DOOR."
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "tech",
+   "list": [
+    {
+     "n": "BYTE BAZAAR",
+     "bg": "#1d1f22",
+     "fg": "#4ac8ff",
+     "sub": "LAPTOPS  ·  PHONES  ·  REPAIRS",
+     "ad": [
+      "TOMATO PHONE 9 IN STOCK",
+      "GET ONE BEFORE SOMEONE ELSE DOES."
+     ]
+    },
+    {
+     "n": "CIRCUIT CITY BLOCK",
+     "bg": "#c8141e",
+     "fg": "#ffffff",
+     "sub": "COMPUTERS  ·  GAMING  ·  TV",
+     "ad": null
+    },
+    {
+     "n": "PIXEL PLANET",
+     "bg": "#5a2a8a",
+     "fg": "#f2f2f2",
+     "sub": "GAMING PC  ·  PARTS  ·  PHONES",
+     "ad": [
+      "GAMING PC  ·  PARTS",
+      "FRAGILE. HANDLE LIKE YOU PAID FOR IT."
+     ]
+    }
+   ]
+  }
+ ],
+ "ads": [
+  {
+   "bg": "#c8141e",
+   "fg": "#ffffff",
+   "n": "TOMATO STORE",
+   "head": "TOMATO PHONE 9",
+   "line": "DROP TESTED. FROM THE RED BRIDGE."
+  },
+  {
+   "bg": "#1f2c4a",
+   "fg": "#f2efe8",
+   "n": "DOLL & SONS INSURANCE",
+   "head": "COVERS 205 OF YOUR 206 BONES",
+   "line": "ASK AN AGENT ABOUT THE OTHER ONE"
+  },
+  {
+   "bg": "#f2c230",
+   "fg": "#1a1a1a",
+   "n": "KETCHUP COLA",
+   "head": "NOW EXTRA THICK",
+   "line": "KEEP AWAY FROM WHITE SHIRTS"
+  },
+  {
+   "bg": "#0f6b6e",
+   "fg": "#ffffff",
+   "n": "K TOWN FERRY",
+   "head": "PLEASE KEEP ALL LIMBS ON BOARD",
+   "line": "ISLAND HOPS EVERY 20 MIN"
+  },
+  {
+   "bg": "#111214",
+   "fg": "#ffffff",
+   "n": "SPOTLESS CO.",
+   "head": "WE MOP ANYTHING. WE ASK NOTHING.",
+   "line": "24H FLOOR CLEANING SERVICE"
+  },
+  {
+   "bg": "#d9d4c8",
+   "fg": "#16181a",
+   "n": "TOMATO STORE",
+   "head": "TOMATO WATCH",
+   "line": "WATER RESISTANT TO 40M. SHARK RESISTANT: IN TESTING."
+  }
+ ],
+ "tips": [
+  [
+   "K 城傳說有個女子被丈夫推入火山口，在涼快的地方能看到他在火山！",
+   "K Town legend: a woman was pushed into the volcano crater by her husband. From somewhere cool, you can see her up at the volcano!"
+  ],
+  [
+   "K 城新聞台的記者失蹤了，聽說是拍到了什麼不該拍的！",
+   "A K Town news reporter went missing. Word is they filmed something they should not have!"
+  ],
+  [
+   "K 城的雕像...是活的？",
+   "The statues in K Town... are alive?"
+  ],
+  [
+   "冷知識：在 K 城的任何地方，看向 Ketchup NEWS 大樓，就能知道你在東西南北！",
+   "Fun fact: anywhere in K Town, look toward the Ketchup NEWS building and you will know which way is north, south, east and west!"
+  ],
+  [
+   "冷知識：K 城、捷運車廂夢、漁港之間世界觀是互通的。",
+   "Fun fact: K Town, the Metro Dream and the Harbor Dock share the same world."
+  ],
+  [
+   "鯊魚上岸不是個惡性 Bug！",
+   "Sharks coming ashore is not a malicious bug!"
+  ],
+  [
+   "每個老玩家都去過後室！",
+   "Every veteran player has been to the Backrooms!"
+  ],
+  [
+   "第一個進入後室的人僅僅花了七分鐘！那時甚至沒有任何提示。",
+   "The first person to reach the Backrooms took only seven minutes! There were no hints back then."
+  ],
+  [
+   "Fly you to the moon~",
+   "Fly you to the moon~"
+  ],
+  [
+   "這遊戲大概有數十到數百個彩蛋，但是沒有幾個被玩家發現的！",
+   "This game has somewhere between dozens and hundreds of easter eggs, and players have found only a handful!"
+  ]
  ],
  "notes": {
   "0.3.3": {
