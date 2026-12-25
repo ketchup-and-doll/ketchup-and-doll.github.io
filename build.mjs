@@ -8,11 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { md, split, esc } from './tools/md.mjs';
-import { gunCharts, compare, chartTitle, compareTitle } from './tools/charts.mjs';
+import { gunCharts, compare, chartTitle, compareTitle, bars } from './tools/charts.mjs';
+import { attCharts, gunMore, guide as GD, itemMore, itemFacts, blastChart } from './tools/charts2.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, 'site');
 const json = (f) => JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8'));
-const G = json('data/game.json'), SHAPE = json('data/shape.json'), HIST = json('data/history.json'), SITE = json('data/site.json'), PL = json('data/places.json');
+const G = json('data/game.json'), SHAPE = json('data/shape.json'), HIST = json('data/history.json'), SITE = json('data/site.json'), PL = json('data/places.json'), PEN = json('data/pen.json');
 const LANGS = ['zh', 'en'];
 const bad = [];
 const has = (f) => fs.existsSync(path.join(HERE, 'assets', f));
@@ -20,7 +21,7 @@ const has = (f) => fs.existsSync(path.join(HERE, 'assets', f));
 // ── 介面文字 ──────────────────────────────────────────────
 const UI = {
   zh: {
-    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', lore: '世界觀', controls: '操作', history: '版本歷史',
+    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', lore: '世界觀', supporter: '支持者', controls: '操作', history: '版本歷史', after: '打中之後', diff: '裝上去差多少', brk: '打它會怎樣', free: '人人可用', suponly: '支持者', top: '極速', kmh: '公里 / 時', stall: '失速', brake: '煞車', cmp: '跟其他載具比', cmpS: '極速（公里 / 時）', cmpM: '重量（公噸）', cmpN: '紅色是這一台。',
     contribute: '投稿與修正', home: '首頁', menu: '選單', close: '關閉', search: '搜尋', wheel: '武器輪盤', hold: '按住 Q', other: 'English', open: '開啟頁面', edit: '編輯這一頁', next: '下一個', prev: '上一個', none: '找不到。換個字試試。', hint: '輸入名稱，Enter 開啟',
     mag: '彈匣', rpm: '射速', rpmU: '發 / 分', mode: '擊發', auto: '全自動', semi: '半自動', reload: '換彈', sec: '秒', perShell: '秒 / 發', v: '初速', vU: '公尺 / 秒', pen: '穿透', penU: '公分', pellets: '彈丸', rounds: '發', kick: '每發槍口上揚', ads: '舉槍瞄準',
     weight: '重量', material: '材質', hit: '重擊', cut: '開槍 / 刀割', fire: '遇火', people: '對人', cars: '對車', none1: '沒反應', stats: '數值', kinds: '種類', att: '可用配件', kits: '套件', gear: '車頭設備', wheels: '輪框', drive: '駕駛操作', same: '更多', combos: '互相影響', combosT: '兩種極端天氣同時發生時，會互相影響：',
@@ -31,7 +32,7 @@ const UI = {
     tier: { name: 'Tier list', title: '{s} Tier list', my: '我的{s} Tier list', q: '「{n}」你排哪一級？', all: '把{s}從 S 排到 F', go: '開始排', see: '看我的排名', put: '拖曳到上面的等級，或是點一張再選等級。用鍵盤的話，選到之後按 S、A、B、C、D、F。排好的可以存成圖片分享。', pool: '還沒排的', done: '全部排完了', img: '存成圖片', reset: '全部重來', undo: '復原', out: '移出', pick: '這張放哪一級？', ttl: '標題', save: '儲存圖片', share: '分享', copy: '複製圖片', copied: '複製好了', first: '先排至少一個', js: '這一頁需要開啟 JavaScript。' },
   },
   en: {
-    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', lore: 'Lore', controls: 'Controls', history: 'Version history',
+    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', lore: 'Lore', supporter: 'Supporter', controls: 'Controls', history: 'Version history', after: 'When it hits', diff: 'Before and after', brk: 'What damage does to it', free: 'Everyone', suponly: 'Supporters', top: 'Top speed', kmh: 'km/h', stall: 'Stall speed', brake: 'Braking', cmp: 'Compared with the rest', cmpS: 'Top speed (km/h)', cmpM: 'Weight (tonnes)', cmpN: 'This one is in red.',
     contribute: 'Contribute', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', wheel: 'Weapon wheel', hold: 'Hold Q', other: '中文', open: 'Open page', edit: 'Edit this page', next: 'Next', prev: 'Previous', none: 'Nothing found. Try another word.', hint: 'Type a name, Enter to open',
     mag: 'Magazine', rpm: 'Fire rate', rpmU: 'rpm', mode: 'Action', auto: 'Automatic', semi: 'Semi-auto', reload: 'Reload', sec: 's', perShell: 's / shell', v: 'Velocity', vU: 'm/s', pen: 'Penetration', penU: 'cm', pellets: 'Pellets', rounds: 'rounds', kick: 'Muzzle rise per shot', ads: 'Aim time',
     weight: 'Weight', material: 'Material', hit: 'Hit hard', cut: 'Shot or cut', fire: 'In fire', people: 'On people', cars: 'On cars', none1: 'Nothing', stats: 'Stats', kinds: 'Types', att: 'Attachments', kits: 'Kits', gear: 'Front gear', wheels: 'Wheels', drive: 'Driving', same: 'More', combos: 'Combinations', combosT: 'Two kinds of extreme weather at once affect each other:',
@@ -42,31 +43,33 @@ const UI = {
     tier: { name: 'Tier list', title: '{s} tier list', my: 'My {s} tier list', q: '{n}: which tier?', all: 'Rank {s} from S to F', go: 'Start ranking', see: 'See my list', put: 'Drag a picture into a tier, or tap one and choose its tier. On a keyboard, focus a picture and press S, A, B, C, D or F. When you are done, save the list as an image and share it.', pool: 'Not ranked yet', done: 'Everything is ranked', img: 'Save as image', reset: 'Start over', undo: 'Undo', out: 'Remove', pick: 'Which tier?', ttl: 'Title', save: 'Save image', share: 'Share', copy: 'Copy image', copied: 'Copied', first: 'Rank at least one first', js: 'This page needs JavaScript.' },
   },
 };
-const SECS = ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'controls', 'history'];
+const SECS = ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'supporter', 'controls', 'history'];
 /** 上方導覽列放不下的分區：配件算在「武器」底下（頁尾、搜尋、首頁都找得到）*/
 const UNDER = { attachments: 'weapons' };
 /** 可以排 Tier list 的分區 */
 const TIERS = ['maps', 'weapons', 'attachments', 'vehicles', 'history'], RANKS = ['S', 'A', 'B', 'C', 'D', 'F'];
 /** 上方導覽列的短名稱、首頁卡片的一句話和照片 */
 const NAV = {
-  zh: { maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '天氣', guide: '玩法', lore: '世界觀', controls: '操作', history: '版本' },
-  en: { maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Weather', guide: 'Guides', lore: 'Lore', controls: 'Controls', history: 'Versions' },
+  zh: { maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '天氣', guide: '玩法', lore: '世界觀', supporter: 'Supporter', controls: '操作', history: '版本' },
+  en: { maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Weather', guide: 'Guides', lore: 'Lore', supporter: 'Supporter', controls: 'Controls', history: 'Versions' },
 };
 const LINE = {
-  zh: { maps: '每張圖有哪些設施、能玩什麼', scen: '有規則、有任務、有結局', weapons: '數值、配件和彈道圖表', attachments: '效果、裝得上的槍、以前的樣子', vehicles: '地上跑的、水上漂的、天上飛的', tools: '急救、繩索、封鎖線', items: '丟得動、砸得爛的東西', weather: '一支手機就能開的災難', guide: '從第一局到蓋電路', lore: '新聞、群島和都市傳說', controls: '每一種操作的按鍵', history: '每一版改了什麼' },
-  en: { maps: 'What each map has and what to do there', scen: 'Rules, goals and endings', weapons: 'Stats, attachments and ballistics', attachments: 'Effects, fitting guns and old looks', vehicles: 'On land, on water and in the air', tools: 'First aid, ropes and barrier tape', items: 'Things to throw and break', weather: 'Disasters you start from a phone', guide: 'From your first game to circuits', lore: 'News, islands and urban legends', controls: 'Every key for every vehicle', history: 'What changed in each version' },
+  zh: { maps: '每張圖有哪些設施、能玩什麼', scen: '有規則、有任務、有結局', weapons: '數值、配件和彈道圖表', attachments: '效果、裝得上的槍、以前的樣子', vehicles: '地上跑的、水上漂的、天上飛的', tools: '急救、繩索、封鎖線', items: '丟得動、砸得爛的東西', weather: '一支手機就能開的災難', guide: '從第一局到蓋電路', lore: '新聞、群島和都市傳說', supporter: '指令、限定配備和更多天災', controls: '每一種操作的按鍵', history: '每一版改了什麼' },
+  en: { maps: 'What each map has and what to do there', scen: 'Rules, goals and endings', weapons: 'Stats, attachments and ballistics', attachments: 'Effects, fitting guns and old looks', vehicles: 'On land, on water and in the air', tools: 'First aid, ropes and barrier tape', items: 'Things to throw and break', weather: 'Disasters you start from a phone', guide: 'From your first game to circuits', lore: 'News, islands and urban legends', supporter: 'Commands, exclusive gear, more disasters', controls: 'Every key for every vehicle', history: 'What changed in each version' },
 };
-const COVER = { maps: 'places/kt_plaza', scen: 'maps/big/cqb', weapons: 'weapons/ak', attachments: 'attachments/prism', vehicles: 'vehicles/firetruck', tools: 'weapons/keepout', items: 'items/crate', weather: 'weather/tornado', guide: 'places/xray', lore: 'lore/ship', controls: 'maps/lab', history: 'history/' + G.version };
+const COVER = { maps: 'places/kt_plaza', scen: 'maps/big/cqb', weapons: 'weapons/ak', attachments: 'attachments/prism', vehicles: 'vehicles/firetruck', tools: 'weapons/keepout', items: 'items/crate', weather: 'weather/tornado', guide: 'places/xray', lore: 'lore/ship', supporter: 'supporter/steve', controls: 'maps/lab', history: 'history/' + G.version };
 /** 玩法頁的順序跟縮圖 */
 const GUIDES = { start: 'maps/lab', body: 'places/xray', firstaid: 'weapons/aed', survival: 'places/police', multiplayer: 'history/0.2.1-room', phone: 'places/phone', circuit: 'clips/032-circuit', mods: 'maps/dklab', account: 'places/people', ballistics: 'maps/range' };
 /** 世界觀頁（同玩法頁：content/<語言>/lore/<id>.md）*/
 const LORE = { uma: 'lore/camp', news: 'lore/tower', offshore: 'lore/ship', hospital: 'lore/well', stores: 'maps/heist', eggs: 'maps/ktown' };
-const DOCS = { guide: GUIDES, lore: LORE };
+/** 支持者的分區（12-25 開發者要求：特權分類寫在這裡；其他頁面還是不寫）*/
+const SUPP = { overview: 'supporter/gun2', terminal: 'supporter/steve', disasters: 'weather/tornado', launcher: 'supporter/gun1', fireworks: 'supporter/fw_px', style: 'supporter/edance', modes: 'maps/ktown' };
+const DOCS = { guide: GUIDES, lore: LORE, supporter: SUPP };
 
 // ── 內容 ──────────────────────────────────────────────────
 const content = {};
 for (const l of LANGS) {
-  content[l] = { guide: {}, lore: {} };
+  content[l] = { guide: {}, lore: {}, supporter: {} };
   for (const s of ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather']) content[l][s] = split(fs.readFileSync(path.join(HERE, `content/${l}/${s}.md`), 'utf8'));
   for (const k of Object.keys(DOCS)) for (const g of Object.keys(DOCS[k])) {
     const s = fs.readFileSync(path.join(HERE, `content/${l}/${k}/${g}.md`), 'utf8'), m = s.match(/^# (.+)\n([\s\S]*)/);
@@ -150,6 +153,7 @@ function specs(sec, x, l) {
     R.push([u.ads, `${+s.ads.toFixed(2)} ${u.sec}`]);
   }
   if (x.kg) R.push([u.weight, kg(x.kg, l)]);
+  if (x.spd) { R.push([u.top, `${x.spd.kmh} ${u.kmh}`, Math.min(1, x.spd.kmh / 220)]); if (x.spd.stall) R.push([u.stall, `${x.spd.stall} ${u.kmh}`]); if (x.spd.g) R.push([u.brake, `${x.spd.g} g`]); }
   if (sec === 'items') {
     const fx = (k) => (!k || k === 'none' ? u.none1 : nm(G.fx[k], l) || k), many = (a) => a.map(fx).join(l === 'zh' ? '、' : ', ');
     R.push([u.material, nm(G.mat[x.mat], l)], [u.hit, fx(x.blunt)], [u.cut, fx(x.sharp)], [u.fire, fx(x.fire)]);
@@ -208,11 +212,21 @@ function placeMap(id, l, R) {
   return `<div class="pmap${h > w * 1.1 ? ' tall' : ''}" data-pm><div class="pm" style="aspect-ratio:${w}/${h}"><div class="pz"><img src="${R}assets/img/${M.img}.webp" alt="" width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">${M.pins.map((p, n) => `<button type="button" class="pin" data-i="${n}" style="left:${((p[0] - x0) / w * 100).toFixed(2)}%;top:${((p[1] - z0) / h * 100).toFixed(2)}%" aria-label="${n + 1} ${esc(p[2 + i])}"><i>${M.tags?.[n] || n + 1}</i><span>${esc(p[2 + i])}</span></button>`).join('')}</div><div class="zb"><button type="button" data-z="1" aria-label="${u.zin}">+</button><button type="button" data-z="-1" aria-label="${u.zout}">-</button><button type="button" data-z="0">${u.zfit}</button></div></div>
 <ol class="ps">${M.pins.map((p, n) => `<li data-i="${n}"><button type="button"><i>${M.tags?.[n] || n + 1}</i><b>${esc(p[2 + i])}</b></button><div class="pd">${p[6] ? `<img src="${R}assets/img/${p[6]}.webp" alt="" width="960" height="600" loading="lazy" decoding="async">` : ''}<p>${esc(p[4 + i])}</p>${p[7] ? `<a href="${R}${l}/${p[7]}/">${esc(nameOf(...p[7].split('/'), l))}</a>` : ''}</div></li>`).join('')}</ol></div><p class="cap">${u.maphint}</p>`;
 }
+/** 會爆的武器：炸藥量（公斤 TNT），照 explosion.js / grenade.js / drone.js / launcher.js */
+const HG = [['手榴彈', 'Hand grenade'], 0.25, 'main'];
+const TNT = { grenade: [[['手榴彈', 'Hand grenade'], 0.25, 'hot']], c4: [[['C4 一塊', 'One block of C4'], 0.75, 'hot'], HG], drone: [[['自殺無人機', 'Kamikaze drone'], 1, 'hot'], HG], rocket: [[['無後座力炮', 'Recoilless'], 0.9, 'hot'], [['反坦克', 'Anti-tank'], 0.6, 'mid'], HG], missile: [[['地獄火', 'Hellfire'], 3.6, 'hot'], [['常規', 'Standard'], 2.4, 'mid'], HG], rccar: [[['炸彈套件', 'Bomb kit'], 0.6, 'hot'], HG] };
+const wN = (l) => (w) => nm(w.name, l), wH = (l, R) => (w) => `${R}${l}/weapons/${w.id}/`;
 const BLOCK = {
   ballistics: (l, R) => compare(G.weapons, l, (w) => nm(w.name, l), (w) => `${R}${l}/weapons/${w.id}/`),
   stores: (l) => G.stores.map((s) => `<h3>${esc(nm(KIND[s.kind], l))}</h3><div class="signs">${s.list.map((x) => `<figure>${sign(x)}${x.ad ? `<figcaption><b>${esc(x.ad[0])}</b><small>${esc(x.ad[1])}</small></figcaption>` : ''}</figure>`).join('')}</div>`).join(''),
   ads: () => `<div class="signs">${G.ads.map((x) => `<figure>${sign({ ...x, sub: x.head })}<figcaption><small>${esc(x.line)}</small></figcaption></figure>`).join('')}</div>`,
   vehbrands: (l, R) => `<div class="brands">${VB.map(([b, ...V]) => `<figure><div${b === 'sdall' ? ' class="lt"' : ''}><img src="${R}assets/img/brands/${b}.webp" alt="${esc(b)}" loading="lazy"></div><figcaption>${V.map((v) => `<a href="${R}${l}/vehicles/${v}/">${esc(nameOf('vehicles', v, l))}</a>`).join(l === 'zh' ? '、' : ', ')}</figcaption></figure>`).join('')}</div>`,
+  bodies: (l, R) => GD.bodies(G.weapons, PEN, l, wN(l), wH(l, R)), ammobodies: (l) => GD.ammo(G.weapons, PEN, l), bones: (l) => GD.bones(l), armor: (l, R) => GD.armor(G.weapons, l, wN(l), wH(l, R)), through: (l, R) => GD.through(G.weapons, l, wN(l), wH(l, R)), loud: (l, R) => GD.loud(G.weapons, l, wN(l), wH(l, R)),
+  blasts: (l) => blastChart(l, (l === 'zh' ? [['手榴彈', 0.25, 'dim'], ['無人機', 1, 'main'], ['常規導彈', 2.4, 'hot'], ['坦克砲彈殉爆', 6, 'mid']] : [['Hand grenade', 0.25, 'dim'], ['Drone', 1, 'main'], ['Standard missile', 2.4, 'hot'], ['Tank ammo cook-off', 6, 'mid']]), 18),
+  terminal: (l, R, k) => `<div class="tbl cmd"><table><tbody>${G.sup.term[k].map((c) => `<tr><td><code>/${esc(c.id)}</code></td><td>${esc(nm(c.desc, l))}</td></tr>`).join('')}</tbody></table></div>`,
+  supwear: (l, R) => `<div class="shots n4">${G.sup.wear.filter((x) => has(`img/supporter/wear_${x.id}.webp`)).map((x) => figure(`${R}assets/img/supporter/wear_${x.id}.webp`, nm(x.name, l))).join('')}</div>`,
+  combos: (l, R) => `<div class="tbl"><table><tbody>${G.combos.map((c) => `<tr><td>${[c.a, c.b].map((d) => `<a href="${R}${l}/weather/${d}/">${esc(nameOf('weather', d, l))}</a>`).join(' + ')}</td><td>${esc(nm(c.t, l))}</td></tr>`).join('')}</tbody></table></div>`,
+  charms: (l) => `<ul>${G.sup.charm.map((c) => `<li>${esc(nm(c.name, l))}</li>`).join('')}</ul>`, termpic: (l, R) => figure(`${R}assets/img/supporter/term_${l}.webp`, l === 'zh' ? '終端機' : 'The terminal'),
   tips: (l) => `<ul class="tips">${G.tips.map((x) => `<li>${esc(nm(x, l))}</li>`).join('')}</ul>`,
 };
 
@@ -237,7 +251,7 @@ const ctxOf = (l, R, where) => ({
   },
   block: (n, a) => {
     if (n === 'map') { if (PL.maps[a]) return placeMap(a, l, R); bad.push(`${where}：places.json 沒有 ${a}`); return ''; }
-    if (BLOCK[n]) return BLOCK[n](l, R);
+    if (BLOCK[n]) return BLOCK[n](l, R, a);
     if (n !== 'circuit') { bad.push(`${where}：沒有 {{${n}}}`); return ''; }
     return `<div class="rows parts">${G.circuit.map((c) => `<div class="r"><img src="${R}assets/img/circuit/${c.id}.webp" alt="" width="160" height="100" loading="lazy"><span><b>${esc(nm(c.name, l))}</b><small>${esc(nm(c.desc, l))}</small></span></div>`).join('')}</div>`;
   },
@@ -253,7 +267,7 @@ function page({ l, at, sec = '', title, desc = '', body, home = false, tier = nu
   const u = UI[l], R = '../'.repeat(at.split('/').filter(Boolean).length + 1), o = l === 'zh' ? 'en' : 'zh';
   const full = home ? u.wiki : `${title} | ${u.wiki}`;
   const top = `<header class="top"><div class="bar">
-<a class="logo" href="${R}${l}/" aria-label="${u.wiki}"><img src="${R}assets/img/ui/logo_w.webp" alt="" width="420" height="194"><span>Wiki</span></a>
+<a class="logo" href="${R}${l}/" aria-label="${u.wiki}"><img src="${R}assets/img/ui/logo_kad.webp" alt="" width="381" height="184"><span>Wiki</span></a>
 <nav id="tabs" aria-label="${u.menu}">
 ${SECS.filter((s) => !UNDER[s]).map((s) => `<a href="${R}${l}/${s}/"${s === sec ? ' class="on" aria-current="page"' : s === UNDER[sec] ? ' class="on"' : ''}>${NAV[l][s]}</a>`).join('\n')}
 <a class="alt" href="${R}${l}/contribute/">${u.contribute}</a>
@@ -269,7 +283,9 @@ ${SECS.filter((s) => !UNDER[s]).map((s) => `<a href="${R}${l}/${s}/"${s === sec 
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc.slice(0, 150))}">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="${R}assets/img/ui/icon.png">
+<link rel="icon" sizes="48x48" href="${R}assets/img/ui/icon-48.png">
+<link rel="icon" sizes="192x192" href="${R}assets/img/ui/icon.png">
+<link rel="apple-touch-icon" href="${R}assets/img/ui/apple-touch.png">
 <link rel="canonical" href="${SITE.url}${l}/${at}">
 ${LANGS.map((x) => `<link rel="alternate" hreflang="${UI[x].html}" href="${SITE.url}${x}/${at}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${SITE.url}en/${at}">
@@ -331,7 +347,7 @@ ${big ? `<div class="ban">${big}${head}</div>` : head}
 <div class="stk">${H2.length > 2 ? `<nav class="toc" aria-label="${u.toc}"><b>${u.toc}</b>${H2.map((t, i) => `<a href="#${i === H2.length - 1 && REp.length ? 'rel' : `s${i + 1}`}">${t}</a>`).join('')}</nav>` : ''}${edit ? `<a class="ed" href="${edit}" rel="noopener">${u.edit}</a>` : ''}</div></aside>
 <article class="md">${html}
 ${REp.length ? `<h2 id="rel">${u.rel}</h2><div class="rg">${REp.map(([s, x]) => thumb(`${R}${l}/${s}/${x}/`, picOf(`${s}/${x}`, R), nameOf(s, x, l), NAV[l][s])).join('')}</div>` : ''}</article>
-<div class="end">${same?.length ? `<h2>${esc(u.more.replace('{s}', l === 'zh' ? NAV[l][sec] : NAV[l][sec].toLowerCase()))}</h2><div class="grid six">${same.map(card).join('')}</div>` : ''}
+<div class="end">${same?.length ? `<h2>${esc(u.more.replace('{s}', l === 'zh' ? u[sec] : NAV[l][sec].toLowerCase()))}</h2><div class="grid six">${same.map(card).join('')}</div>` : ''}
 <div class="pn">${nb(prev, 'prev')}${nb(next, 'next')}</div></div>
 </main>`;
 }
@@ -363,7 +379,7 @@ for (const l of LANGS) {
 <a class="cap" href="maps/ktown/">${esc(nameOf('maps', 'ktown', l))}</a><div class="dots" hidden>${HERO.map((m, i) => `<button type="button"${i ? '' : ' class="on"'} aria-label="${i + 1}"></button>`).join('')}</div></section>
 <div class="wrap">
 <section class="gp secs"><div class="grid four">${['maps', 'scen', 'weapons', 'vehicles'].map((s) => card({ href: `${s}/`, title: u[s], small: `${cnt(s)}`, pic: `<img src="${im(COVER[s])}" alt="" width="960" height="600">`, desc: LINE[l][s] })).join('')}</div>
-<div class="mini">${['attachments', 'tools', 'items', 'weather', 'guide', 'lore', 'controls', 'history'].map((s) => thumb(`${s}/`, `<img src="${im(COVER[s])}" alt="" width="160" height="100" loading="lazy">`, u[s], LINE[l][s])).join('')}</div></section>
+<div class="mini">${['attachments', 'tools', 'items', 'weather', 'guide', 'lore', 'supporter', 'controls', 'history'].map((s) => thumb(`${s}/`, `<img src="${im(COVER[s])}" alt="" width="160" height="100" loading="lazy">`, u[s], LINE[l][s])).join('')}</div></section>
 <section class="gp tour"><a class="ph" href="maps/ktown/"><img src="${im('maps/top/ktown')}" alt="${esc(nameOf('maps', 'ktown', l))}" width="1142" height="1400" loading="lazy">${PL.maps.ktown.pins.map((p) => `<i style="left:${((p[0] + 540) / 1060 * 100).toFixed(1)}%;top:${((p[1] + 540) / 1300 * 100).toFixed(1)}%"></i>`).join('')}</a>
 <div><h2>${u.ktt}</h2><p>${u.ktx.replace('{n}', PL.maps.ktown.pins.length)}</p><div class="grid">${['places/kt_beach', 'places/kt_crater', 'places/airport', 'places/kt_harbor'].map((f) => { const p = PL.maps.ktown.pins.find((x) => x[6] === f); return card({ href: `maps/ktown/#${PL.maps.ktown.pins.indexOf(p) + 1}`, title: p[2 + li(l)], pic: `<img src="${im(f)}" alt="" width="960" height="600" loading="lazy">` }); }).join('')}</div><a class="btn go" href="maps/ktown/">${u.ktb}</a></div></section>
 <section class="gp"><h2>${u.newt}</h2><div class="grid four">${['start', 'body', 'firstaid', 'multiplayer'].map((g) => card(doc('guide', g, R))).join('')}</div></section>
@@ -389,7 +405,7 @@ for (const l of LANGS) {
       body: (R) => index(l, R, { sec, title: u[sec], intro: md(C[sec].intro, ctx(R, `${sec}.md`)), big: ['maps', 'scen', 'weather', 'vehicles'].includes(sec), act: tierAct(sec, R),
         groups: cats.map((c) => ({ name: c ? grpName(sec, c, l) : '', list: L.filter((x) => (x.grp || '') === c).map((x) => { const t = tile(sec, x, R, ''); return ['maps', 'scen', 'weather', 'vehicles'].includes(sec) ? t : { ...t, desc: '' }; }) })),
         tools: sec === 'weapons' ? `<button type="button" class="btn" data-wheel>${u.wheel}<kbd>Q</kbd></button>` : '',
-        after: sec === 'weapons' ? `<section class="xt"><h2>${u.attachments}</h2><div class="rg">${list.attachments.map((x) => thumb(`${R}${l}/attachments/${x.id}/`, pic(x, R), nm(x.name, l), grpName('attachments', x.grp, l))).join('')}</div><a class="btn" href="${R}${l}/attachments/">${u.attall}</a></section>` : sec === 'weather' ? `<section class="md"><h2>${u.combos}</h2><p>${u.combosT}</p><ul>${G.combos.map((c) => `<li>${esc(nm(c, l))}</li>`).join('')}</ul></section>` : '' }),
+        after: sec === 'weapons' ? `<section class="xt"><h2>${u.attachments}</h2><div class="rg">${list.attachments.map((x) => thumb(`${R}${l}/attachments/${x.id}/`, pic(x, R), nm(x.name, l), grpName('attachments', x.grp, l))).join('')}</div><a class="btn" href="${R}${l}/attachments/">${u.attall}</a></section>` : '' }),
     });
     add(sec, '', u[sec], UI[l === 'zh' ? 'en' : 'zh'][sec], '');
     L.forEach((x, i) => {
@@ -400,6 +416,11 @@ for (const l of LANGS) {
         body: (R) => {
           let h = md(src.replace(/^### /gm, '## '), ctx(R, `${sec}.md#${x.id}`));
           if (x.stat && x.bal) h += `<h2>${chartTitle(l)}</h2>${gunCharts(x, G.weapons, l, (w) => nm(w.name, l))}<p><a href="${R}${l}/guide/ballistics/">${compareTitle(l)}</a></p>`;
+          if (x.stat && x.bal) h += `<h2>${u.after}</h2>${gunMore(x, PEN, l, wN(l))}<p><a href="${R}${l}/guide/ballistics/">${esc(nameOf('guide', 'ballistics', l))}</a></p>`;
+          if (sec === 'weapons' && TNT[x.id]) h += `<h2>${l === 'zh' ? '爆炸壓力' : 'Blast pressure'}</h2>${blastChart(l, TNT[x.id].map(([n, k, c]) => [n[li(l)], k, c]), 15)}`;
+          if (sec === 'vehicles' && x.spd) { const B = (t, f, s) => bars(t, u.cmpN, [...G.vehicles].filter((v) => f(v)).sort((a, b) => f(b) - f(a)).map((v) => ({ href: `../${v.id}/`, n: nm(v.name, l), v: f(v), txt: s(f(v)), on: v.id === x.id }))); h += `<h2>${u.cmp}</h2><div class="charts">${B(u.cmpS, (v) => v.spd.kmh, String)}${B(u.cmpM, (v) => v.kg / 1000, (n) => (n < 1 ? n.toFixed(2) : n.toFixed(1)))}</div>`; }
+          if (sec === 'attachments') { const c = attCharts(x, G.weapons, l, wN(l), wH(l, R)); if (c) h += `<h2>${u.diff}</h2>${c}`; }
+          if (sec === 'items') { const c = itemMore(x, G.weapons, l, wN(l), wH(l, R), (k) => nm(G.fx[k], l) || k); if (c) h += `<h2>${u.brk}</h2>${c}`; }
           if (x.vars?.length) h += `<h2>${u.kinds}</h2>${cards(x.vars, l)}`;
           const AT = Object.entries(x.att || {}).filter(([, A]) => A.some((a) => !STOCK.includes(a)));
           for (const [k, A] of AT) { if (k === AT[0][0]) h += `<h2>${u.att}</h2>`; h += `<h3>${esc(nm(G.slots[k], l))}</h3><div class="rg">${A.map((a) => list.attachments.find((y) => y.id === a)).filter(Boolean).map((y) => thumb(`${R}${l}/attachments/${y.id}/`, pic(y, R), nm(y.name, l), x.stat && y.eff.cap ? `${y.eff.cap[x.id]} ${u.rounds}` : '')).join('')}</div>`; }
@@ -408,7 +429,7 @@ for (const l of LANGS) {
           if (x.drive) h += `<h2>${u.drive}</h2>${keys(nm(x.drive, l), l)}`;
           const near = L.filter((y) => y !== x && (!x.sub || (y.sub === x.sub && y.grp === x.grp))).sort((a, b) => (b.grp === x.grp) - (a.grp === x.grp));
           const B = has(`img/maps/big/${x.id}.webp`) && (sec === 'maps' || sec === 'scen') ? `<img src="${R}assets/img/maps/big/${x.id}.webp" alt="" width="1600" height="1000" fetchpriority="high">` : '', I = sec === 'maps' && PL.info[x.id], lk = (s, id) => `<a href="${R}${l}/${s}/${id}/">${esc(nameOf(s, id, l))}</a>`, J = l === 'zh' ? '、' : ', ';
-          const facts = I ? [[u.type, esc(nm(I.type, l))], I.cars.length && [u.parked, I.cars.map((v) => lk('vehicles', v)).join(J)], I.go.length && [u.go, I.go.map((g) => `${lk('maps', g[0])}<small>${esc(g[1 + li(l)])}</small>`).join('')], G.allow[x.id]?.length && [u.wx, G.allow[x.id].map((d) => lk('weather', d)).join(J)]].filter(Boolean) : sec === 'attachments' ? attFacts(x, l, R) : [];
+          const facts = I ? [[u.type, esc(nm(I.type, l))], I.cars.length && [u.parked, I.cars.map((v) => lk('vehicles', v)).join(J)], I.go.length && [u.go, I.go.map((g) => `${lk('maps', g[0])}<small>${esc(g[1 + li(l)])}</small>`).join('')], G.allow[x.id]?.length && [u.wx, G.allow[x.id].map((d) => lk('weather', d)).join(J)]].filter(Boolean) : sec === 'attachments' ? attFacts(x, l, R) : sec === 'items' ? itemFacts(x, l) : [];
           return entry(l, R, { sec, key: `${sec}/${x.id}`, big: B, facts, img: pic(x, R, false), title, lead, html: h, spec: specs(sec, x, l), edit: editUrl(`content/${l}/${sec}.md`),
             same: [...new Set([...near, ...L.filter((y) => y !== x && y.grp === x.grp)])].slice(0, 6).map((y) => ({ href: `../${y.id}/`, title: nm(y.name, l), pic: pic(y, R) })),
             prev: L[i - 1] && { id: L[i - 1].id, title: nm(L[i - 1].name, l) }, next: L[i + 1] && { id: L[i + 1].id, title: nm(L[i + 1].name, l) } });
@@ -502,7 +523,8 @@ for (const f of files.filter((x) => x.endsWith('.html') && x !== '404.html' && !
     if (!set.has(p.replace(/\/$/, '')) || (u.endsWith('/') && !set.has(path.join(p, 'index.html')))) bad.push(`壞連結 ${f} → ${u}`);
   }
   if (/\p{Extended_Pictographic}/u.test(s.replace(/[©®™↔]/g, ''))) bad.push(`有 Emoji：${f}`);
-  if (/支持者|supporter/i.test(s)) bad.push(`有支持者功能：${f}`);
+  // 支持者的東西只寫在自己的分區（導覽列、頁尾、連過去的連結不算）
+  if (!/[\\/]supporter[\\/]/.test(f) && /支持者|supporter/i.test(s.replace(/<head>[\s\S]*?<\/head>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<a [^>]*supporter\/[^>]*>[\s\S]*?<\/a>/g, ''))) bad.push(`支持者的東西要寫在 supporter 分區：${f}`);
   if (/>undefined<|>null<|undefined /.test(s)) bad.push(`有 undefined / null：${f}`);
 }
 const stale = files.filter((f) => f.endsWith('.html') && fs.statSync(path.join(OUT, f)).mtimeMs < T0 - 2000);

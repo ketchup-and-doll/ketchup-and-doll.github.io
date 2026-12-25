@@ -1,19 +1,56 @@
 Press `L` while holding a gun to customize it: `RMB` changes the slot, `Wheel` changes the part, and `L` closes it again. Parts that have been redesigned show their old and new looks side by side.
 
 ## suppressor
-Cuts the sound to about a third and hides the muzzle flash. It is not silent: people nearby still react, only from about two thirds of the usual distance.
-- It will not fit the revolver, which leaks gas at the cylinder, or the sawed-off, which has no thread.
-- The [[weapons/vss]] has a built-in suppressor already.
-- Its shape has not changed since 0.1.0.
+Only 30% of the sound is left, and there is no muzzle flash. You are not silent, though. People nearby still react, just within 65% of the usual range.
+### What changes
+- **How far it carries**: the [[weapons/ak]] drops from 90 meters to 58.5, the [[weapons/pistol]] from 60 to 39.
+- **How scared people get**: quieter shots add less fear. At 25 meters, one shot from an AK puts people on alert. With a suppressor it does not.
+- **Muzzle climb**: 10% less, thanks to the extra weight up front.
+- **The bullet**: 3% faster, with about 6% more energy.
+- **The cost**: aiming takes 0.03 seconds longer.
+### When it does not help
+- A bullet passing within 1.5 meters of someone's head always scares them, however quiet the gun was.
+- Someone falls down right in front of them.
+- Shooting from behind a wall counts the same distance. It is no quieter.
+### Guns that cannot take one
+- Revolvers leak at the cylinder, and the sawed-off has no thread.
+- The [[weapons/vss]] has one built in, and it beats every gun with a suppressor: people only notice within about 4 meters.
+- It has looked the same since 0.1.0.
 
 ## comp
-Vents gas up and to the sides to hold the muzzle down. You feel it most in full auto. The gun gets a little louder.
-- Shares a slot with the suppressor, so you pick one.
-- Its shape has not changed since 0.1.0.
+Sends the gas up and to the sides to hold the muzzle down. You notice it most when holding the trigger on an automatic.
+### What changes
+- **Muzzle climb**: 32% less.
+- **Side to side**: 40% less.
+- **Spread growth**: each shot adds 20% less.
+- **The cost**: 10% louder.
+### Compensator or suppressor
+They share the same slot, so pick one.
+
+| | Suppressor | Compensator |
+|---|---|---|
+| Muzzle climb | 10% less | 32% less |
+| Side to side | Same | 40% less |
+| Sound | 30% left | 10% more |
+| Aiming | 0.03 s slower | Same |
+
+Sneaking in calls for the suppressor. If they already know you are there, take the compensator.
+- Single shots hardly show the difference. Holding the trigger does.
+- It has looked the same since 0.1.0.
 
 ## choke
-Shotguns only. Keeps the pellets closer together, so you can hit from further away.
-- It only affects shells that fire many pellets. It does nothing for beanbags.
+Shotguns only. Pellets spread at 55% of the normal angle, so you can stand further back.
+### What changes
+- You get the same pattern size from about 1.8 times the distance.
+- More pellets land, so it feels stronger. Each pellet is exactly as strong as before.
+- Up close it works against you. The pellets share one hole, and if your aim is off, all of them miss.
+### Which shells it suits
+| Shell | Any use? |
+|---|---|
+| [[attachments/12ga]] | The most |
+| [[attachments/20ga]] | Yes, it spreads wider to begin with |
+| [[attachments/dragon]] | Yes, but it still only flies 45 meters |
+| [[attachments/bean]] | No, it fires a single bag |
 
 ## bayonet
 Only for the [[weapons/musket]]. A musket takes ten seconds to load, and this is what keeps you alive in the meantime.
@@ -51,7 +88,11 @@ It used to be called the "3x prism". The zoom was fixed, and it was a plain stra
 ![0.1.0](attachments/prism-old.webp)
 ![Now](attachments/prism.webp)
 
-Here it is on an AK in the 0.1.0 gunsmith menu:
+This is the 0.1.0 gunsmith menu. The AK is wearing that 3x prism, a straight tube on top of the receiver, as thick at the front as at the back.
+
+Look further down and you can also see the [[attachments/drum]] mounted the wrong way. Its round face points left and right, a full 90 degrees off. It stayed like that until 0.1.5.
+
+The menu only had three slots back then: muzzle, optic and magazine. Lights, launchers and ammo types came later.
 
 ![0.1.0: 3x prism and drum magazine](history/0.1.0-gunsmith.webp)
 

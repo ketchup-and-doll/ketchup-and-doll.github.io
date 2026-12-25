@@ -32,10 +32,19 @@ const VARIANTS = {
   flamer: ['fl', 'fuel', 'acid', 'ln2', 'water', 'mud', 'lava'], rocket: ['rl', 'normal', 'stinger', 'at'], crossbow: ['cb', 'normal', 'pierce', 'fire', 'bomb', 'pixel', 'firework'], smoke: ['sm', 'smoke', 'teargas', 'poison', 'signal'],
   missile: ['@msl', 'std', 'hellfire', 'patriot'], rccar: ['@rcc', 'cam', 'bomb', 'gun', 'suck'], syringe: ['sg', 'painkiller', 'hemostat', 'sedative', 'zserum', 'rage', 'mrage', 'restore', 'esyringe'], builder: ['@bd', 'b', 'c', 'x'],
 };
+/** 載具的極速（公里 / 時）、煞車（g）：內建的在程式裡、其他的在 models/<編號>/<編號>.json */
+const SPD = (() => {
+  const all = (f) => [...read(f).matchAll(/accel: ([\d.]+), vmax: ([\d.]+)(?:, brake: ([\d.]+))?/g)].map((m) => ({ kmh: Math.round(m[2] * 3.6), acc: +m[1] || undefined, g: m[3] ? +(m[3] / 9.81).toFixed(2) : undefined }));
+  const c = all('src/world/car.js'), w = all('src/world/watercraft.js'), o = { sedan: c[0], ev: c[1], bus: c[2], moto: all('src/world/moto.js')[0], boat: w[0], jetski: w[1], heli: all('src/world/heli.js')[0] };
+  for (const id of ['firetruck', 'ambulance', 'tank', 'mower', 'officechair', 'g550', 'tomato01']) { const J = JSON.parse(read(`models/${id}/${id}.json`)), D = J.drive || J.plane; o[id] = { kmh: D.topSpeedKmh, t100: J.drive?.zeroTo100, g: D.brakeG, stall: D.stallKmh }; }
+  o.g550.kmh = 230;   // 遊戲裡限速（g550.js），規格的 620 只有 debug 才開
+  return o;
+})();
 const VEH = ['sedan', 'ev', 'bus', 'moto', 'firetruck', 'ambulance', 'tank', 'mower', 'officechair', 'boat', 'jetski', 'heli', 'g550', 'tomato01'];
 const ITEMS = ['crate', 'plank', 'drum', 'jerrycan', 'pot', 'cone', 'beachball', 'bowling', 'glasstable', 'jersey', 'spikestrip', 'caltrop', 'spikewall', 'mine', 'trampoline', 'gluetrap', 'shockplate', 'embers', 'acidbarrel', 'ln2tank', 'exttank', 'iceblock', 'geldummy', 'tommy'];
 const DIS = ['acid', 'lavarain', 'hail', 'thunder', 'meteor', 'tornado', 'quake', 'volcano', 'worm', 'tsunami', 'flood', 'roach', 'zombie', 'blood', 'invade'];
-const COMBO = ['steam', 'acidwater', 'shock', 'firenado', 'spout', 'roachfly', 'hailstorm', 'acidspin', 'wormquake', 'erupt', 'slosh', 'roachdie', 'roachclimb', 'bloodz', 'bloodwar', 'roachz', 'wormdeep', 'super', 'hailmelt', 'warz'];
+/** 互相影響：從 catalog.js 的清單讀 [災難, 災難, 字串鍵] */
+const COMBO = [...read('src/world/disaster/catalog.js').split('COMBOS = [')[1].split('\n];')[0].matchAll(/\['(\w+)', '(\w+)', '([\w.]+)'\]/g)].map((m) => m.slice(1));
 const CONTROLS = { main: 'controls', mattle: 'controls.mattle', conquest: 'controls.conquest', heist: 'controls.heist', sewer: 'controls.siege' };
 const DRIVE = { boat: 'hint.boat', heli: 'hint.heli', g550: 'hint.plane', tomato01: 'hint.fighter', tank: 'hint.tank', firetruck: 'hint.fire', ambulance: 'hint.amb', mower: 'hint.mower', officechair: 'hint.chair' };
 const KIT = { sedan: ['police'], ev: ['rocket'], heli: ['normal', 'combat', 'heliPolice'], officechair: ['chairStock', 'chairOil'] };
@@ -89,9 +98,10 @@ for (const [cat, G] of Object.entries(WHEEL)) for (const [grp, L] of Object.entr
   weapons.push({
     id: id.replace('.', '-'), cat, grp, name: T(id.startsWith('drag.') ? id : 'tool.' + id), icon: ICON[id] || '', nz: ['grenade', 'flash', 'molotov'].includes(id),
     vars: variant(id),
-    stat: g ? { mag: g.magSize, rpm: g.rpm, auto: !!g.auto, reload: g.shellReload || +g.reloadTime.toFixed(1), shell: !!g.shellReload, v: g.muzzleVelocity, pen: g.penetrationCm, pellets: g.pellets || 0, kick: g.recoilKickUp, ads: g.adsTime } : null,
+    stat: g ? { mag: g.magSize, rpm: g.rpm, auto: !!g.auto, reload: g.shellReload || +g.reloadTime.toFixed(1), shell: !!g.shellReload, v: g.muzzleVelocity, pen: g.penetrationCm, pellets: g.pellets || 0, kick: g.recoilKickUp, side: g.recoilKickSide, ads: g.adsTime } : null,
+    // loud = 槍聲多大、alert = NPC 聽到多遠（60 公尺 x 它）、bone = 打穿一根骨頭等於幾公分
     // 彈道：重量 kg、阻力（每公尺）、重力倍率、歸零距離、最遠、散佈（度：腰射 / 開鏡 / 每發加多少 / 每秒收多少）、彈丸自己的散佈
-    bal: g ? { m: g.bulletMass, k: g.dragK || 0, g: g.gravK || 1, zero: g.zero || 0, max: g.maxRange || 250, hip: g.spreadHip, ads: g.spreadAds, per: g.spreadPerShot, rec: g.spreadRecover, pel: g.pelletSpread || 0 } : undefined,
+    bal: g ? { m: g.bulletMass, k: g.dragK || 0, g: g.gravK || 1, zero: g.zero || 0, max: g.maxRange || 250, hip: g.spreadHip, ads: g.spreadAds, per: g.spreadPerShot, rec: g.spreadRecover, pel: g.pelletSpread || 0, loud: g.loud ?? 1, alert: g.alert ?? g.loud ?? 1, bone: g.boneCostCm } : undefined,
     att: o ? Object.fromEntries(['muzzle', 'optic', 'under', 'side', 'mag', 'ammo'].filter((k) => o[k]).map((k) => [k, o[k]])) : null,
   });
 }
@@ -119,6 +129,18 @@ for (const [k, A] of Object.entries(ATT)) {
   if (o.magSize) A.eff.cap = Object.fromEntries(on.map(([g, slot]) => [g, OVER(g, { [slot]: k }, GUNS[g]).magSize]));
 }
 
+/** 物品的門檻（builtinitems.js DEFS）：重擊 / 銳器 / 火各要幾點傷害才會有反應、爆炸多大、範圍、密度（會不會浮）*/
+const DEFS = (() => { const f = read('src/world/builtinitems.js'), a = f.indexOf('const DEFS = ['), b = f.indexOf('\n];', a); if (a < 0 || b < 0) throw new Error('builtinitems.js 裡找不到 DEFS'); return new Function(`return ${f.slice(f.indexOf('[', a), b + 2)}`)(); })();
+const DENS = { wood: 550, metal: 2500, plastic: 400, glass: 2500, rubber: 300, stone: 2300, cloth: 200, ice: 900 };
+const rule = (id) => {
+  const J = DEFS.find((d) => d.id === id)?.json, on = (o) => (o ? { fx: o.effect, th: o.threshold || 0, ...(o.power && { tnt: o.power }), ...(o.radius && { r: o.radius }) } : null);
+  return J ? { hurt: { blunt: on(J.onBlunt), sharp: on(J.onSharp), fire: on(J.onFire) }, dens: J.physics?.density || DENS[J.material], drag: J.draggable !== false, tnt: J.onCreature?.find((c) => c.power)?.power || 0, tntCar: J.onVehicle?.find((c) => c.power)?.power || 0 } : {};
+};
+/** 支持者分頁：終端機的指令（terminal.js 的清單，說明在字串表）、限定服飾、限定吊飾 */
+const TERM = { free: ['?', 'dailyfx', 'gamemode', 'time', 'elehide'], sup: ['fullammo', 'norecoil', 'bulletfx', 'justword', 'justcoolframe', 'hpset', 'playersize', 'playerspeed', 'jumpbonus', 'noclip', 'fixcar', 'carspeed', 'setplanet', 'npcnodie', 'ironnpc', 'steve', 'dinnerbone', 'couple', 'edance', 'creeperohman', 'safehouse', 'myturn', 'rainblood', 'mirror', 'fullwhite', 'longdark', 'devday', 'kiiheighthightunlock'] };
+{ const f = read('src/ui/terminal.js'), L = [...f.matchAll(/(?:bool|num|pick|fun)\('([a-z]+)'|name: '([a-z?]+)', kind/g)].map((m) => m[1] || m[2]).filter((k) => k !== 'name'); const miss = L.filter((k) => !TERM.free.includes(k) && !TERM.sup.includes(k)); if (miss.length) console.log('終端機有新指令沒列進 TERM：', miss.join(', ')); }
+const setOf = (file, name) => [...read(file).match(new RegExp(`${name} = new Set\\(\\[([^\\]]*)\\]`))[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+
 const old = fs.existsSync(path.join(HERE, 'data/shape.json')) ? JSON.parse(fs.readFileSync(path.join(HERE, 'data/shape.json'), 'utf8')) : { items: {}, veh: {} };
 const out = {
   _: '自動產生（tools/pull.mjs），不要手改；要寫說明請改 content/ 底下的檔案',
@@ -127,14 +149,18 @@ const out = {
   scen: SCEN.map((id) => ({ id, name: T('map.' + id), desc: T(`map.${id}.d`) })),
   cats: Object.fromEntries(Object.entries(WHEEL).map(([c, G]) => [c, { name: T('wheel.cat.' + c), grps: Object.keys(G).map((g) => ({ id: g, name: g === 'all' ? null : T('wheel.g.' + g) })) }])),
   weapons, att: ATT, slots: Object.fromEntries(['muzzle', 'optic', 'under', 'side', 'mag', 'ammo'].map((k) => [k, T('mods.slot.' + k)])),
-  vehicles: VEH.map((id) => ({ id, name: T('it.veh:' + id), desc: T(`it.veh:${id}.d`), drive: DRIVE[id] ? T(DRIVE[id]) : null, kits: (KIT[id] || []).map((k) => ({ name: T('cm.k.' + k) || T('cm.k.' + k.replace('heliPolice', 'police')) || null, desc: T('cm.dk.' + k) })), ...old.veh[id] })),
+  vehicles: VEH.map((id) => ({ id, spd: SPD[id], name: T('it.veh:' + id), desc: T(`it.veh:${id}.d`), drive: DRIVE[id] ? T(DRIVE[id]) : null, kits: (KIT[id] || []).map((k) => ({ name: T('cm.k.' + k) || T('cm.k.' + k.replace('heliPolice', 'police')) || null, desc: T('cm.dk.' + k) })), ...old.veh[id] })),
   gear: ['pushbar', 'bullbar', 'plow', 'spike', 'ramp'].map((k) => ({ name: T('cm.g.' + k), desc: T('cm.d.' + k) })),
   wheels: ['stock', 'runflat', 'spike', 'heavy'].map((k) => ({ name: T('cm.w.' + k), desc: T('cm.dw.' + k) })),
-  items: ITEMS.map((id) => ({ id, name: T('it.' + id), desc: T(`it.${id}.d`), ...old.items[id] })),
+  items: ITEMS.map((id) => ({ id, name: T('it.' + id), desc: T(`it.${id}.d`), ...old.items[id], ...rule(id) })),
   mat: Object.fromEntries(['wood', 'metal', 'plastic', 'glass', 'rubber', 'stone', 'cloth', 'ice'].map((k) => [k, T('item.mat.' + k)])),
   fx: Object.fromEntries(Object.keys(ZH).filter((k) => k.startsWith('item.fx.')).map((k) => [k.slice(8), T(k)])),
   weather: DIS.map((id) => ({ id, name: T(`dis.${id}.n`), short: T(`dis.${id}.s`), desc: T(`dis.${id}.d`) })),
-  combos: COMBO.map((k) => T('dis.cb.' + k)).filter(Boolean),
+  combos: COMBO.map(([a, b, k]) => ({ a, b, t: T(k) })).filter((c) => c.t),
+  sup: {
+    term: Object.fromEntries(Object.entries(TERM).map(([k, L]) => [k, L.map((c) => ({ id: c, desc: T('term.d.' + c) }))])),
+    wear: setOf('src/body/wear.js', 'SUP').map((k) => ({ id: k, name: T('wear.' + k) })), charm: setOf('src/weapons/charm.js', 'PAID_CHARMS').map((k) => ({ id: k, name: T('phone.charm.' + k) })),
+  },
   allow: Object.fromEntries(MAPS.map((m) => [m, (ALLOW[m] || []).filter((d) => DIS.includes(d))])),   // 每張地圖能開哪些極端天氣
   controls: Object.fromEntries(Object.entries(CONTROLS).map(([k, v]) => [k, T(v)])),
   circuit: (old.cir || []).map((k) => ({ id: k, name: T('it.cir.' + k), desc: T(`it.cir.${k}.d`) })),

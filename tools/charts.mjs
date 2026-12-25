@@ -14,11 +14,11 @@ const TXT = {
   en: { ball: 'Ballistics', keep: 'Power left', keepN: 'Bullets get weaker as they fly. A flat line means no falloff until the bullet disappears.', drop: 'Bullet drop', dropN: 'How far below the crosshair the bullet lands.', zero: ' (zeroed at {z} m)', pel: 'Pellets on target', pelN: 'Aiming at the chest: how many of {p} pellets hit on average.', grow: 'Spread while firing', growN: 'Firing as fast as the gun allows.', tgt: 'Accuracy', tgtN: 'Aiming at the chest, standing still. Simulated, muzzle climb not included.', first: 'First shot hits', hip: 'Hip fire', ads: 'Aiming', others: 'Other guns', shot: 'Shot {n}', deg: 'deg', m: 'm', cm: 'cm', nums: 'Show numbers', dist: 'Distance', left: 'Power left', J: 'J', gone: 'Gone after {m} m', d: 'Distance', hit: 'Hit chance', ring: 'Spread width', one: 'One shot', ten: '{n} shots in a row', compare: 'Compare with other guns',
     cE: 'Power per shot', cEn: 'Muzzle energy in joules. Shotguns count every pellet in the shell.', cF: 'Falloff over distance', cFn: 'Only these five have air drag. Every other gun keeps full power out to 250 m.', cS: 'Accuracy', cSn: 'Spread angle. Further left is more accurate.', cD: 'Drop at 100 m', cDn: 'How many cm below the crosshair the bullet lands.', cP: 'How far shotguns reach', name: 'Weapon', drop100: 'Drop at 100 m', max: 'Range', half: 'Half power at', never: 'No falloff', none: 'Out of range' },
 };
-const f1 = (n) => (Math.abs(n) >= 100 ? Math.round(n).toLocaleString('en-US') : String(+n.toFixed(1)));
+export const f1 = (n) => (Math.abs(n) >= 100 ? Math.round(n).toLocaleString('en-US') : String(+n.toFixed(1)));
 const nice = (v) => { const p = 10 ** Math.floor(Math.log10(v)), k = v / p; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 3 ? 3 : k <= 5 ? 5 : 10) * p; };
 
 /** 縱軸：最大值至少 v，刻度都是整齊的數字；回傳 [最大, 幾格] */
-const axis = (v) => { const p = 10 ** Math.floor(Math.log10(v / 5)); for (const k of [1, 2, 5, 10, 20, 50]) { const n = Math.ceil(v / (k * p) - 1e-9); if (n <= 5) return [k * p * Math.max(n, 2), Math.max(n, 2)]; } return [v, 4]; };
+export const axis = (v) => { const p = 10 ** Math.floor(Math.log10(v / 5)); for (const k of [1, 2, 5, 10, 20, 50]) { const n = Math.ceil(v / (k * p) - 1e-9); if (n <= 5) return [k * p * Math.max(n, 2), Math.max(n, 2)]; } return [v, 4]; };
 
 // ── 遊戲的公式 ────────────────────────────────────────────
 export const energy = (w, d = 0) => 0.5 * w.bal.m * (w.stat.v * Math.exp(-w.bal.k * d)) ** 2;
@@ -43,7 +43,7 @@ export function bloom(w, ads, n) {
   return R;
 }
 /** 人的輪廓（公尺，胸口 1.3 = 瞄準點）：頭、身體、手、腿 */
-const inBody = (x, y) => Math.hypot(x, y - 1.62) < 0.12 || (Math.abs(x) < 0.21 && y > 0.92 && y < 1.5) || (Math.abs(x) < 0.3 && y > 0.8 && y < 1.46 && Math.abs(x) > 0.21) || (Math.abs(x) > 0.02 && Math.abs(x) < 0.19 && y > 0 && y <= 0.92);
+export const inBody = (x, y) => Math.hypot(x, y - 1.62) < 0.12 || (Math.abs(x) < 0.21 && y > 0.92 && y < 1.5) || (Math.abs(x) < 0.3 && y > 0.8 && y < 1.46 && Math.abs(x) > 0.21) || (Math.abs(x) > 0.02 && Math.abs(x) < 0.19 && y > 0 && y <= 0.92);
 function pelletsHit(w, d) {
   let s = 12345, n = 0; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, N = 9000, D = Math.PI / 180;
   for (let i = 0; i < N; i++) {
@@ -58,7 +58,7 @@ function pelletsHit(w, d) {
 /**
  * 折線圖。S = [{ n 名稱, p [[x, y]…], c 樣式（hot / main / dim）, tag 線尾的字, at 'r' | 'b' | 't', stop 線到這裡就斷 }]
  */
-function lines({ title, note, cls = '', S, x, y, xu, yu, w = 360, h = 220, right = 14, step = 1, key, xt, inv, ny = 4 }) {
+export function lines({ title, note, cls = '', S, x, y, xu, yu, w = 360, h = 220, right = 14, step = 1, key, xt, inv, ny = 4 }) {
   const L = 40, T = 14, B = h - 30, Rr = w - right, X = (v) => L + (v - x[0]) / (x[1] - x[0]) * (Rr - L), Y = (v) => (inv ? T + (v - y[0]) / (y[1] - y[0]) * (B - T) : B - (v - y[0]) / (y[1] - y[0]) * (B - T)), r = (v) => +v.toFixed(1);
   const ticks = Array.from({ length: ny + 1 }, (_, i) => y[0] + (y[1] - y[0]) * i / ny), xs = xt || Array.from({ length: 5 }, (_, i) => x[0] + (x[1] - x[0]) * i / 4);
   let s = ticks.map((v) => `<line class="gr" x1="${L}" x2="${Rr}" y1="${r(Y(v))}" y2="${r(Y(v))}"/><text x="${L - 6}" y="${r(Y(v) + 4)}" text-anchor="end">${f1(v)}</text>`).join('');
@@ -70,9 +70,9 @@ function lines({ title, note, cls = '', S, x, y, xu, yu, w = 360, h = 220, right
   const data = { L, R: Rr, T, B, x, st: step, xu, yu, s: S.filter((q) => q.c !== 'dim').map((q) => ({ n: q.n, c: q.c, p: q.p.map(([a, b]) => [+a.toFixed(1), +b.toFixed(2)]) })) };
   return `<figure class="ch${w > 500 ? ' wide' : ''}${cls}"><figcaption><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}${key ? `<span class="key">${key.map(([c, n]) => `<span><i class="${c}"></i>${esc(n)}</span>`).join('')}</span>` : ''}</figcaption><div class="pl" data-ch="${esc(JSON.stringify(data))}"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">${s}</svg></div></figure>`;
 }
-const range = (a, b, k) => Array.from({ length: Math.floor((b - a) / k + 1e-6) + 1 }, (_, i) => a + i * k);
+export const range = (a, b, k) => Array.from({ length: Math.floor((b - a) / k + 1e-6) + 1 }, (_, i) => a + i * k);
 
-const ok = (w) => w.stat && w.bal;
+export const ok = (w) => w.stat && w.bal;
 /** 一把槍的頁面：衰減 / 下墜 / 連發 / 靶子 */
 export function gunCharts(w, all, l, name) {
   if (!ok(w)) return '';
@@ -105,7 +105,7 @@ export function gunCharts(w, all, l, name) {
 }
 
 /** 橫條：R = [{ href, n, v, txt }] */
-const bars = (title, note, R) => { const mx = Math.max(...R.map((r) => Math.abs(r.v))); return `<figure class="ch bars"><figcaption><b>${esc(title)}</b><small>${esc(note)}</small></figcaption><div>${R.map((r) => `<a href="${r.href}"><span>${esc(r.n)}</span><i><u style="width:${(100 * Math.max(0, r.v) / mx).toFixed(1)}%"></u></i><b>${esc(r.txt)}</b></a>`).join('')}</div></figure>`; };
+export const bars = (title, note, R) => { const mx = Math.max(...R.map((r) => Math.abs(r.v))); return `<figure class="ch bars"><figcaption><b>${esc(title)}</b><small>${esc(note)}</small></figcaption><div>${R.map((r) => `<a href="${r.href}"${r.on ? ' class="on"' : ''}><span>${esc(r.n)}</span><i><u style="width:${(100 * Math.max(0, r.v) / mx).toFixed(1)}%"></u></i><b>${esc(r.txt)}</b></a>`).join('')}</div></figure>`; };
 
 /** 全部的槍放在一起比 */
 export function compare(all, l, name, href) {

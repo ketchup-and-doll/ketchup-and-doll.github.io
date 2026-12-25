@@ -99,7 +99,7 @@
       [5.7, 0, "販賣機", "Vending machines", "選一樣，飲料或零食就會掉下來。不要一直打它。", "Pick something and a drink or a snack drops out. Do not keep hitting it.", "places/of_o8", "lore/eggs"],
       [13.2, 6.5, "街機", "Arcade machines", "番茄雨和番塊都能玩，第三台故障了。", "Tomato Rain and Matocraft both work. The third one is out of order.", "places/of_o6", "guide/circuit"],
       [13.2, 9.4, "夾娃娃機", "Claw machine", "裝滿番茄和娃娃頭的布偶。只能看，夾不到。", "Full of plush tomatoes and doll heads. It is only for show.", ""],
-      [3.4, 9.4, "手足球台", "Foosball table", "在南邊沙發和遊樂區中間。", "Between the south sofas and the arcade corner.", ""],
+      [3.4, 9.4, "手足球台", "Foosball table", "17han5太懶了，所以他沒有任何玩法。", "17han5 was too lazy, so it has no gameplay at all.", ""],
       [-4.6, 9.6, "沙發區", "Sofas", "黑色的大沙發，旁邊有一圈懶骨頭。", "Big black sofas, next to a ring of beanbags.", "places/of_o5"],
       [-3.6, -11, "靠窗的沙發", "Window sofas", "四組沙發，上面放著毛氈娃娃，可以拿走。", "Four sets of sofas with felt dolls on them. You can take the dolls.", ""],
       [10.2, -0.6, "溜滑梯入口", "Top of the slide", "一路溜到 6 樓。", "Goes all the way down to the 6th floor.", "places/of_o9"]

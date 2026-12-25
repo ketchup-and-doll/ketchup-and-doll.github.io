@@ -22,7 +22,6 @@ With "Realistic emergency calls" on, help drives over from its own station inste
 - Type `/gm 0` for [[guide/survival]]. Break the law there and you will be wanted.
 ### Good to know
 - The clock tower shows the time on your computer.
-- Birds fly off when they hear gunfire.
 - The phone's Map app works in 2D and 3D, and can show floors inside buildings. See [[guide/phone]].
 - If your device is low on memory, turn on "Fog Town mode". Fog covers the distance.
 - Someone on the islands is drawing maps of this city. See [[lore/offshore]].
@@ -59,7 +58,8 @@ The tower stands in downtown [[maps/ktown]], and the windows look out over the w
 {{map office6}}
 ### 7th floor: lounge
 {{map office7}}
-### Things that break
+### Breakable things
+This map has clearly more small breakable objects than any other, because it is also where breaking things gets tested, demonstrated and shown off.
 - Furniture, screens, ceilings and the big windows all break. People really do fall out of a broken window.
 - You can take a screen off the wall and carry it away, still playing.
 - The [[vehicles/officechair]] can be sat on and pushed around.
@@ -125,7 +125,6 @@ A long corridor joining two classrooms. Also known as the Developer MEETING room
 - **Storage room**: behind the locked steel door at the east end, with shelves and chemical barrels. The lock and hinges can be broken or blown off.
 ### See also
 - To find out who is in the storage room, see [[lore/eggs]].
-- For using furniture as a weapon, see [[items]]. Chemical barrels explode easily.
 
 ## platform
 An underground platform with a train every 30 seconds. Please stand behind the yellow line.

@@ -31,7 +31,7 @@ node serve.mjs     本機看：http://localhost:8090
 
 1. `node tools/pull.mjs`（預設讀隔壁的 `../ketchup_and_doll`，只讀不寫）
 2. `data/history.json` 最上面加新版本，封面放 `assets/img/history/版本.webp`（沒有更新日誌的舊版可以用 `note` 寫一段介紹，`top` = 橫幅從圖片最上面開始切）
-3. 新武器 / 新地圖：把 id 加進 `tools/pull.mjs` 開頭的白名單，再到 `content/` 寫說明。沒列到的不會出現（支持者功能、彩蛋、還沒上市的東西就是靠這個擋掉）
+3. 新武器 / 新地圖：把 id 加進 `tools/pull.mjs` 開頭的白名單，再到 `content/` 寫說明。沒列到的不會出現（彩蛋、還沒上市的東西就是靠這個擋掉）。支持者的東西只寫在 `content/<語言>/supporter/`，寫到別頁建置會報錯
 4. `node build.mjs`
 
 ## 上線之後怎麼審批

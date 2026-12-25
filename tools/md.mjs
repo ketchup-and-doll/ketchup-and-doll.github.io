@@ -37,7 +37,7 @@ export function md(src, ctx) {
       for (; i < L.length && (m = L[i].match(/^!\[([^\]]*)\]\(([^)]+)\)$/)); i++) G.push(ctx.img(m[2], m[1]));
       i--;
       if (!G.length) { ctx.bad(`圖片寫法看不懂：${s}`); i++; continue; }
-      out.push(`<div class="shots n${Math.min(G.length, 2)}">${G.join('')}</div>`);
+      out.push(`<div class="shots n${G.length > 6 ? 4 : G.length % 3 === 0 ? 3 : Math.min(G.length, 2)}">${G.join('')}</div>`);
       continue;
     }
     if (/^\|/.test(s) && /^\|[\s:|-]+\|$/.test(L[i + 1] || '')) {

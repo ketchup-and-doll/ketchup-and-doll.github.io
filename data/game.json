@@ -406,6 +406,7 @@
     "pen": 62,
     "pellets": 0,
     "kick": 2.2,
+    "side": 0.8,
     "ads": 0.13
    },
    "bal": {
@@ -418,7 +419,10 @@
     "ads": 0.12,
     "per": 0.8,
     "rec": 6,
-    "pel": 0
+    "pel": 0,
+    "loud": 1,
+    "alert": 1,
+    "bone": 11
    },
    "att": {
     "muzzle": [
@@ -463,6 +467,7 @@
     "pen": 115,
     "pellets": 0,
     "kick": 11,
+    "side": 2.2,
     "ads": 0.17
    },
    "bal": {
@@ -475,7 +480,10 @@
     "ads": 0.1,
     "per": 3.6,
     "rec": 3.5,
-    "pel": 0
+    "pel": 0,
+    "loud": 2,
+    "alert": 2,
+    "bone": 6
    },
    "att": {
     "optic": [
@@ -515,6 +523,7 @@
     "pen": 55,
     "pellets": 0,
     "kick": 1,
+    "side": 0.9,
     "ads": 0.15
    },
    "bal": {
@@ -527,7 +536,10 @@
     "ads": 0.3,
     "per": 0.45,
     "rec": 6,
-    "pel": 0
+    "pel": 0,
+    "loud": 1.05,
+    "alert": 1.05,
+    "bone": 11
    },
    "att": {
     "muzzle": [
@@ -573,6 +585,7 @@
     "pen": 60,
     "pellets": 0,
     "kick": 0.7,
+    "side": 0.5,
     "ads": 0.17
    },
    "bal": {
@@ -585,7 +598,10 @@
     "ads": 0.18,
     "per": 0.3,
     "rec": 7,
-    "pel": 0
+    "pel": 0,
+    "loud": 1.1,
+    "alert": 1.1,
+    "bone": 10.5
    },
    "att": {
     "muzzle": [
@@ -635,6 +651,7 @@
     "pen": 95,
     "pellets": 0,
     "kick": 1.5,
+    "side": 1,
     "ads": 0.2
    },
    "bal": {
@@ -647,7 +664,10 @@
     "ads": 0.22,
     "per": 0.55,
     "rec": 5,
-    "pel": 0
+    "pel": 0,
+    "loud": 1.5,
+    "alert": 1.5,
+    "bone": 8
    },
    "att": {
     "muzzle": [
@@ -703,6 +723,7 @@
     "pen": 70,
     "pellets": 0,
     "kick": 0.8,
+    "side": 0.6,
     "ads": 0.16
    },
    "bal": {
@@ -715,7 +736,10 @@
     "ads": 0.3,
     "per": 0.35,
     "rec": 6,
-    "pel": 0
+    "pel": 0,
+    "loud": 1.2,
+    "alert": 1.2,
+    "bone": 9.5
    },
    "att": {
     "muzzle": [
@@ -771,6 +795,7 @@
     "pen": 320,
     "pellets": 0,
     "kick": 8,
+    "side": 1.6,
     "ads": 0.42
    },
    "bal": {
@@ -783,7 +808,10 @@
     "ads": 0,
     "per": 3,
     "rec": 2.2,
-    "pel": 0
+    "pel": 0,
+    "loud": 2.8,
+    "alert": 2.8,
+    "bone": 3
    },
    "att": {
     "muzzle": [
@@ -822,6 +850,7 @@
     "pen": 62,
     "pellets": 0,
     "kick": 1,
+    "side": 0.6,
     "ads": 0.24
    },
    "bal": {
@@ -834,7 +863,10 @@
     "ads": 0.1,
     "per": 0.6,
     "rec": 5,
-    "pel": 0
+    "pel": 0,
+    "loud": 0.35,
+    "alert": 0.07,
+    "bone": 9
    },
    "att": {
     "side": [
@@ -869,6 +901,7 @@
     "pen": 34,
     "pellets": 9,
     "kick": 5.5,
+    "side": 1.2,
     "ads": 0.2
    },
    "bal": {
@@ -881,7 +914,10 @@
     "ads": 0.2,
     "per": 1.5,
     "rec": 4,
-    "pel": 2.4
+    "pel": 2.4,
+    "loud": 1.7,
+    "alert": 1.7,
+    "bone": 14
    },
    "att": {
     "muzzle": [
@@ -927,6 +963,7 @@
     "pen": 30,
     "pellets": 9,
     "kick": 7.8,
+    "side": 1.9,
     "ads": 0.15
    },
    "bal": {
@@ -939,7 +976,10 @@
     "ads": 0.45,
     "per": 1.9,
     "rec": 3.6,
-    "pel": 4.1
+    "pel": 4.1,
+    "loud": 1.9,
+    "alert": 1.9,
+    "bone": 14
    },
    "att": {
     "ammo": [
@@ -971,6 +1011,7 @@
     "pen": 32,
     "pellets": 9,
     "kick": 10.5,
+    "side": 2.6,
     "ads": 0.26
    },
    "bal": {
@@ -983,7 +1024,10 @@
     "ads": 0.32,
     "per": 2.4,
     "rec": 3,
-    "pel": 3.2
+    "pel": 3.2,
+    "loud": 1.8,
+    "alert": 1.8,
+    "bone": 14
    },
    "att": {
     "muzzle": [
@@ -1158,6 +1202,7 @@
     "pen": 75,
     "pellets": 0,
     "kick": 17,
+    "side": 3,
     "ads": 0.55
    },
    "bal": {
@@ -1170,7 +1215,10 @@
     "ads": 0.7,
     "per": 4,
     "rec": 1.6,
-    "pel": 0
+    "pel": 0,
+    "loud": 3,
+    "alert": 3,
+    "bone": 6
    },
    "att": {
     "muzzle": [
@@ -2908,6 +2956,11 @@
  "vehicles": [
   {
    "id": "sedan",
+   "spd": {
+    "kmh": 83,
+    "acc": 7,
+    "g": 0.92
+   },
    "name": [
     "轎車",
     "Sedan"
@@ -2934,6 +2987,11 @@
   },
   {
    "id": "ev",
+   "spd": {
+    "kmh": 108,
+    "acc": 10,
+    "g": 0.97
+   },
    "name": [
     "電動車",
     "Electric car"
@@ -2960,6 +3018,11 @@
   },
   {
    "id": "bus",
+   "spd": {
+    "kmh": 68,
+    "acc": 2.4,
+    "g": 0.66
+   },
    "name": [
     "公車",
     "Bus"
@@ -2975,6 +3038,11 @@
   },
   {
    "id": "moto",
+   "spd": {
+    "kmh": 119,
+    "acc": 8,
+    "g": 1.02
+   },
    "name": [
     "機車",
     "Motorcycle"
@@ -2990,6 +3058,11 @@
   },
   {
    "id": "firetruck",
+   "spd": {
+    "kmh": 105,
+    "t100": 24,
+    "g": 0.62
+   },
    "name": [
     "消防車",
     "Fire Engine"
@@ -3008,6 +3081,11 @@
   },
   {
    "id": "ambulance",
+   "spd": {
+    "kmh": 140,
+    "t100": 13,
+    "g": 0.72
+   },
    "name": [
     "救護車",
     "Ambulance"
@@ -3026,6 +3104,11 @@
   },
   {
    "id": "tank",
+   "spd": {
+    "kmh": 62,
+    "t100": 36,
+    "g": 0.75
+   },
    "name": [
     "輕型坦克",
     "Light Tank"
@@ -3044,6 +3127,11 @@
   },
   {
    "id": "mower",
+   "spd": {
+    "kmh": 11,
+    "t100": 24,
+    "g": 0.55
+   },
    "name": [
     "騎乘式除草機",
     "Riding Mower"
@@ -3062,6 +3150,11 @@
   },
   {
    "id": "officechair",
+   "spd": {
+    "kmh": 19,
+    "t100": 14,
+    "g": 0.45
+   },
    "name": [
     "辦公椅",
     "Office Chair"
@@ -3095,6 +3188,11 @@
   },
   {
    "id": "boat",
+   "spd": {
+    "kmh": 72,
+    "acc": 6,
+    "g": 0.41
+   },
    "name": [
     "快艇",
     "Speedboat"
@@ -3113,6 +3211,11 @@
   },
   {
    "id": "jetski",
+   "spd": {
+    "kmh": 76,
+    "acc": 7,
+    "g": 0.41
+   },
    "name": [
     "水上摩托車",
     "Jet ski"
@@ -3128,6 +3231,10 @@
   },
   {
    "id": "heli",
+   "spd": {
+    "kmh": 216,
+    "g": 0
+   },
    "name": [
     "直升機",
     "Helicopter"
@@ -3177,6 +3284,10 @@
   },
   {
    "id": "g550",
+   "spd": {
+    "kmh": 230,
+    "stall": 110
+   },
    "name": [
     "輕型公務噴射機",
     "Light Business Jet"
@@ -3195,6 +3306,10 @@
   },
   {
    "id": "tomato01",
+   "spd": {
+    "kmh": 700,
+    "stall": 195
+   },
    "name": [
     "Tomato - 01 戰鬥機",
     "Tomato - 01 Fighter"
@@ -3324,7 +3439,25 @@
    "fire": "ignite",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "shatter",
+     "th": 70
+    },
+    "sharp": {
+     "fx": "shatter",
+     "th": 130
+    },
+    "fire": {
+     "fx": "ignite",
+     "th": 12
+    }
+   },
+   "dens": 550,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "plank",
@@ -3343,7 +3476,22 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "break",
+     "th": 28
+    },
+    "sharp": {
+     "fx": "break",
+     "th": 60
+    },
+    "fire": null
+   },
+   "dens": 550,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "drum",
@@ -3362,7 +3510,27 @@
    "fire": "explode",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "dent",
+     "th": 0
+    },
+    "sharp": {
+     "fx": "explode",
+     "th": 30,
+     "tnt": 0.8
+    },
+    "fire": {
+     "fx": "explode",
+     "th": 20,
+     "tnt": 0.8
+    }
+   },
+   "dens": 260,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "jerrycan",
@@ -3381,7 +3549,27 @@
    "fire": "explode",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "dent",
+     "th": 0
+    },
+    "sharp": {
+     "fx": "oil",
+     "th": 10,
+     "r": 1.6
+    },
+    "fire": {
+     "fx": "explode",
+     "th": 20,
+     "tnt": 0.2
+    }
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "pot",
@@ -3400,7 +3588,16 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "cone",
@@ -3419,7 +3616,16 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 300,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "beachball",
@@ -3438,7 +3644,22 @@
    "fire": "deflate",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": {
+     "fx": "deflate",
+     "th": 1
+    },
+    "fire": {
+     "fx": "deflate",
+     "th": 1
+    }
+   },
+   "dens": 30,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "bowling",
@@ -3457,7 +3678,16 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2300,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "glasstable",
@@ -3476,7 +3706,22 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "shatter",
+     "th": 20
+    },
+    "sharp": {
+     "fx": "shatter",
+     "th": 5
+    },
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "jersey",
@@ -3495,7 +3740,16 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2300,
+   "drag": false,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "spikestrip",
@@ -3516,7 +3770,16 @@
     "pierce"
    ],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "caltrop",
@@ -3537,7 +3800,16 @@
     "pierce"
    ],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "spikewall",
@@ -3560,7 +3832,16 @@
    "vehfx": [
     "pierce"
    ],
-   "fixed": true
+   "fixed": true,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "mine",
@@ -3583,7 +3864,20 @@
    "vehfx": [
     "explode"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": {
+     "fx": "explode",
+     "th": 10,
+     "tnt": 0.5
+    },
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0.5,
+   "tntCar": 0.9
   },
   {
    "id": "trampoline",
@@ -3606,7 +3900,16 @@
    "vehfx": [
     "bounce"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 300,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "gluetrap",
@@ -3629,7 +3932,16 @@
    "vehfx": [
     "stick"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 200,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "shockplate",
@@ -3652,7 +3964,16 @@
    "vehfx": [
     "shock"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "embers",
@@ -3675,7 +3996,16 @@
    "vehfx": [
     "fire"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "acidbarrel",
@@ -3694,7 +4024,24 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "acid",
+     "th": 90,
+     "r": 3
+    },
+    "sharp": {
+     "fx": "acid",
+     "th": 10,
+     "r": 3
+    },
+    "fire": null
+   },
+   "dens": 900,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "ln2tank",
@@ -3713,7 +4060,23 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "dent",
+     "th": 0
+    },
+    "sharp": {
+     "fx": "freeze",
+     "th": 25,
+     "r": 4
+    },
+    "fire": null
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "exttank",
@@ -3732,7 +4095,27 @@
    "fire": "extinguish",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "dent",
+     "th": 0
+    },
+    "sharp": {
+     "fx": "extinguish",
+     "th": 20,
+     "r": 5
+    },
+    "fire": {
+     "fx": "extinguish",
+     "th": 30,
+     "r": 5
+    }
+   },
+   "dens": 2500,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "iceblock",
@@ -3755,7 +4138,25 @@
    "vehfx": [
     "slip"
    ],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": {
+     "fx": "shatter",
+     "th": 60
+    },
+    "sharp": {
+     "fx": "shatter",
+     "th": 80
+    },
+    "fire": {
+     "fx": "melt",
+     "th": 0
+    }
+   },
+   "dens": 900,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "geldummy",
@@ -3774,7 +4175,16 @@
    "fire": "none",
    "cre": [],
    "vehfx": [],
-   "fixed": false
+   "fixed": false,
+   "hurt": {
+    "blunt": null,
+    "sharp": null,
+    "fire": null
+   },
+   "dens": 1060,
+   "drag": true,
+   "tnt": 0,
+   "tntCar": 0
   },
   {
    "id": "tommy",
@@ -4136,87 +4546,601 @@
   }
  ],
  "combos": [
-  [
-   "岩漿或隕石碰到水，冒出大量蒸氣",
-   "Lava and rocks hiss into steam."
-  ],
-  [
-   "淹水變成酸水，泡在水裡的人會被腐蝕",
-   "Floodwater turns to acid and burns."
-  ],
-  [
-   "雷擊經水導電，泡水的人會觸電",
-   "Swimmers get shocked by lightning."
-  ],
-  [
-   "龍捲風捲入火焰，變成火龍捲",
-   "Fire gets sucked in: a firenado."
-  ],
-  [
-   "龍捲風在水上變成水龍捲",
-   "Over water it becomes a waterspout."
-  ],
-  [
-   "蟑螂被捲上天再掉下來",
-   "Roaches are sucked up, rain down."
-  ],
-  [
-   "冰雹被捲著橫著飛",
-   "Hail flies sideways in the funnel."
-  ],
-  [
-   "漏斗把酸霧橫著甩，躲哪都沒用",
-   "Acid whips sideways: no cover."
-  ],
-  [
-   "地震讓沙蟲更狂暴",
-   "Shaking drives the sandworm wild."
-  ],
-  [
-   "震動與撞擊互相加強",
-   "Shaking and impacts feed each other."
-  ],
-  [
-   "淹水的水面掀起大浪",
-   "Floodwater sloshes in big waves."
-  ],
-  [
-   "在外面的蟑螂成片死掉",
-   "Roaches caught outside die in heaps."
-  ],
-  [
-   "蟑螂逃離水面，爬到人身上和高處",
-   "Roaches flee onto people and roofs."
-  ],
-  [
-   "血紅的天空下喪屍更快",
-   "Zombies move faster under red sky."
-  ],
-  [
-   "兩邊的士兵都發狂，誰都打",
-   "Both armies go berserk on anyone."
-  ],
-  [
-   "蟑螂連喪屍也啃",
-   "Roaches eat zombies too."
-  ],
-  [
-   "沙蟲在水底下鑽得更深",
-   "The worm dives deeper underwater."
-  ],
-  [
-   "超級胞：落雷多一倍",
-   "A supercell: twice the lightning."
-  ],
-  [
-   "冰雹一落地就融成蒸氣",
-   "Hail melts into steam as it lands."
-  ],
-  [
-   "士兵也會打喪屍",
-   "Soldiers shoot zombies too."
-  ]
+  {
+   "a": "flood",
+   "b": "lavarain",
+   "t": [
+    "岩漿或隕石碰到水，冒出大量蒸氣",
+    "Lava and rocks hiss into steam."
+   ]
+  },
+  {
+   "a": "flood",
+   "b": "volcano",
+   "t": [
+    "岩漿或隕石碰到水，冒出大量蒸氣",
+    "Lava and rocks hiss into steam."
+   ]
+  },
+  {
+   "a": "tsunami",
+   "b": "volcano",
+   "t": [
+    "岩漿或隕石碰到水，冒出大量蒸氣",
+    "Lava and rocks hiss into steam."
+   ]
+  },
+  {
+   "a": "flood",
+   "b": "acid",
+   "t": [
+    "淹水變成酸水，泡在水裡的人會被腐蝕",
+    "Floodwater turns to acid and burns."
+   ]
+  },
+  {
+   "a": "flood",
+   "b": "thunder",
+   "t": [
+    "雷擊經水導電，泡水的人會觸電",
+    "Swimmers get shocked by lightning."
+   ]
+  },
+  {
+   "a": "tsunami",
+   "b": "thunder",
+   "t": [
+    "雷擊經水導電，泡水的人會觸電",
+    "Swimmers get shocked by lightning."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "lavarain",
+   "t": [
+    "龍捲風捲入火焰，變成火龍捲",
+    "Fire gets sucked in: a firenado."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "volcano",
+   "t": [
+    "龍捲風捲入火焰，變成火龍捲",
+    "Fire gets sucked in: a firenado."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "flood",
+   "t": [
+    "龍捲風在水上變成水龍捲",
+    "Over water it becomes a waterspout."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "tsunami",
+   "t": [
+    "龍捲風在水上變成水龍捲",
+    "Over water it becomes a waterspout."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "roach",
+   "t": [
+    "蟑螂被捲上天再掉下來",
+    "Roaches are sucked up, rain down."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "hail",
+   "t": [
+    "冰雹被捲著橫著飛",
+    "Hail flies sideways in the funnel."
+   ]
+  },
+  {
+   "a": "tornado",
+   "b": "acid",
+   "t": [
+    "漏斗把酸霧橫著甩，躲哪都沒用",
+    "Acid whips sideways: no cover."
+   ]
+  },
+  {
+   "a": "quake",
+   "b": "worm",
+   "t": [
+    "地震讓沙蟲更狂暴",
+    "Shaking drives the sandworm wild."
+   ]
+  },
+  {
+   "a": "quake",
+   "b": "volcano",
+   "t": [
+    "震動與撞擊互相加強",
+    "Shaking and impacts feed each other."
+   ]
+  },
+  {
+   "a": "quake",
+   "b": "flood",
+   "t": [
+    "淹水的水面掀起大浪",
+    "Floodwater sloshes in big waves."
+   ]
+  },
+  {
+   "a": "acid",
+   "b": "roach",
+   "t": [
+    "在外面的蟑螂成片死掉",
+    "Roaches caught outside die in heaps."
+   ]
+  },
+  {
+   "a": "hail",
+   "b": "roach",
+   "t": [
+    "在外面的蟑螂成片死掉",
+    "Roaches caught outside die in heaps."
+   ]
+  },
+  {
+   "a": "lavarain",
+   "b": "roach",
+   "t": [
+    "在外面的蟑螂成片死掉",
+    "Roaches caught outside die in heaps."
+   ]
+  },
+  {
+   "a": "flood",
+   "b": "roach",
+   "t": [
+    "蟑螂逃離水面，爬到人身上和高處",
+    "Roaches flee onto people and roofs."
+   ]
+  },
+  {
+   "a": "blood",
+   "b": "zombie",
+   "t": [
+    "血紅的天空下喪屍更快",
+    "Zombies move faster under red sky."
+   ]
+  },
+  {
+   "a": "blood",
+   "b": "invade",
+   "t": [
+    "兩邊的士兵都發狂，誰都打",
+    "Both armies go berserk on anyone."
+   ]
+  },
+  {
+   "a": "roach",
+   "b": "zombie",
+   "t": [
+    "蟑螂連喪屍也啃",
+    "Roaches eat zombies too."
+   ]
+  },
+  {
+   "a": "flood",
+   "b": "worm",
+   "t": [
+    "沙蟲在水底下鑽得更深",
+    "The worm dives deeper underwater."
+   ]
+  },
+  {
+   "a": "meteor",
+   "b": "flood",
+   "t": [
+    "岩漿或隕石碰到水，冒出大量蒸氣",
+    "Lava and rocks hiss into steam."
+   ]
+  },
+  {
+   "a": "meteor",
+   "b": "quake",
+   "t": [
+    "震動與撞擊互相加強",
+    "Shaking and impacts feed each other."
+   ]
+  },
+  {
+   "a": "thunder",
+   "b": "tornado",
+   "t": [
+    "超級胞：落雷多一倍",
+    "A supercell: twice the lightning."
+   ]
+  },
+  {
+   "a": "hail",
+   "b": "lavarain",
+   "t": [
+    "冰雹一落地就融成蒸氣",
+    "Hail melts into steam as it lands."
+   ]
+  },
+  {
+   "a": "invade",
+   "b": "zombie",
+   "t": [
+    "士兵也會打喪屍",
+    "Soldiers shoot zombies too."
+   ]
+  }
  ],
+ "sup": {
+  "term": {
+   "free": [
+    {
+     "id": "?",
+     "desc": [
+      "列出所有指令",
+      "List all commands"
+     ]
+    },
+    {
+     "id": "dailyfx",
+     "desc": [
+      "今天的每日效果開 / 關；數字 = 調效果的數值",
+      "Today's Daily FX on / off; a number sets its value"
+     ]
+    },
+    {
+     "id": "gamemode",
+     "desc": [
+      "遊戲模式：0 = 生存（有血量、會死）、1 = 創造（原本的沙盒）；也可以打 /gm",
+      "Game mode: 0 = survival (you have HP and can die), 1 = creative (the normal sandbox); /gm works too"
+     ]
+    },
+    {
+     "id": "time",
+     "desc": [
+      "暫時跳到某個時間（24 小時制 HH:MM），設定裡的開始時間不變；不填 = 回到設定的時間",
+      "Jump to a time of day (24-hour HH:MM) for now. Your Settings start time stays the same. Leave it empty to go back"
+     ]
+    },
+    {
+     "id": "elehide",
+     "desc": [
+      "把燈以外的電路元件和電線先藏起來，只看燈",
+      "Hide circuit parts and wires (lamps stay) to watch the lights"
+     ]
+    }
+   ],
+   "sup": [
+    {
+     "id": "fullammo",
+     "desc": [
+      "無限彈藥",
+      "Infinite ammo"
+     ]
+    },
+    {
+     "id": "norecoil",
+     "desc": [
+      "沒有後座力、連射不會越來越散",
+      "No recoil, no spread bloom"
+     ]
+    },
+    {
+     "id": "bulletfx",
+     "desc": [
+      "子彈停下來的地方爆炸 / 起火",
+      "Your bullets explode or set things on fire where they stop"
+     ]
+    },
+    {
+     "id": "justword",
+     "desc": [
+      "子彈穿牆",
+      "Your bullets go through walls"
+     ]
+    },
+    {
+     "id": "justcoolframe",
+     "desc": [
+      "所有生物加上透視框（隔牆也看得到）",
+      "Boxes around every creature, through walls"
+     ]
+    },
+    {
+     "id": "hpset",
+     "desc": [
+      "自己的血量上限（情境、輪到我了、生存模式）；不填 = 預設 200",
+      "Your max HP (scenarios, My Turn, survival); empty = default 200"
+     ]
+    },
+    {
+     "id": "playersize",
+     "desc": [
+      "玩家大小",
+      "Your size"
+     ]
+    },
+    {
+     "id": "playerspeed",
+     "desc": [
+      "玩家移動速度",
+      "Your movement speed"
+     ]
+    },
+    {
+     "id": "jumpbonus",
+     "desc": [
+      "跳躍高度",
+      "Jump height"
+     ]
+    },
+    {
+     "id": "noclip",
+     "desc": [
+      "穿牆飛行",
+      "Fly through walls"
+     ]
+    },
+    {
+     "id": "fixcar",
+     "desc": [
+      "車輛修復者：坐著的車每 4 秒自己修好",
+      "Mechanic: the vehicle you are in repairs itself every 4 seconds"
+     ]
+    },
+    {
+     "id": "carspeed",
+     "desc": [
+      "自己開的車的速度",
+      "Speed of the vehicle you drive"
+     ]
+    },
+    {
+     "id": "setplanet",
+     "desc": [
+      "換成某個星球的重力（earth 地球 moon 月球 mercury 水星 venus 金星 mars 火星 jupiter 木星 saturn 土星 uranus 天王星 neptune 海王星 pluto 冥王星 sun 太陽 space 無重力）",
+      "Gravity of a planet (earth moon mercury venus mars jupiter saturn uranus neptune pluto sun space)"
+     ]
+    },
+    {
+     "id": "npcnodie",
+     "desc": [
+      "NPC 不會死、不會昏倒（傷口照樣有）",
+      "NPCs cannot die or be knocked out (wounds still show)"
+     ]
+    },
+    {
+     "id": "ironnpc",
+     "desc": [
+      "鋼鐵 NPC：子彈打不穿，打到的地方會發熱、熱到熔掉",
+      "Iron NPCs: bullets bounce off, hits heat them until they melt"
+     ]
+    },
+    {
+     "id": "steve",
+     "desc": [
+      "所有人戴鑽石頭盔、穿鎖鏈甲",
+      "Everyone wears a diamond helmet and chainmail"
+     ]
+    },
+    {
+     "id": "dinnerbone",
+     "desc": [
+      "所有生物上下顛倒",
+      "Every creature upside down"
+     ]
+    },
+    {
+     "id": "couple",
+     "desc": [
+      "NPC 一男一女兩兩一組、牽著手",
+      "NPCs come in couples holding hands"
+     ]
+    },
+    {
+     "id": "edance",
+     "desc": [
+      "所有人跳舞、車子跟著彈",
+      "Everyone dances, vehicles bounce"
+     ]
+    },
+    {
+     "id": "creeperohman",
+     "desc": [
+      "死掉的人嘶嘶響 2 秒然後爆炸",
+      "Anyone who dies hisses for 2 seconds, then explodes"
+     ]
+    },
+    {
+     "id": "safehouse",
+     "desc": [
+      "屍潮來襲：所有人變成喪屍",
+      "Everyone turns into a zombie"
+     ]
+    },
+    {
+     "id": "myturn",
+     "desc": [
+      "所有人都來打你，你到哪裡都有血量",
+      "Everyone attacks you, and you have HP everywhere"
+     ]
+    },
+    {
+     "id": "rainblood",
+     "desc": [
+      "彩虹血跡",
+      "Rainbow blood"
+     ]
+    },
+    {
+     "id": "mirror",
+     "desc": [
+      "鏡像地圖（左右相反）",
+      "Mirrored map (left and right swapped)"
+     ]
+    },
+    {
+     "id": "fullwhite",
+     "desc": [
+      "白模：地圖不上色",
+      "White map: no colors on the map"
+     ]
+    },
+    {
+     "id": "longdark",
+     "desc": [
+      "燈全部關掉，只剩月光",
+      "All lamps off, only moonlight"
+     ]
+    },
+    {
+     "id": "devday",
+     "desc": [
+      "所有人臉上貼開發者的照片",
+      "Everyone wears the developer's photo"
+     ]
+    },
+    {
+     "id": "kiiheighthightunlock",
+     "desc": [
+      "Kii 身高不限",
+      "Kii: unlock height limits"
+     ]
+    }
+   ]
+  },
+  "wear": [
+   {
+    "id": "doll",
+    "name": [
+     "頭上的娃娃",
+     "Doll rider"
+    ]
+   },
+   {
+    "id": "rainbow",
+    "name": [
+     "彩虹",
+     "Rainbow"
+    ]
+   },
+   {
+    "id": "tree",
+    "name": [
+     "K 城的樹",
+     "K Town tree"
+    ]
+   },
+   {
+    "id": "casio",
+    "name": [
+     "電子錶",
+     "Digital watch"
+    ]
+   },
+   {
+    "id": "bangle",
+    "name": [
+     "金手鐲",
+     "Gold bangle"
+    ]
+   },
+   {
+    "id": "girl",
+    "name": [
+     "肩膀上的娃娃",
+     "Shoulder doll"
+    ]
+   },
+   {
+    "id": "aed",
+    "name": [
+     "背著 AED",
+     "AED on back"
+    ]
+   },
+   {
+    "id": "kad",
+    "name": [
+     "KAD 刺青",
+     "KAD sleeves"
+    ]
+   },
+   {
+    "id": "mydkm",
+    "name": [
+     "我的 DollKiiMon",
+     "My DollKiiMon"
+    ]
+   },
+   {
+    "id": "hackc",
+    "name": [
+     "CLOUD 掃描框",
+     "CLOUD scan"
+    ]
+   },
+   {
+    "id": "bubble",
+    "name": [
+     "命令選項片",
+     "Command panels"
+    ]
+   }
+  ],
+  "charm": [
+   {
+    "id": "gun",
+    "name": [
+     "物品發射器",
+     "Item launcher"
+    ]
+   },
+   {
+    "id": "island",
+    "name": [
+     "K 城整座島",
+     "K Town island"
+    ]
+   },
+   {
+    "id": "iam",
+    "name": [
+     "I AM SUPPORTER!",
+     "I AM SUPPORTER!"
+    ]
+   },
+   {
+    "id": "shark",
+    "name": [
+     "鯊魚",
+     "Shark"
+    ]
+   },
+   {
+    "id": "mphone",
+    "name": [
+     "小手機",
+     "Tiny phone"
+    ]
+   },
+   {
+    "id": "ev",
+    "name": [
+     "電動車",
+     "Electric car"
+    ]
+   }
+  ]
+ },
  "allow": {
   "ktown": [
    "acid",
