@@ -18,6 +18,7 @@ node serve.mjs     本機看：http://localhost:8090
 | 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
 | 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`）|
 | 槍的圖表 | `tools/charts.mjs`（數字由 `tools/pull.mjs` 從遊戲抓，不用手改）|
+| 互動地圖的地點（編號、說明、照片） | `data/places.json`，俯視圖在 `assets/img/maps/top/` |
 | 版本歷史的圖、短片 | `data/history.json` + `assets/img/history/`、`assets/clips/` |
 | 名稱、武器數值、更新日誌、按鍵 | 不用改，從遊戲抓 |
 

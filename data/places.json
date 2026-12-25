@@ -1,0 +1,122 @@
+{
+  "_": "地圖上的地點（條目頁的互動地圖、資訊欄、相關條目）。maps：圖檔、範圍 [西, 北, 東, 南]（公尺）、pins = [x, z, 中文名, 英文名, 中文說明, 英文說明, 照片, 連結]。info：type、cars（停在這張地圖的載具）、go = [地圖, 中文怎麼去, 英文怎麼去]",
+  "maps": {
+    "ktown": { "img": "maps/top/ktown", "rect": [-540, -540, 520, 760], "pins": [
+      [-232, 295, "鐘樓廣場", "Clock tower plaza", "鐘面走的是你電腦的時間，整點敲幾點就響幾下，半點響三下。每次進 K 城都從這裡開始。", "The clock shows your real local time. It strikes the hour, and three times on the half hour. You start here every time.", "places/kt_plaza", ""],
+      [-264, 178, "Ketchup NEWS 大樓", "Ketchup NEWS tower", "全城最高的玻璃大樓，屋頂停機坪上有一台直升機。招牌的紅色字母告訴你這一面朝哪個方位。", "The tallest building in town, with a helicopter on the roof. The red letter on each sign tells you which way that side faces.", "lore/tower", "lore/news"],
+      [-305, 340, "Tomato Store", "Tomato Store", "港邊的玻璃科技店，走得進去。長木桌上擺著手機、平板和筆電。", "A glass tech store by the harbor. Walk in and look at the phones, tablets and laptops.", "places/kt_store", ""],
+      [-300, 392, "港口與渡輪", "Harbor and ferry", "搭渡輪可以去碼頭地圖。旁邊停著漁船和一艘開得走的快艇，防波堤外還有一台水上摩托車。", "The ferry takes you to the Dock map. A speedboat you can drive is moored nearby, and a jet ski waits outside the breakwater.", "places/kt_harbor", "maps/dock"],
+      [-490, 436, "燈塔", "Lighthouse", "紅白相間，在西南角的岬角上，晚上會轉。", "Red and white, on the southwest cape. The lamp turns at night.", "places/lighthouse", ""],
+      [-95, 408, "海灘步道與摩天輪", "Boardwalk and Ferris wheel", "冰淇淋、衝浪板、果汁、紀念品，一整排小店。摩天輪一直在轉。", "A row of ice cream, surf, juice and souvenir shops, next to a Ferris wheel that never stops.", "places/kt_beach", ""],
+      [-80, 351, "OCEAN 大道", "Ocean Drive", "粉彩色的旅館沿著海邊排開，樓前立著 OCEAN 霓虹字，晚上最好看。", "Pastel hotels along the sea with big OCEAN neon letters in front. Best at night.", "places/kt_ocean", ""],
+      [-80, 290, "體育場", "Stadium", "四面看台圍著一座球場，晚上開照明燈。旁邊有地鐵站。", "A football pitch with stands on all four sides. There is a metro station next to it.", "places/stadium", ""],
+      [-454, 196, "I love KETCHUP 字雕", "I love KETCHUP sign", "海堤步道上的紅色大字，中間的愛心是一顆解剖用的心臟。", "Big red letters on the seawall promenade. The heart in the middle is an anatomical one.", "places/iheart", ""],
+      [-360, 105, "都會公園", "City park", "噴水池、涼亭、花圃和棋桌。東北角是地鐵站。", "A fountain, a pavilion, flower beds and chess tables, with a metro station in the corner.", "places/kt_park", ""],
+      [-192, 105, "醫院", "Hospital", "急診門口停著救護車。生存模式死掉會在這裡醒來。醫院後面還有別的東西。", "An ambulance waits at the emergency entrance. In survival mode you wake up here after dying. There is something else behind it.", "places/hospital", "lore/hospital"],
+      [-267, 33, "警察局", "Police station", "報案大廳、偵訊室、牢房，屋頂停著警用直升機。押回來的嫌犯會關在這裡。", "Front desk, interview room and cells, with a police helicopter on the roof. Suspects who are arrested end up here.", "places/police", ""],
+      [-260, -155, "郊區住宅", "Suburbs", "帶庭院、車庫和游泳池的獨棟房子。", "Houses with yards, garages and swimming pools.", "places/kt_suburb", ""],
+      [-150, -458, "北岸別墅", "North beach houses", "一整排面海的別墅，沙灘上有時候會停著水上摩托車或快艇。", "A line of beach houses. Sometimes a jet ski or a speedboat is left on the sand.", "places/kt_north", "vehicles/jetski"],
+      [8, -15, "電台鐵塔與觀景台", "Radio tower and lookout", "沿著髮夾彎開上台地就到了，可以看到整座城。登山步道從這裡開始。", "Take the hairpin road up to the plateau. You can see the whole town, and the mountain trail starts here.", "places/kt_radio", ""],
+      [150, -150, "微波蕃茄山火山口", "Microwave Tomato Mountain crater", "步道的終點。火山口裡是真的岩漿，掉進去會著火。極端天氣可以讓它爆發。", "The end of the trail. The lava is real and will set you on fire. Extreme weather can make it erupt.", "places/kt_crater", "weather/volcano"],
+      [177, -26, "山坡大字", "Hillside sign", "山坡上立著整個遊戲標誌，從市區就看得到。", "The whole game logo stands on the hillside, visible from town.", "places/kt_sign", ""],
+      [398, 84, "山上的湖", "Mountain lake", "湖上有涼亭，旁邊有野餐桌。立牌寫著：為了更多 FPS，這不是真的水。", "A pavilion on the water and picnic tables around it. The sign says: for more FPS, this is not real water.", "places/kt_lake", ""],
+      [402, 134, "瀑布", "Waterfall", "湖水從崖邊落進海灣。對面有觀瀑塔，底下的小海灣偶爾停著水上摩托車。", "The lake falls off a cliff into a small bay. There is a viewing tower opposite, and now and then a jet ski below.", "places/falls", ""],
+      [65, 428, "消防局", "Fire station", "車庫裡停著可以開走的消防車，後面有休息室和健身區。", "A fire truck you can drive is parked inside, with a break room and a gym behind it.", "places/fire", "vehicles/firetruck"],
+      [40, 540, "紅色吊橋", "Red bridge", "從本島開車去雕像小島和機場，只有這座橋。", "The only road from the main island to the statue and the airport.", "places/kt_bridge", ""],
+      [40, 646, "雕像小島", "Statue islet", "圓環中央站著一座銅像。看著它，再回頭看一次。", "A bronze statue stands in the middle of the roundabout. Look at it, look away, then look again.", "places/statue", "lore/eggs"],
+      [300, 630, "機場", "Airport", "報到、安檢、候機、登機都走得完，X 光機連屍體都照。從空橋可以登上客機，停機坪上還有一架噴射機。", "Check in, pass security, wait, board. The X-ray machine scans bodies too. The jet bridge leads to the airliner map, and a jet is parked on the apron.", "places/airport", "maps/airbus"]
+    ] },
+    "drtc": { "img": "maps/top/drtc", "rect": [-400, -400, 400, 400], "pins": [
+      [-57, -310, "北邊斜坡", "North ramp", "落差超過一百公尺的 45 度長坡。坡頂停著一排車，坡底是跑道和減速沙坑。", "A 45 degree drop of more than 100 metres. Cars are lined up at the top, a runway and a sand trap wait at the bottom.", "places/dr_rampn", ""],
+      [-57, 310, "跳台斜坡", "Jump ramp", "一樣陡，但最後多了一段跳台。全速衝下來可以飛將近九十公尺。", "Just as steep, with a kicker at the end. At full speed a car flies close to 90 metres.", "places/dr_ramps", ""],
+      [-57, -110, "減速沙坑與水池", "Sand trap and pool", "衝過頭的車先陷進沙裡，再不停就掉進水裡。", "Cars that overshoot sink into the sand first, then into the water.", "", ""],
+      [-40, 57, "蓄水池", "Reservoir", "裡面住著一隻鯊魚。", "Home to a shark.", "places/drtc_reservoir", ""],
+      [-129, 148, "碰撞測試場", "Crash yard", "岩漿、泥巴、水池，加上斷頭台、大鐵球、楔形牆和撞擊柱。", "Pits of lava, mud and water, plus a guillotine, a wrecking ball, a wedge and impact posts.", "places/drtc_yard", ""],
+      [-209, 148, "機庫與停機坪", "Hangar and apron", "停著一架噴射機和一台直升機，旁邊就是主跑道。", "A jet and a helicopter are parked here, right next to the main runway.", "places/drtc_hangar", "vehicles/g550"],
+      [-105, 2, "大砲", "Cannon", "靠近砲口會被吸進去，人和車都裝得下，然後射出去。", "Get close to the barrel and it pulls you in. It fires people and cars.", "places/dr_cannon", ""],
+      [46, 77, "測試場館", "Test hall", "三間玻璃房：XYZ 液壓機、大型液體噴射器、通往撞牆坡的地下俯衝道。整台車都壓得扁。", "Three glass rooms: an XYZ hydraulic press, a giant liquid sprayer and an underground dive into a wall.", "places/dr_hallin", ""],
+      [107, 17, "彈珠台", "Plinko tower", "兩層樓高的彈珠台。把車或人從上面丟下去，釘子可以動，也可以伸出尖刺。", "Drop cars or people from the top. The pegs can move and grow spikes.", "places/dr_plinko", ""],
+      [110, 95, "屋頂露台", "Roof terrace", "草坪、木平台和空中泳池。屋頂風扇會把人吹上天。", "A lawn, wooden decks and a pool. The roof fans blow people into the sky.", "places/drtc_deck", "lore/eggs"],
+      [39, 146, "深坑實驗場", "The pit", "坑底可以換成平地、鋼刺、彈跳床或電網，三面都有投光燈。", "Set the floor to flat, spikes, trampoline or electric grid, all under floodlights.", "places/drtc_pit", ""],
+      [26, 186, "D 形賽道", "D circuit", "把車停進起跑格就能比賽，可以跟 AI 比，也可以自己計時。每次的路線都不同。", "Park on the grid to start a race against AI drivers or the clock. The route changes every time.", "places/dr_race", ""],
+      [221, 100, "Loop 高速車道", "The Loop", "開進車站，夾具會定位好車輪，帶著你穿過隧道繞島一圈。共有三個站。", "Drive into a station, let the clamps grab your wheels, and ride through the tunnels around the island. There are three stations.", "places/dr_loop", ""],
+      [241, 37, "風力發電機", "Wind turbines", "三座，轉速都不同。塔底的門可以直接上到頂端，葉片會把直升機打下來。", "Three of them, each at its own speed. A door at the base takes you to the top. The blades knock helicopters down.", "places/dr_turb", ""]
+    ] },
+    "dock": { "img": "maps/top/dock", "rect": [-40, -44, 66, 44], "pins": [
+      [3, -8, "起重機", "Crane", "沿樓梯爬上平台，在駕駛室門口按 F。電磁吸盤吸得起貨櫃，也吸得起車。", "Climb the stairs and press F at the cab door. The magnet lifts containers and cars.", "places/dk_crane", ""],
+      [-12, -28, "貨櫃場", "Container yard", "疊了好幾層的貨櫃，可以爬、可以躲、可以整個吊走。", "Stacked containers to climb, hide behind or carry off.", "places/dk_yard", ""],
+      [-8, -7, "警衛室", "Guard hut", "控制台可以把貨櫃排回原位。旁邊的按鈕柱放出 1 到 3 隻鯊魚。", "The console puts every container back. The pillar next to it releases one to three sharks.", "", ""],
+      [-27, 18, "鐵皮倉庫", "Warehouse", "裡面停著轎車、電動車和機車，每一格旁邊都有重新生成的按鈕。", "A sedan, an EV and a motorcycle, each with its own respawn button.", "places/dk_ware", ""],
+      [33, 8, "渡輪", "Ferry", "走上舷梯就能搭船去 K 城。", "Walk up the gangway to sail to K Town.", "places/dk_ferry", "maps/ktown"],
+      [16, 31, "淺灘", "Beach", "沙灘慢慢斜進海裡，走得下去。鯊魚也走得上來。", "The sand slopes slowly into the sea. You can walk in. The sharks can walk out.", "places/dk_beach", "lore/eggs"]
+    ] },
+    "lab": { "img": "maps/top/lab", "rect": [-60, -50, 60, 50], "pins": [
+      [0, 0, "實驗室", "The lab", "中間那棟建築，每次進來都從這裡開始。主選單的背景也是這裡。", "The building in the middle, where you always start. It is also the main menu background.", "places/lb_in", ""],
+      [33, 0, "摔落測試台階", "Drop steps", "從 0.5 公尺到 5 公尺，每一階站著一個人。推下去看差別。", "From 0.5 to 5 metres, one person on each step. Push them and compare.", "places/lb_stairs", ""],
+      [0, 38, "火車月台", "Train platform", "按下按鈕，火車會從西邊的隧道衝出來。鐵軌上的東西都會被撞飛。", "Press the button and a train comes out of the west tunnel. It hits everything on the track.", "places/lb_train", ""],
+      [41, 31, "風車", "Windmill", "葉片最低離地只有 75 公分，剛好掃到站著的人。", "The blades pass 75 cm above the ground, just right for hitting people.", "places/lb_mill", ""],
+      [40, 14, "飛靶台", "Human skeet", "按下按鈕，砲台會一直把人射出牆外。旁邊的計分板記錄命中數。", "Start the launcher and it keeps firing people over the wall. The board counts your hits.", "places/lb_skeet", ""],
+      [-20, -4, "停車場", "Car park", "轎車、電動車、公車和機車，適合第一次撞車。", "A sedan, an EV, a bus and a motorcycle. A good place for a first crash.", "places/lb_cars", ""],
+      [-32, -19, "破壞球", "Wrecking ball", "1.8 噸的大鐵球來回擺盪，按鈕可以開關。", "A 1.8 tonne ball on a swing. The button turns it on and off.", "places/lb_ball", ""]
+    ] },
+    "battlefield": { "img": "maps/top/battlefield", "rect": [-128, -128, 128, 128], "pins": [
+      [-5, 36, "射擊壕", "Fire trench", "我方的第一線。壕溝一段一段錯開，爆炸不會沿著整條掃過去。", "Your front line. The trench zigzags so one blast cannot sweep all of it.", "places/bf_trench", ""],
+      [2, 70, "支援壕", "Support trench", "後方的壕溝，有三個用原木和沙包蓋的掩蔽部。", "Behind the front, with three dugouts roofed with logs and sandbags.", "places/bf_support", ""],
+      [0, -20, "無人地帶", "No man's land", "積水的彈坑、鐵絲網、龍牙和枯樹。鐵絲網會拖慢你。", "Flooded craters, dragon's teeth, dead trees and wire that slows you down.", "places/bf_noman", ""],
+      [2, -88, "混凝土碉堡", "Concrete bunker", "半埋在地下，被打掉一角，裡面有機槍。", "Half buried, one corner shot away, with a machine gun inside.", "places/bf_bunker", ""],
+      [-31, -70, "敵方戰壕", "Enemy trench", "被炸塌了好幾段，壁上大多沒有支撐。", "Several stretches have collapsed.", "places/bf_enemy", ""],
+      [-68, -16, "倒下的電塔", "Fallen pylon", "橫在地上的鐵架，全場最好認的掩體。", "A steel tower lying on its side, and the easiest landmark to spot.", "places/bf_tower", ""],
+      [90, 60, "坦克掩體", "Tank position", "沙包圍起來的坦克，坐上去就能開。西邊還有另一台。", "A tank behind sandbags, ready to drive. There is another one in the west.", "places/bf_tank", "vehicles/tank"]
+    ] },
+    "conquest": { "tags": ["A", "B", "C", "D", "E"], "img": "maps/top/battlefield", "rect": [-128, -128, 128, 128], "pins": [
+      [-80, 52, "A 點", "Point A", "西南邊。", "In the southwest.", "", ""],
+      [-50, -40, "B 點", "Point B", "倒下的電塔附近。", "Close to the fallen pylon.", "", ""],
+      [25, -20, "C 點", "Point C", "無人地帶正中央，最難守。", "The middle of no man's land, and the hardest to hold.", "", ""],
+      [60, 6, "D 點", "Point D", "東側，離坦克的路線很近。", "On the east side, near the tank route.", "", ""],
+      [80, -78, "E 點", "Point E", "東北邊。", "In the northeast.", "", ""]
+    ] },
+    "mattle": { "img": "maps/top/mattle", "rect": [-440, -440, 440, 440], "pins": [
+      [0, 0, "主島要塞", "Main island fort", "山頂的水泥要塞是全場制高點，東北側懸崖邊有燈塔。南面的港灣可以靠船。", "The concrete fort on the hill overlooks everything. A lighthouse stands by the cliffs, and boats can land in the southern bay.", "places/mg_fort", ""],
+      [-262, 72, "漁村", "Fishing village", "西島。木屋和碼頭，掩護多，西面是懸崖。", "The west island. Huts and piers with plenty of cover, and cliffs on the far side.", "places/mg_village", ""],
+      [256, -96, "貨櫃場", "Container yard", "東島。貨櫃的門開著，進去就是近距離巷戰。", "The east island. The containers are open, which means close-range fights.", "places/mg_yard", ""],
+      [-28, 268, "環礁", "Atoll", "一圈小沙島圍著淺水潟湖，只有三個缺口。中間的沙洲有上鎖的貨櫃。", "A ring of sandbars around a shallow lagoon with only three ways in. A locked container sits in the middle.", "places/mg_reef", ""],
+      [-48, -225, "擱淺的貨輪", "Stranded freighter", "K TOWN SHIP。物資好，故事也在這裡。", "The K TOWN SHIP. Good loot, and part of the story.", "lore/ship", "lore/offshore"],
+      [242, 140, "鑽油平台", "Oil rig", "深海裡的高級物資區，只有船到得了。K 城市長說它不存在。", "High-tier loot in deep water, reachable only by boat. The mayor of K Town says it does not exist.", "places/mg_rig", "lore/offshore"],
+      [150, 214, "礁區", "Reefs", "淺水裡滿是礁岩，快艇開進去很容易擱淺，水上摩托車比較好鑽。地圖上有三片。", "Shallow water full of rocks. Speedboats run aground, jet skis slip through. There are three of these.", "", "vehicles/jetski"]
+    ] },
+    "office6": { "img": "maps/top/office6", "rect": [-14.4, -13.4, 14.4, 13.4], "pins": [
+      [10.2, -9.9, "會議室", "Meeting room", "玻璃隔間，牆上有投影機。簡報真的投得出來，也擋得住。", "Glass walls and a projector. The slides really are projected, and you can stand in the way.", "places/of_o3"],
+      [0, -2.3, "電視牆", "Video wall", "三面螢幕輪流播 Ketchup NEWS 的報導，內容會提到城裡發生的事。", "Three screens run Ketchup NEWS stories about what is going on in town.", "places/of_o4", "lore/news"],
+      [-9.5, -9.9, "記者座位", "News desks", "一整層的雙螢幕辦公桌。螢幕、椅子、紙張都能拿、能丟、能打壞。", "A floor full of desks with two screens each. Screens, chairs and papers can all be carried, thrown or broken.", "places/of_o2", "vehicles/officechair"],
+      [-12.3, 11.2, "靠窗的空位", "The empty desk by the window", "有人的位子一直空著。桌上的東西還在。", "Someone's desk has been empty for a while. Their things are still on it.", "", "lore/news"],
+      [-9.7, 5.2, "滿地的報紙", "Papers on the floor", "散落整層樓的 Ketchup NEWS，撿起來可以看。", "Copies of Ketchup NEWS all over the floor. Pick one up and read it.", "places/of_o1", "lore/news"],
+      [5.6, 1.2, "影印機", "Copier", "可以印你自己的圖片。", "Prints a picture of your own.", "", "lore/eggs"],
+      [-3.7, 1.7, "電梯與逃生梯", "Lift and fire stairs", "左邊是電梯，右邊的門通往逃生梯，兩邊都到得了 7 樓。", "The lift is on the left, and the door on the right leads to the stairs. Both go to the 7th floor.", ""],
+      [10.2, 6, "溜滑梯出口", "Bottom of the slide", "從 7 樓溜下來會停在這裡。", "This is where you land when you slide down from the 7th floor.", ""]
+    ] },
+    "office7": { "img": "maps/top/office7", "rect": [-14.4, -13.4, 14.4, 13.4], "pins": [
+      [0, -3, "餅乾吧台", "Cookie Bar", "有咖啡機和一櫃子的餅乾，拿起來就能吃。", "A coffee machine and a case full of cookies. Take one and eat it.", "places/of_o7"],
+      [5.7, 0, "販賣機", "Vending machines", "選一樣，飲料或零食就會掉下來。不要一直打它。", "Pick something and a drink or a snack drops out. Do not keep hitting it.", "places/of_o8", "lore/eggs"],
+      [13.2, 6.5, "街機", "Arcade machines", "番茄雨和番塊都能玩，第三台故障了。", "Tomato Rain and Matocraft both work. The third one is out of order.", "places/of_o6", "guide/circuit"],
+      [13.2, 9.4, "夾娃娃機", "Claw machine", "裝滿番茄和娃娃頭的布偶。只能看，夾不到。", "Full of plush tomatoes and doll heads. It is only for show.", ""],
+      [3.4, 9.4, "手足球台", "Foosball table", "在南邊沙發和遊樂區中間。", "Between the south sofas and the arcade corner.", ""],
+      [-4.6, 9.6, "沙發區", "Sofas", "黑色的大沙發，旁邊有一圈懶骨頭。", "Big black sofas, next to a ring of beanbags.", "places/of_o5"],
+      [-3.6, -11, "靠窗的沙發", "Window sofas", "四組沙發，上面放著毛氈娃娃，可以拿走。", "Four sets of sofas with felt dolls on them. You can take the dolls.", ""],
+      [10.2, -0.6, "溜滑梯入口", "Top of the slide", "一路溜到 6 樓。", "Goes all the way down to the 6th floor.", "places/of_o9"]
+    ] }
+  },
+  "info": {
+    "ktown": { "type": ["戶外，全遊戲最大", "Outdoors, the largest map"], "cars": ["sedan", "ev", "bus", "moto", "firetruck", "ambulance", "heli", "boat", "jetski", "g550"], "go": [["dock", "港口的渡輪", "Harbor ferry"], ["metro", "四個地鐵站", "Four metro stations"], ["airbus", "機場空橋", "Airport jet bridge"]] },
+    "drtc": { "type": ["戶外，小島", "Outdoors, an island"], "cars": ["sedan", "ev", "bus", "moto", "heli", "g550", "tomato01"], "go": [] },
+    "office": { "type": ["室內，兩層樓", "Indoors, two floors"], "cars": ["officechair"], "go": [] },
+    "lab": { "type": ["戶外加一間實驗室", "Outdoors with one building"], "cars": ["sedan", "ev", "bus", "moto"], "go": [] },
+    "dock": { "type": ["戶外，海邊", "Outdoors, seaside"], "cars": ["sedan", "ev", "moto"], "go": [["ktown", "突堤的渡輪", "Pier ferry"]] },
+    "battlefield": { "type": ["戶外", "Outdoors"], "cars": ["tank"], "go": [] },
+    "metro": { "type": ["室內，一節車廂", "Indoors, one carriage"], "cars": [], "go": [["ktown", "到站時走向車門", "Use the doors at a stop"]] },
+    "school": { "type": ["室內", "Indoors"], "cars": [], "go": [] },
+    "platform": { "type": ["室內，地下", "Indoors, underground"], "cars": [], "go": [] },
+    "bedroom": { "type": ["室內，一間房", "Indoors, one room"], "cars": [], "go": [] },
+    "airbus": { "type": ["室內，一萬公尺高空", "Indoors, at cruising altitude"], "cars": [], "go": [] },
+    "farm": { "type": ["戶外，沒有邊界", "Outdoors, no visible edge"], "cars": [], "go": [] }
+  }
+}

@@ -1,7 +1,7 @@
 /**
  * 小型 Markdown → HTML（只做 Wiki 用得到的）
  * ---------------------------------------------------------------
- * 支援：## / ### 標題、- 清單、1. 清單、表格、> 引言、**粗體**、`按鍵`、[字](網址)、[[weapons/ak]]、![說明](places/x.webp)、::clip 名稱、{{circuit}}
+ * 支援：## / ### 標題、- 清單、1. 清單、表格、> 引言、**粗體**、`按鍵`、[字](網址)、[[weapons/ak]]、![說明](places/x.webp)、::clip 名稱、{{circuit}}、{{map ktown}}
  * 原始 HTML 一律跳脫、連結只收 http(s) 和站內、圖片只收 assets/img 裡有的檔案 → 別人投稿的內容塞不進程式或外部圖片。
  */
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -16,6 +16,7 @@ export function md(src, ctx) {
       if (!L) { ctx.bad(`找不到 [[${to}]]`); return put(esc(label || to)); }
       return put(`<a href="${esc(L.href)}">${esc(label || L.name)}</a>`);
     });
+    s = s.replace(/([\u4e00-\u9fff])(\u0001(\d+)\u0001)/g, (m, c, k, i) => (/^<a[^>]*>[\w]/.test(keep[+i]) ? `${c} ${k}` : m));   // 中文後面接「K 城」這種英文開頭的名稱：空一格
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
       if (!/^https?:\/\//.test(url)) { ctx.bad(`連結只能是 http(s)：${url}`); return put(esc(label)); }
       return put(`<a href="${esc(url)}" rel="noopener nofollow">${esc(label)}</a>`);
@@ -30,7 +31,7 @@ export function md(src, ctx) {
     let m;
     if ((m = s.match(/^(#{2,4}) (.+)/))) { const n = m[1].length; out.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
     if ((m = s.match(/^::clip ([\w-]+)$/))) { out.push(ctx.clip(m[1])); continue; }
-    if ((m = s.match(/^\{\{(\w+)\}\}$/))) { out.push(ctx.block(m[1])); continue; }
+    if ((m = s.match(/^\{\{(\w+)(?: ([\w-]+))?\}\}$/))) { out.push(ctx.block(m[1], m[2])); continue; }
     if (/^!\[/.test(s)) {
       const G = [];
       for (; i < L.length && (m = L[i].match(/^!\[([^\]]*)\]\(([^)]+)\)$/)); i++) G.push(ctx.img(m[2], m[1]));

@@ -3831,6 +3831,127 @@
    "Soldiers shoot zombies too."
   ]
  ],
+ "allow": {
+  "ktown": [
+   "acid",
+   "lavarain",
+   "hail",
+   "thunder",
+   "meteor",
+   "tornado",
+   "quake",
+   "worm",
+   "flood",
+   "zombie",
+   "blood",
+   "invade",
+   "tsunami",
+   "volcano"
+  ],
+  "drtc": [
+   "acid",
+   "lavarain",
+   "hail",
+   "thunder",
+   "meteor",
+   "tornado",
+   "quake",
+   "worm",
+   "flood",
+   "zombie",
+   "blood",
+   "invade",
+   "tsunami"
+  ],
+  "office": [],
+  "lab": [
+   "acid",
+   "lavarain",
+   "hail",
+   "thunder",
+   "meteor",
+   "tornado",
+   "quake",
+   "worm",
+   "flood",
+   "roach",
+   "zombie",
+   "blood",
+   "invade"
+  ],
+  "dock": [
+   "acid",
+   "lavarain",
+   "hail",
+   "thunder",
+   "meteor",
+   "tornado",
+   "quake",
+   "worm",
+   "flood",
+   "roach",
+   "zombie",
+   "blood",
+   "invade",
+   "tsunami"
+  ],
+  "battlefield": [
+   "acid",
+   "lavarain",
+   "hail",
+   "thunder",
+   "meteor",
+   "tornado",
+   "quake",
+   "worm",
+   "roach",
+   "zombie",
+   "blood",
+   "invade"
+  ],
+  "metro": [
+   "quake",
+   "roach",
+   "zombie",
+   "blood"
+  ],
+  "school": [
+   "quake",
+   "flood",
+   "roach",
+   "zombie",
+   "blood"
+  ],
+  "platform": [
+   "quake",
+   "flood",
+   "roach",
+   "zombie",
+   "blood"
+  ],
+  "bedroom": [
+   "quake",
+   "roach"
+  ],
+  "airbus": [
+   "roach",
+   "zombie",
+   "blood"
+  ],
+  "farm": [
+   "acid",
+   "lavarain",
+   "hail",
+   "tornado",
+   "thunder",
+   "meteor",
+   "quake",
+   "worm",
+   "roach",
+   "zombie",
+   "blood"
+  ]
+ },
  "controls": {
   "main": [
    "WASD 移動   SHIFT 衝刺   SPACE 跳   C 蹲（跑步中按住 = 滑鏟）   Q 武器輪盤   E 生成   瞄準+Q/E 探頭   F 互動   1-5 槍械 / 拖拽 / 投擲 / 近戰 / 道具（再按一次換下一個）   X 透視（按住：大畫面）   R 換彈   L 改裝（點兩下：端詳手上的槍）   I 手電筒 / 雷射   K 下掛榴彈   H 挾持路人（拿著槍或刀，單人）   SHIFT+M 慢動作（</> 調速度）   P 凍結時間   +/- 縮放（點兩下：還原）   U 隱藏介面   O 動作與表情（按住）   ; 飛行模式   \" 自由鏡頭   ESC 暫停",

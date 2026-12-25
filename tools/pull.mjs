@@ -55,6 +55,7 @@ const pick = (file, name, pre = '') => {
   if (a < 0 || b < 0) throw new Error(`${file} 裡找不到 ${name}`);
   return new Function(`${pre}; ${s.slice(a, b + 3).replace(/^export /, '')} return ${name};`)();
 };
+const { ALLOW } = await import(pathToFileURL(path.join(GAME, 'src/world/disaster/catalog.js')).href);
 const GUNS = pick('src/weapons/guns.js', 'GUNS', 'const MUSKET_T = 10, SAWN_T = 2.3');
 // 9mm 手槍的數值在 settings.js 的 weapon，不在 GUNS
 const { S } = await import(pathToFileURL(path.join(GAME, 'src/core/settings.js')).href);
@@ -113,6 +114,7 @@ const out = {
   fx: Object.fromEntries(Object.keys(ZH).filter((k) => k.startsWith('item.fx.')).map((k) => [k.slice(8), T(k)])),
   weather: DIS.map((id) => ({ id, name: T(`dis.${id}.n`), short: T(`dis.${id}.s`), desc: T(`dis.${id}.d`) })),
   combos: COMBO.map((k) => T('dis.cb.' + k)).filter(Boolean),
+  allow: Object.fromEntries(MAPS.map((m) => [m, (ALLOW[m] || []).filter((d) => DIS.includes(d))])),   // 每張地圖能開哪些極端天氣
   controls: Object.fromEntries(Object.entries(CONTROLS).map(([k, v]) => [k, T(v)])),
   circuit: (old.cir || []).map((k) => ({ id: k, name: T('it.cir.' + k), desc: T(`it.cir.${k}.d`) })),
   stores: Object.entries(STORE_BRANDS).map(([kind, L]) => ({ kind, list: L.map(([n, bg, fg, sub]) => ({ n, bg, fg, sub, ad: AD_COPY[n] || null })) })),

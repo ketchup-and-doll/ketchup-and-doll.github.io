@@ -1,13 +1,15 @@
 # Circuits
-Every part is in the "Circuits" section of the item library. Place parts, connect them, add power, and you have a machine.
+Every part is in the "Circuits" section of the item library. Place parts, connect them with wire, and you have a machine.
 
 ::clip 032-circuit
 
 ## Your first circuit
 1. Load [[maps/farm]] and choose "New plot".
-2. Place a battery, a lever and a lamp.
-3. Set [[tools/drag-rope]] to copper wire. Connect the battery to the lever, and the lever to the lamp.
-4. Press `F` on the lever and the lamp turns on.
+2. Place a lever and a lamp.
+3. Set [[tools/drag-rope]] to copper wire and run it from the lever to the lamp.
+4. Press `F` on the lever and the lamp turns on. Press it again and it goes out.
+
+A lever makes its own power, so you do not need a battery. Buttons, pressure plates and sensors do the same whenever they are triggered. A battery sends power all the time and cannot be switched off.
 
 ## Wires
 | Material | Good to know |

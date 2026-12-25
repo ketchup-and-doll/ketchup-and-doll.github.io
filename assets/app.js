@@ -1,7 +1,7 @@
 /**
- * Wiki 的互動：選單格子、搜尋（/）、武器輪盤（按住 Q）、數字鍵換頁、Esc 回上一層、看大圖
+ * Wiki 的互動：選單、篩選、互動地圖、首頁輪播、目錄、搜尋（/）、武器輪盤（按住 Q）、看大圖、圖表
  * ---------------------------------------------------------------
- * 沒有這支程式網站照樣能看（格子本來就是連結），這裡只是讓它操作起來像遊戲。
+ * 沒有這支程式網站照樣能看（全部都是一般的連結和文字），這裡只加上方便的東西。
  */
 const D = document, H = D.documentElement, ROOT = H.dataset.root, L = H.dataset.l, BASE = `${ROOT}${L}/`;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
@@ -9,46 +9,125 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 let data = null;
 const load = () => (data ||= fetch(`${BASE}index.json`).then((r) => r.json()));
 const go = (u) => { location.href = BASE + u; };
-const narrow = matchMedia('(max-width:860px)');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = matchMedia('(min-width:861px)');
 const keep = (l) => { try { localStorage.setItem('kdw.l', l); } catch { /* 無痕模式 */ } };
 keep(L);
+H.classList.add('js');
 
-// ── 選單 ──────────────────────────────────────────────────
+// ── 選單（窄螢幕）─────────────────────────────────────────
 for (const a of $$('[data-lang]')) a.addEventListener('click', () => keep(a.dataset.lang));
-const mb = $('[data-menu]');
-mb?.addEventListener('click', () => { const on = $('#tabs').classList.toggle('show'); mb.setAttribute('aria-expanded', on); });
+const mb = $('[data-menu]'), tabs = $('#tabs');
+const menu = (on) => { tabs.classList.toggle('show', on); mb.setAttribute('aria-expanded', on); };
+mb.addEventListener('click', (e) => { e.stopPropagation(); menu(!tabs.classList.contains('show')); });
+D.addEventListener('click', (e) => { if (tabs.classList.contains('show') && !tabs.contains(e.target)) menu(false); });
 
-// ── 照片格子：點一下 = 選到（右邊換成它），再點一下 = 進去；窄螢幕直接進去 ──
-const side = $('#side'), tiles = $$('.u-mt');
-const pick = (t) => {
-  if (t.classList.contains('on')) return;
-  for (const x of tiles) x.classList.toggle('on', x === t);
-  side.replaceChildren($(`template[data-t="${CSS.escape(t.dataset.t)}"]`).content.cloneNode(true));
-  side.scrollTop = 0;
-  history.replaceState(null, '', '#' + t.dataset.t);
-};
-if (side) {
-  for (const t of tiles) t.addEventListener('click', (e) => {
-    if (narrow.matches || e.metaKey || e.ctrlKey || e.shiftKey || t.classList.contains('on')) return;
-    e.preventDefault();
-    pick(t);
-  });
-  const fromHash = () => { const h = location.hash.slice(1), t = h && tiles.find((x) => x.dataset.t === h); if (t) { pick(t); t.scrollIntoView({ block: 'center' }); } };
-  addEventListener('hashchange', fromHash);
-  fromHash();
+// ── 換頁：點到的那張照片長成下一頁的大圖（瀏覽器支援才有）──────
+D.addEventListener('click', (e) => {
+  const a = !still && e.target.closest('.card,.tl a'), im = a && $('.ph>img', a);
+  if (!im) return;
+  for (const x of $$('.ban>img,.ibox .ph>img')) x.style.viewTransitionName = 'none';
+  im.style.viewTransitionName = 'hero';
+});
+addEventListener('pageshow', (e) => { if (e.persisted) for (const x of $$('.ph>img,.ban>img')) x.style.viewTransitionName = ''; });
+
+// ── 分類頁的篩選：打字、點分類 ─────────────────────────────
+const flt = $('.flt');
+if (flt) {
+  flt.hidden = false;
+  const inp = $('input', flt), none = $('.none'), G = $$('.gp'), chips = $$('.chips button');
+  let g = '';
+  const run = () => {
+    const q = inp.value.trim().toLowerCase();
+    let n = 0;
+    for (const s of G) {
+      let m = 0;
+      for (const c of $$('.card', s)) { const ok = (!g || s.dataset.g === g) && (!q || c.dataset.k.includes(q)); c.hidden = !ok; m += ok; }
+      s.hidden = !m; n += m;
+    }
+    none.hidden = n > 0;
+  };
+  inp.addEventListener('input', run);
+  for (const b of chips) b.addEventListener('click', () => { g = b.dataset.g; for (const x of chips) x.classList.toggle('on', x === b); run(); });
+  run();   // 按上一頁回來的時候瀏覽器會記得打過的字
 }
-/** 方向鍵：往那個方向最近的一格 */
-function step(dx, dy) {
-  const a = $('.u-mt.on'), r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  let best = null, bd = Infinity;
-  for (const t of tiles) {
-    if (t === a) continue;
-    const q = t.getBoundingClientRect(), x = q.left + q.width / 2 - cx, y = q.top + q.height / 2 - cy;
-    if ((dx && (x * dx <= 1 || Math.abs(y) > r.height / 2)) || (dy && y * dy <= r.height / 2)) continue;
-    const d = Math.hypot(x, y) + (dy ? Math.abs(x) : 0);
-    if (d < bd) { bd = d; best = t; }
-  }
-  if (best) { pick(best); best.focus({ preventScroll: true }); best.scrollIntoView({ block: 'nearest' }); }
+
+// ── 互動地圖：編號和清單互相對應、放大、拖曳 ─────────────────
+$$('[data-pm]').forEach((el, no) => {
+  const pm = $('.pm', el), pz = $('.pz', el), ps = $('.ps', el), pins = $$('.pin', el), rows = $$('.ps li', el), how = still ? 'auto' : 'smooth';
+  let k = 1, x = 0, y = 0, from = null;
+  const put = () => {
+    const w = pm.clientWidth, h = pm.clientHeight;
+    x = Math.min(0, Math.max(w - w * k, x)); y = Math.min(0, Math.max(h - h * k, y));
+    pz.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+    pz.style.setProperty('--k', k);
+    pz.classList.toggle('in', k > 1);
+  };
+  /** 以 (cx, cy) 為中心放大到 z 倍 */
+  const zoom = (z, cx = pm.clientWidth / 2, cy = pm.clientHeight / 2) => { z = Math.max(1, Math.min(4, z)); x = cx - (cx - x) * z / k; y = cy - (cy - y) * z / k; k = z; put(); };
+  const pick = (i, by) => {
+    const y0 = by === 'list' && rows[i] ? rows[i].getBoundingClientRect().top : 0;
+    pins.forEach((p, j) => p.classList.toggle('on', j === i)); rows.forEach((r, j) => r.classList.toggle('on', j === i));
+    const p = pins[i], r = rows[i];
+    if (!p) return;
+    if (by !== 'map' && k > 1) { x = pm.clientWidth * (0.5 - parseFloat(p.style.left) / 100 * k); y = pm.clientHeight * (0.5 - parseFloat(p.style.top) / 100 * k); put(); }
+    if (by === 'list') {   // 上面那一格收起來：點到的這一格留在原地
+      const d = r.getBoundingClientRect().top - y0;
+      if (wide.matches) { ps.scrollTop += d; if (r.offsetTop + r.offsetHeight > ps.scrollTop + ps.clientHeight) ps.scrollTo({ top: r.offsetTop + r.offsetHeight - ps.clientHeight, behavior: how }); } else scrollBy({ top: d, behavior: 'instant' });
+    } else { if (wide.matches) ps.scrollTo({ top: r.offsetTop, behavior: how }); else if (by) r.scrollIntoView({ block: 'nearest', behavior: how }); }
+    if (!no && by) history.replaceState(null, '', `#${i + 1}`);
+  };
+  pins.forEach((p, i) => { p.classList.toggle('flip', parseFloat(p.style.left) > 62); p.addEventListener('click', () => pick(i, 'map')); });
+  rows.forEach((r, i) => {
+    $('button', r).addEventListener('click', () => pick(r.classList.contains('on') ? -1 : i, 'list'));
+    r.addEventListener('pointerenter', () => pins[i].classList.add('hot'));
+    r.addEventListener('pointerleave', () => pins[i].classList.remove('hot'));
+  });
+  for (const b of $$('[data-z]', el)) b.addEventListener('click', () => { const d = +b.dataset.z; if (d) zoom(k * (d > 0 ? 1.6 : 1 / 1.6)); else { k = 1; x = y = 0; put(); } });
+  pm.addEventListener('dblclick', (e) => { if (e.target.closest('button')) return; const b = pm.getBoundingClientRect(); zoom(k * 1.8, e.clientX - b.left, e.clientY - b.top); });
+  pm.addEventListener('pointerdown', (e) => { if (k > 1 && !e.target.closest('button')) { from = [e.clientX - x, e.clientY - y]; pm.setPointerCapture(e.pointerId); pz.classList.add('drag'); } });
+  pm.addEventListener('pointermove', (e) => { if (from) { x = e.clientX - from[0]; y = e.clientY - from[1]; put(); } });
+  for (const t of ['pointerup', 'pointercancel']) pm.addEventListener(t, () => { from = null; pz.classList.remove('drag'); });
+  addEventListener('resize', put);
+  const n = no ? 0 : +location.hash.slice(1);   // 網址帶 #3 = 直接選第 3 個地點
+  if (n && rows[n - 1]) { pick(n - 1); el.scrollIntoView({ block: 'center', behavior: 'instant' }); } else if (wide.matches) pick(0);
+});
+
+// ── 條目頁的目錄：標出現在看到哪一段 ─────────────────────────
+const toc = $$('.toc a');
+if (toc.length) {
+  const T = toc.map((a) => D.getElementById(a.hash.slice(1)));
+  let q = 0;
+  const mark = () => {
+    q = 0;
+    let i = -1;
+    T.forEach((h, j) => { if (h.getBoundingClientRect().top < innerHeight * 0.3) i = j; });
+    toc.forEach((a, j) => a.classList.toggle('on', j === i));
+  };
+  addEventListener('scroll', () => { q ||= requestAnimationFrame(mark); }, { passive: true });
+  mark();
+}
+
+// ── 首頁的大圖輪播 ─────────────────────────────────────────
+const S = $$('.sl img');
+if (S.length > 1) {
+  const cap = $('.hero .cap'), dots = $('.dots'), B = $$('button', dots);
+  let at = 0, tm = 0;
+  const wait = () => { clearTimeout(tm); if (!still) tm = setTimeout(() => (D.hidden ? wait() : to(at + 1)), 7000); };
+  const to = async (i) => {
+    i = (i + S.length) % S.length;
+    const im = S[i];
+    if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; }
+    try { await im.decode(); } catch { wait(); return; }   // 還沒載好就換 = 閃一下底色
+    at = i;
+    S.forEach((x, j) => x.classList.toggle('on', j === i));
+    B.forEach((x, j) => x.classList.toggle('on', j === i));
+    cap.textContent = im.dataset.n;
+    cap.href = im.dataset.h;
+    wait();
+  };
+  dots.hidden = false;
+  B.forEach((b, i) => b.addEventListener('click', () => to(i)));
+  wait();
 }
 
 // ── 彈出來的東西（一次一個）────────────────────────────────
@@ -80,11 +159,12 @@ async function search() {
       for (const w of W) { const k = n === w ? 100 : n.startsWith(w) ? 60 : n.includes(w) ? 40 : a.startsWith(w) ? 35 : a.includes(w) ? 25 : b.includes(w) ? 5 : 0; if (!k) return [0, x]; s += k; }
       return [s, x];
     }).filter((x) => x[0]).sort((x, y) => y[0] - x[0]).slice(0, 40).map((x) => x[1]);
-    ol.innerHTML = R.length ? R.map((x) => `<li><a href="${BASE}${x.u}"><span>${esc(x.n)}</span>${x.u.split('/').length > 2 ? `<small>${esc(t.sec[x.s] || '')}</small>` : ''}</a></li>`).join('') : `<li><p>${esc(t.none)}</p></li>`;
+    ol.innerHTML = R.length ? R.map((x) => `<li><a href="${BASE}${x.u}"><span class="th">${x.i ? `<img src="${ROOT}assets/${x.i}" alt="" loading="lazy">` : ''}</span><span>${esc(x.n)}</span>${x.u.split('/').length > 2 ? `<small>${esc(t.sec[x.s] || '')}</small>` : ''}</a></li>`).join('') : `<li><p>${esc(t.none)}</p></li>`;
     mark();
   };
   inp.addEventListener('input', run);
   el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('.top button')) hide(); });
+  ol.addEventListener('pointermove', (e) => { const A = $$('a', ol), i = A.indexOf(e.target.closest('a')); if (i >= 0 && i !== at) { at = i; A.forEach((a, k) => a.classList.toggle('on', k === at)); } });
   show(el, (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + R.length) % (R.length || 1); mark(); }
     else if (e.key === 'Enter' && !e.isComposing && e.target === inp && R[at]) { e.preventDefault(); go(R[at].u); }
@@ -262,26 +342,12 @@ for (const w of $$('[data-tgt]')) {
   draw();
 }
 
-// ── 主選單的槍：點下去開一槍再換頁 ─────────────────────────
-for (const a of $$('.guns a')) a.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  e.preventDefault();
-  a.classList.add('fire');
-  setTimeout(() => { location.href = a.href; }, 130);
-});
-addEventListener('pageshow', () => { for (const a of $$('.fire')) a.classList.remove('fire'); });
-
 // ── 鍵盤 ──────────────────────────────────────────────────
-const SECS = ['maps', 'scen', 'weapons', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'controls', 'history'];
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (pop) { wheelOn = false; hide(); } else if ($('#tabs.show')) mb.click(); else if (H.dataset.up) location.href = H.dataset.up;
-    return;
-  }
+  if (e.key === 'Escape') { if (pop) { wheelOn = false; hide(); } else if (tabs.classList.contains('show')) { menu(false); mb.focus(); } return; }
   if (pop) { pop.onKey?.(e); return; }
-  if (e.metaKey || e.ctrlKey || e.altKey || (/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName) && e.target.type !== 'range') || (e.target.type === 'range' && /^Arrow/.test(e.key))) return;
-  if (e.key === '/') { e.preventDefault(); search(); } else if (e.code === 'KeyQ') { if (!e.repeat) wheel(true); } else if (/^Digit\d$/.test(e.code)) go(SECS[(+e.code[5] + 9) % 10] + '/');
-  else if (side && !narrow.matches && /^Arrow/.test(e.key)) { e.preventDefault(); step((e.key === 'ArrowRight') - (e.key === 'ArrowLeft'), (e.key === 'ArrowDown') - (e.key === 'ArrowUp')); }
+  if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName)) return;
+  if (e.key === '/') { e.preventDefault(); search(); } else if (e.code === 'KeyQ' && !e.repeat) wheel(true);
 });
 // 放開 Q：有指到就過去，沒有就收起來
 addEventListener('keyup', (e) => { if (e.code !== 'KeyQ') return; if (pop?.wheel ? pop.wheel.held : wheelOn) { if (!pop?.wheel?.take()) shut(); } });

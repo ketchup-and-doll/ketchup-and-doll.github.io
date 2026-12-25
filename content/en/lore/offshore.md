@@ -1,10 +1,12 @@
 # The islands and K Town
 The islands in [[scen/mattle]] are more than a battle royale map. The walls, the papers on the tables and the stranded ship all tell the same story: someone is getting ready to attack [[maps/ktown]].
 ## The selection
-The islands belong to an armed group. The battle royale is their knockout tournament, and it picks their mercenaries. The last one standing gets a tomato hood.
+The islands belong to an armed group. The battle royale is their knockout tournament, and it picks their mercenaries.
 ![Recruitment poster](lore/poster.webp)
 ![Rules of the selection](lore/rules.webp)
-The first four games already have a winner. Game five is under way. The last rule says that after five hoods, K Town is next. The one you play in is game five.
+The first four games already have a winner. Game five is under way. The last rule says that after five tomato hoods, K Town is next. The one you play in is game five, so they are almost ready.
+
+The hood is only part of the story on the posters. Winning a match does not give you one.
 ![Tournament bracket](lore/cup.webp)
 ## The attack plan
 There are several hand-drawn maps of K Town on the islands, with three routes:
