@@ -25,7 +25,7 @@ With "Realistic emergency calls" on, help drives over from its own station inste
 - The phone's Map app works in 2D and 3D, and can show floors inside buildings. See [[guide/phone]].
 - If your device is low on memory, turn on "Fog Town mode". Fog covers the distance.
 - Someone on the islands is drawing maps of this city. See [[lore/offshore]].
-- To see the city half built, visit [[lore/wip]].
+- Construction photos are in [[lore/wip]].
 - There are quite a few urban legends here. The ones already found are in [[lore/eggs]], and the signs and shops are in [[lore/stores]].
 
 ## drtc

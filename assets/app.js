@@ -262,6 +262,44 @@ function shut() { wheelOn = false; if (pop?.wheel) hide(); }
 for (const b of $$('[data-search]')) b.addEventListener('click', search);
 for (const b of $$('[data-wheel]')) b.addEventListener('click', () => wheel(false));
 
+// ── 版本對照：兩張圖疊在一起，拖中間的線 ───────────────────────
+for (const w of $$('[data-cmp]')) {
+  const box = $('.cs', w), bar = $('i', box), [ib, ia] = $$('img', box), st = { p: 'bones', a: '010', b: 'new' };
+  let n = 0;
+  const put = (x) => { x = Math.max(0, Math.min(100, x)); box.style.setProperty('--x', `${x}%`); bar.setAttribute('aria-valuenow', Math.round(x)); };
+  const at = (e) => { const b = box.getBoundingClientRect(); put((e.clientX - b.left) / b.width * 100); };
+  const btn = (s) => $(`[data-s="${s}"] [data-k="${st[s]}"]`, w);
+  /** 兩張都載好才一起換，不會閃一下空的 */
+  const draw = async () => {
+    const k = ++n, A = new Image(), B = new Image();
+    for (const g of $$('[data-s]', w)) for (const b of $$('button', g)) { const on = b.dataset.k === st[g.dataset.s]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+    A.src = `${w.dataset.cmp}${st.p}-${st.a}.webp`; B.src = `${w.dataset.cmp}${st.p}-${st.b}.webp`;
+    await Promise.all([A.decode(), B.decode()]).catch(() => {});
+    if (k !== n) return;
+    ia.src = A.src; ib.src = B.src;
+    ia.alt = $('.va', box).textContent = btn('a').textContent;
+    ib.alt = $('.vb', box).textContent = btn('b').textContent;
+    box.style.setProperty('--ar', btn('p').dataset.ar);
+  };
+  for (const g of $$('[data-s]', w)) g.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), s = g.dataset.s;
+    if (!b || st[s] === b.dataset.k) return;
+    const o = s === 'a' ? 'b' : 'a';
+    if (s !== 'p' && st[o] === b.dataset.k) st[o] = st[s];   // 選到另一邊正在看的版本：兩邊對調
+    st[s] = b.dataset.k;
+    if (s === 'p') put(50);
+    draw();
+  });
+  box.addEventListener('pointerdown', (e) => { if (e.button) return; box.setPointerCapture(e.pointerId); at(e); bar.focus({ preventScroll: true }); });
+  box.addEventListener('pointermove', (e) => { if (box.hasPointerCapture(e.pointerId)) at(e); });
+  box.addEventListener('dragstart', (e) => e.preventDefault());
+  bar.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -4, ArrowRight: 4, Home: -100, End: 100 }[e.key];
+    if (d) { e.preventDefault(); put(+bar.getAttribute('aria-valuenow') + d); }
+  });
+  for (const e of $$('[hidden]', w)) e.hidden = false;
+}
+
 // ── 看大圖 ────────────────────────────────────────────────
 for (const a of $$('.zoom')) a.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;

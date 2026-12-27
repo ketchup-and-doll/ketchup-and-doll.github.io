@@ -229,6 +229,22 @@ figure img,figure video{display:block;width:100%;height:auto;background:var(--na
 .shots .clip{margin-top:0}
 .clip{position:relative}
 
+/* ── 版本對照（拖線）：底色 = 圖的底色，直幅的圖旁邊不會有框 ── */
+.cmp{margin-top:16px;max-width:none}
+.cs{--x:50%;position:relative;width:min(100%,min(74vh,760px)*(var(--ar)));aspect-ratio:var(--ar);margin:12px auto;background:#101113;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cs .a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cs span{position:absolute;top:0;padding:4px 10px;font:700 13px var(--mono);pointer-events:none}
+.cs .va{left:0;background:var(--ink);color:var(--nav)}
+.cs .vb{right:0;background:var(--red)}
+.cs i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ink)}
+.cs i::after{content:'';position:absolute;top:50%;left:50%;width:14px;height:44px;transform:translate(-50%,-50%);background:var(--ink)}
+.cs i:focus{outline:0}
+.cs i:focus-visible::after{outline:2px solid var(--red);outline-offset:2px}
+.cv{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px}
+.vs{display:flex;align-items:center;gap:12px;min-width:0}
+.vs>b{flex:none;min-width:38px;font-size:14px;color:var(--dim)}
+
 /* ── 圖表（tools/charts.mjs）：紅 = 這把 / 開鏡、白 = 腰射、灰 = 其他槍 ── */
 :root{--hot:#e5484d;--gone:#5a5f66}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:12px;max-width:none}

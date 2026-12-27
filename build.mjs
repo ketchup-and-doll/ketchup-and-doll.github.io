@@ -212,11 +212,22 @@ function placeMap(id, l, R) {
   return `<div class="pmap${h > w * 1.1 ? ' tall' : ''}" data-pm><div class="pm" style="aspect-ratio:${w}/${h}"><div class="pz"><img src="${R}assets/img/${M.img}.webp" alt="" width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async">${M.pins.map((p, n) => `<button type="button" class="pin" data-i="${n}" style="left:${((p[0] - x0) / w * 100).toFixed(2)}%;top:${((p[1] - z0) / h * 100).toFixed(2)}%" aria-label="${n + 1} ${esc(p[2 + i])}"><i>${M.tags?.[n] || n + 1}</i><span>${esc(p[2 + i])}</span></button>`).join('')}</div><div class="zb"><button type="button" data-z="1" aria-label="${u.zin}">+</button><button type="button" data-z="-1" aria-label="${u.zout}">-</button><button type="button" data-z="0">${u.zfit}</button></div></div>
 <ol class="ps">${M.pins.map((p, n) => `<li data-i="${n}"><button type="button"><i>${M.tags?.[n] || n + 1}</i><b>${esc(p[2 + i])}</b></button><div class="pd">${p[6] ? `<img src="${R}assets/img/${p[6]}.webp" alt="" width="960" height="600" loading="lazy" decoding="async">` : ''}<p>${esc(p[4 + i])}</p>${p[7] ? `<a href="${R}${l}/${p[7]}/">${esc(nameOf(...p[7].split('/'), l))}</a>` : ''}</div></li>`).join('')}</ol></div><p class="cap">${u.maphint}</p>`;
 }
+/** 骨架 / 內臟的版本對照：同一個鏡頭的兩個版本疊在一起，拖中間的線（assets/app.js）。圖 = guide/anat/部位-版本.webp */
+const ANAT = { v: [['010', '0.1.0'], ['012', '0.1.2'], ['013', '0.1.3'], ['new', ['新版', 'New']]], p: [['bones', '骨架', 'Skeleton', '5/8'], ['bonesb', '骨架背面', 'Skeleton, back', '5/8'], ['skull', '頭骨', 'Skull', '1'], ['cage', '胸廓', 'Rib cage', '1'], ['pelvis', '骨盆', 'Pelvis', '1'], ['animalb', '動物骨架', 'Animal skeleton', '3/2'], ['all', '上半身', 'Upper body', '1'], ['organs', '內臟', 'Organs', '1'], ['brain', '腦', 'Brain', '1'], ['vess', '血管和神經', 'Vessels and nerves', '5/8'], ['animal', '動物全身', 'Whole animal', '3/2']] };
+function anatomy(l, R) {
+  const V = ANAT.v.map(([k, n]) => [k, Array.isArray(n) ? n[li(l)] : n]), z = l === 'zh', at = `${R}assets/img/guide/anat/`, [p0] = ANAT.p, bt = (k, n, on, x = '') => `<button type="button" data-k="${k}"${on ? ' class="on"' : ''} aria-pressed="${on}"${x}>${esc(n)}</button>`;
+  for (const [p] of ANAT.p) for (const [v] of V) if (!has(`img/guide/anat/${p}-${v}.webp`)) bad.push(`沒有圖片 guide/anat/${p}-${v}`);
+  const side = (s, t, k) => `<div class="vs"><b>${t}</b><div class="chips" data-s="${s}">${V.map(([v, n]) => bt(v, n, v === k)).join('')}</div></div>`;
+  return `<div class="cmp" data-cmp="${at}"><div class="chips" data-s="p" hidden>${ANAT.p.map((p, i) => bt(p[0], p[1 + li(l)], !i, ` data-ar="${p[3]}"`)).join('')}</div>
+<div class="cv" hidden>${side('a', z ? '左邊' : 'Left', '010')}${side('b', z ? '右邊' : 'Right', 'new')}</div>
+<div class="cs" style="--ar:${p0[3]}"><img src="${at}${p0[0]}-new.webp" alt="${z ? '新版' : 'New'}" decoding="async"><img class="a" src="${at}${p0[0]}-010.webp" alt="0.1.0" decoding="async"><span class="va">0.1.0</span><span class="vb">${V[3][1]}</span><i role="slider" tabindex="0" aria-label="${z ? '拖動比較兩個版本' : 'Drag to compare two versions'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></i></div></div>`;
+}
 /** 會爆的武器：炸藥量（公斤 TNT），照 explosion.js / grenade.js / drone.js / launcher.js */
 const HG = [['手榴彈', 'Hand grenade'], 0.25, 'main'];
 const TNT = { grenade: [[['手榴彈', 'Hand grenade'], 0.25, 'hot']], c4: [[['C4 一塊', 'One block of C4'], 0.75, 'hot'], HG], drone: [[['自殺無人機', 'Kamikaze drone'], 1, 'hot'], HG], rocket: [[['無後座力炮', 'Recoilless'], 0.9, 'hot'], [['反坦克', 'Anti-tank'], 0.6, 'mid'], HG], missile: [[['地獄火', 'Hellfire'], 3.6, 'hot'], [['常規', 'Standard'], 2.4, 'mid'], HG], rccar: [[['炸彈套件', 'Bomb kit'], 0.6, 'hot'], HG] };
 const wN = (l) => (w) => nm(w.name, l), wH = (l, R) => (w) => `${R}${l}/weapons/${w.id}/`;
 const BLOCK = {
+  anatomy,
   ballistics: (l, R) => compare(G.weapons, l, (w) => nm(w.name, l), (w) => `${R}${l}/weapons/${w.id}/`),
   stores: (l) => G.stores.map((s) => `<h3>${esc(nm(KIND[s.kind], l))}</h3><div class="signs">${s.list.map((x) => `<figure>${sign(x)}${x.ad ? `<figcaption><b>${esc(x.ad[0])}</b><small>${esc(x.ad[1])}</small></figcaption>` : ''}</figure>`).join('')}</div>`).join(''),
   ads: () => `<div class="signs">${G.ads.map((x) => `<figure>${sign({ ...x, sub: x.head })}<figcaption><small>${esc(x.line)}</small></figcaption></figure>`).join('')}</div>`,
