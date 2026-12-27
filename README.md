@@ -18,7 +18,7 @@ node serve.mjs     本機看：http://localhost:8090
 | 配件 | `content/zh/attachments.md`、`content/en/attachments.md`，照片在 `assets/img/attachments/`（`id-old.webp` = 以前的樣子）。效果的數字由 `tools/pull.mjs` 從遊戲算，哪一版加入寫在 `build.mjs` 的 `SINCE` |
 | Tier list | 不用改，照上面的條目自動產生。哪幾區可以排：`build.mjs` 的 `TIERS`；互動在 `assets/tier.js`，排名只存在看的人的瀏覽器裡 |
 | 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
-| 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`）|
+| 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`；施工現場圖集在 `lore/wip/`，「身體與傷勢」的三代對照圖在 `assets/img/guide/anat/`）|
 | 槍的圖表 | `tools/charts.mjs`（數字由 `tools/pull.mjs` 從遊戲抓，不用手改）|
 | 互動地圖的地點（編號、說明、照片） | `data/places.json`，俯視圖在 `assets/img/maps/top/` |
 | 版本歷史的圖、短片 | `data/history.json` + `assets/img/history/`、`assets/clips/` |

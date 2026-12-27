@@ -25,6 +25,7 @@ With "Realistic emergency calls" on, help drives over from its own station inste
 - The phone's Map app works in 2D and 3D, and can show floors inside buildings. See [[guide/phone]].
 - If your device is low on memory, turn on "Fog Town mode". Fog covers the distance.
 - Someone on the islands is drawing maps of this city. See [[lore/offshore]].
+- To see the city half built, visit [[lore/wip]].
 - There are quite a few urban legends here. The ones already found are in [[lore/eggs]], and the signs and shops are in [[lore/stores]].
 
 ## drtc
@@ -51,6 +52,7 @@ Park in a grid slot to get ready. Race the AI or the clock. The route changes ev
 ### Good to know
 - Something looks familiar from the air. See [[lore/eggs]].
 - The outer edge of the island is a beach, and you can drive all the way around it.
+- The original plan and construction photos are in [[lore/wip]].
 
 ## office
 The tower stands in downtown [[maps/ktown]], and the windows look out over the whole city. Almost everything you see on the two floors can be picked up or broken.

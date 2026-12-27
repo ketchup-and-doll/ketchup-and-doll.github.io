@@ -61,7 +61,7 @@ const COVER = { maps: 'places/kt_plaza', scen: 'maps/big/cqb', weapons: 'weapons
 /** 玩法頁的順序跟縮圖 */
 const GUIDES = { start: 'maps/lab', body: 'places/xray', firstaid: 'weapons/aed', survival: 'places/police', multiplayer: 'history/0.2.1-room', phone: 'places/phone', circuit: 'clips/032-circuit', mods: 'maps/dklab', account: 'places/people', ballistics: 'maps/range' };
 /** 世界觀頁（同玩法頁：content/<語言>/lore/<id>.md）*/
-const LORE = { uma: 'lore/camp', news: 'lore/tower', offshore: 'lore/ship', hospital: 'lore/well', stores: 'maps/heist', eggs: 'maps/ktown' };
+const LORE = { uma: 'lore/camp', news: 'lore/tower', offshore: 'lore/ship', hospital: 'lore/well', stores: 'maps/heist', eggs: 'maps/ktown', wip: 'lore/wip/first' };
 /** 支持者的分區（12-25 開發者要求：特權分類寫在這裡；其他頁面還是不寫）*/
 const SUPP = { overview: 'supporter/gun2', terminal: 'supporter/steve', disasters: 'weather/tornado', launcher: 'supporter/gun1', fireworks: 'supporter/fw_px', style: 'supporter/edance', modes: 'maps/ktown' };
 const DOCS = { guide: GUIDES, lore: LORE, supporter: SUPP };
