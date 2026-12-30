@@ -7,6 +7,12 @@ Most players get stuck here.
 ## The living statue
 A bronze statue dances in the middle of the roundabout on K Town's small island. Turn your back on it for a moment and look again. It has changed its pose, and it is facing you.
 ![The statue in the roundabout](places/statue.webp)
+## Just a lowpoly game for fun
+The base of the same statue has a bronze plaque on the front and another on the back. Both read "JUST A LOWPOLY GAME FOR FUN".
+![The plaque under the statue](lore/egg_plaque.webp)
+It is an inside joke from the KAD Discord. A player was seriously arguing that a rocket should go straight through a person and only explode on hard surfaces. [[lore/author|17han5]] replied with this one line. It later ended up on the statue, and it turns up elsewhere in the game too.
+![Where the line comes from](lore/lowpoly_discord.webp)
+![The quote version](lore/lowpoly_quote.webp)
 ## The well behind the hospital
 Bubbling green liquid and a steel door with a keypad. See [[lore/hospital]].
 ![The well behind the hospital](lore/well.webp)

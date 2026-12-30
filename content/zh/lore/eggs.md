@@ -7,6 +7,12 @@
 ## 活著的雕像
 K 城小島的圓環中央，有一座跳舞的銅像。背對它一會兒再回頭，它會換一個姿勢，而且面向你。
 ![圓環中央的銅像](places/statue.webp)
+## Just a lowpoly game for fun
+同一座銅像的台座上掛著銅牌，前後各一塊，刻著「JUST A LOWPOLY GAME FOR FUN」。
+![銅像底下的牌子](lore/egg_plaque.webp)
+這是 KAD Discord 的內部梗。有玩家認真討論火箭彈打到人應該直接貫穿、碰到硬的東西才爆炸，[[lore/author|17han5]] 只回了這一句。後來它就被刻在銅像底下，遊戲裡還有別的地方也找得到。
+![這句話的出處](lore/lowpoly_discord.webp)
+![做成名言的版本](lore/lowpoly_quote.webp)
 ## 醫院後面的水井
 冒泡的綠色液體，和一扇有密碼盤的鐵門。看[[lore/hospital]]。
 ![醫院後面的水井](lore/well.webp)
