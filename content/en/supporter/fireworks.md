@@ -20,5 +20,10 @@ You can use both together.
 | Crackle | A string of tiny blasts |
 | Thump | A low note from far away |
 | Pop | A bottle cap |
+## The end of the New Year show
+In the show from [[events/newyear-2027]], supporters got an extra part: drones wrote "And thank you for Support !", followed by the biggest burst of the night.
+
+![And thank you for Support !](events/ny_fin1.webp)
+![The last burst](events/ny_fin2.webp)
 
 How to use them, with the thrust and fuse numbers, is in [[weapons/firework]].

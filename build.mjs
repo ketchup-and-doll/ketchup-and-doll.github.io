@@ -21,7 +21,7 @@ const has = (f) => fs.existsSync(path.join(HERE, 'assets', f));
 // ── 介面文字 ──────────────────────────────────────────────
 const UI = {
   zh: {
-    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', lore: '世界觀', supporter: '支持者', controls: '操作', history: '版本歷史', after: '打中之後', diff: '裝上去差多少', brk: '打它會怎樣', free: '人人可用', suponly: '支持者', top: '極速', kmh: '公里 / 時', stall: '失速', brake: '煞車', cmp: '跟其他載具比', cmpS: '極速（公里 / 時）', cmpM: '重量（公噸）', cmpN: '紅色是這一台。',
+    html: 'zh-Hant', wiki: 'Ketchup and Doll Wiki', play: '玩遊戲', maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '極端天氣', guide: '玩法', lore: '世界觀', events: '活動', supporter: '支持者', controls: '操作', history: '版本歷史', after: '打中之後', diff: '裝上去差多少', brk: '打它會怎樣', free: '人人可用', suponly: '支持者', top: '極速', kmh: '公里 / 時', stall: '失速', brake: '煞車', cmp: '跟其他載具比', cmpS: '極速（公里 / 時）', cmpM: '重量（公噸）', cmpN: '紅色是這一台。',
     contribute: '投稿與修正', home: '首頁', menu: '選單', close: '關閉', search: '搜尋', wheel: '武器輪盤', hold: '按住 Q', other: 'English', open: '開啟頁面', edit: '編輯這一頁', next: '下一個', prev: '上一個', none: '找不到。換個字試試。', hint: '輸入名稱，Enter 開啟',
     mag: '彈匣', rpm: '射速', rpmU: '發 / 分', mode: '擊發', auto: '全自動', semi: '半自動', reload: '換彈', sec: '秒', perShell: '秒 / 發', v: '初速', vU: '公尺 / 秒', pen: '穿透', penU: '公分', pellets: '彈丸', rounds: '發', kick: '每發槍口上揚', ads: '舉槍瞄準',
     weight: '重量', material: '材質', hit: '重擊', cut: '開槍 / 刀割', fire: '遇火', people: '對人', cars: '對車', none1: '沒反應', stats: '數值', kinds: '種類', att: '可用配件', kits: '套件', gear: '車頭設備', wheels: '輪框', drive: '駕駛操作', same: '更多', combos: '互相影響', combosT: '兩種極端天氣同時發生時，會互相影響：',
@@ -32,7 +32,7 @@ const UI = {
     tier: { name: 'Tier list', title: '{s} Tier list', my: '我的{s} Tier list', q: '「{n}」你排哪一級？', all: '把{s}從 S 排到 F', go: '開始排', see: '看我的排名', put: '拖曳到上面的等級，或是點一張再選等級。用鍵盤的話，選到之後按 S、A、B、C、D、F。排好的可以存成圖片分享。', pool: '還沒排的', done: '全部排完了', img: '存成圖片', reset: '全部重來', undo: '復原', out: '移出', pick: '這張放哪一級？', ttl: '標題', save: '儲存圖片', share: '分享', copy: '複製圖片', copied: '複製好了', first: '先排至少一個', js: '這一頁需要開啟 JavaScript。' },
   },
   en: {
-    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', lore: 'Lore', supporter: 'Supporter', controls: 'Controls', history: 'Version history', after: 'When it hits', diff: 'Before and after', brk: 'What damage does to it', free: 'Everyone', suponly: 'Supporters', top: 'Top speed', kmh: 'km/h', stall: 'Stall speed', brake: 'Braking', cmp: 'Compared with the rest', cmpS: 'Top speed (km/h)', cmpM: 'Weight (tonnes)', cmpN: 'This one is in red.',
+    html: 'en', wiki: 'Ketchup and Doll Wiki', play: 'Play the game', maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Items & tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Extreme weather', guide: 'Guides', lore: 'Lore', events: 'Events', supporter: 'Supporter', controls: 'Controls', history: 'Version history', after: 'When it hits', diff: 'Before and after', brk: 'What damage does to it', free: 'Everyone', suponly: 'Supporters', top: 'Top speed', kmh: 'km/h', stall: 'Stall speed', brake: 'Braking', cmp: 'Compared with the rest', cmpS: 'Top speed (km/h)', cmpM: 'Weight (tonnes)', cmpN: 'This one is in red.',
     contribute: 'Contribute', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', wheel: 'Weapon wheel', hold: 'Hold Q', other: '中文', open: 'Open page', edit: 'Edit this page', next: 'Next', prev: 'Previous', none: 'Nothing found. Try another word.', hint: 'Type a name, Enter to open',
     mag: 'Magazine', rpm: 'Fire rate', rpmU: 'rpm', mode: 'Action', auto: 'Automatic', semi: 'Semi-auto', reload: 'Reload', sec: 's', perShell: 's / shell', v: 'Velocity', vU: 'm/s', pen: 'Penetration', penU: 'cm', pellets: 'Pellets', rounds: 'rounds', kick: 'Muzzle rise per shot', ads: 'Aim time',
     weight: 'Weight', material: 'Material', hit: 'Hit hard', cut: 'Shot or cut', fire: 'In fire', people: 'On people', cars: 'On cars', none1: 'Nothing', stats: 'Stats', kinds: 'Types', att: 'Attachments', kits: 'Kits', gear: 'Front gear', wheels: 'Wheels', drive: 'Driving', same: 'More', combos: 'Combinations', combosT: 'Two kinds of extreme weather at once affect each other:',
@@ -43,33 +43,35 @@ const UI = {
     tier: { name: 'Tier list', title: '{s} tier list', my: 'My {s} tier list', q: '{n}: which tier?', all: 'Rank {s} from S to F', go: 'Start ranking', see: 'See my list', put: 'Drag a picture into a tier, or tap one and choose its tier. On a keyboard, focus a picture and press S, A, B, C, D or F. When you are done, save the list as an image and share it.', pool: 'Not ranked yet', done: 'Everything is ranked', img: 'Save as image', reset: 'Start over', undo: 'Undo', out: 'Remove', pick: 'Which tier?', ttl: 'Title', save: 'Save image', share: 'Share', copy: 'Copy image', copied: 'Copied', first: 'Rank at least one first', js: 'This page needs JavaScript.' },
   },
 };
-const SECS = ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'supporter', 'controls', 'history'];
+const SECS = ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather', 'guide', 'lore', 'events', 'supporter', 'controls', 'history'];
 /** 上方導覽列放不下的分區：配件算在「武器」底下（頁尾、搜尋、首頁都找得到）*/
 const UNDER = { attachments: 'weapons' };
 /** 可以排 Tier list 的分區 */
 const TIERS = ['maps', 'weapons', 'attachments', 'vehicles', 'history'], RANKS = ['S', 'A', 'B', 'C', 'D', 'F'];
 /** 上方導覽列的短名稱、首頁卡片的一句話和照片 */
 const NAV = {
-  zh: { maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '天氣', guide: '玩法', lore: '世界觀', supporter: 'Supporter', controls: '操作', history: '版本' },
-  en: { maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Weather', guide: 'Guides', lore: 'Lore', supporter: 'Supporter', controls: 'Controls', history: 'Versions' },
+  zh: { maps: '地圖', scen: '情境', weapons: '武器', attachments: '配件', tools: '道具', vehicles: '載具', items: '物品', weather: '天氣', guide: '玩法', lore: '世界觀', events: '活動', supporter: 'Supporter', controls: '操作', history: '版本' },
+  en: { maps: 'Maps', scen: 'Scenarios', weapons: 'Weapons', attachments: 'Attachments', tools: 'Tools', vehicles: 'Vehicles', items: 'Objects', weather: 'Weather', guide: 'Guides', lore: 'Lore', events: 'Events', supporter: 'Supporter', controls: 'Controls', history: 'Versions' },
 };
 const LINE = {
-  zh: { maps: '每張圖有哪些設施、能玩什麼', scen: '有規則、有任務、有結局', weapons: '數值、配件和彈道圖表', attachments: '效果、裝得上的槍、以前的樣子', vehicles: '地上跑的、水上漂的、天上飛的', tools: '急救、繩索、封鎖線', items: '丟得動、砸得爛的東西', weather: '一支手機就能開的災難', guide: '從第一局到蓋電路', lore: '新聞、群島和都市傳說', supporter: '指令、限定配備和更多天災', controls: '每一種操作的按鍵', history: '每一版改了什麼' },
-  en: { maps: 'What each map has and what to do there', scen: 'Rules, goals and endings', weapons: 'Stats, attachments and ballistics', attachments: 'Effects, fitting guns and old looks', vehicles: 'On land, on water and in the air', tools: 'First aid, ropes and barrier tape', items: 'Things to throw and break', weather: 'Disasters you start from a phone', guide: 'From your first game to circuits', lore: 'News, islands and urban legends', supporter: 'Commands, exclusive gear, more disasters', controls: 'Every key for every vehicle', history: 'What changed in each version' },
+  zh: { maps: '每張圖有哪些設施、能玩什麼', scen: '有規則、有任務、有結局', weapons: '數值、配件和彈道圖表', attachments: '效果、裝得上的槍、以前的樣子', vehicles: '地上跑的、水上漂的、天上飛的', tools: '急救、繩索、封鎖線', items: '丟得動、砸得爛的東西', weather: '一支手機就能開的災難', guide: '從第一局到蓋電路', lore: '新聞、群島和都市傳說', events: '節日、紀念服飾和小事故', supporter: '指令、限定配備和更多天災', controls: '每一種操作的按鍵', history: '每一版改了什麼' },
+  en: { maps: 'What each map has and what to do there', scen: 'Rules, goals and endings', weapons: 'Stats, attachments and ballistics', attachments: 'Effects, fitting guns and old looks', vehicles: 'On land, on water and in the air', tools: 'First aid, ropes and barrier tape', items: 'Things to throw and break', weather: 'Disasters you start from a phone', guide: 'From your first game to circuits', lore: 'News, islands and urban legends', events: 'Holidays, keepsakes and one mishap', supporter: 'Commands, exclusive gear, more disasters', controls: 'Every key for every vehicle', history: 'What changed in each version' },
 };
-const COVER = { maps: 'places/kt_plaza', scen: 'maps/big/cqb', weapons: 'weapons/ak', attachments: 'attachments/prism', vehicles: 'vehicles/firetruck', tools: 'weapons/keepout', items: 'items/crate', weather: 'weather/tornado', guide: 'places/xray', lore: 'lore/ship', supporter: 'supporter/steve', controls: 'maps/lab', history: 'history/' + G.version };
+const COVER = { maps: 'places/kt_plaza', scen: 'maps/big/cqb', weapons: 'weapons/ak', attachments: 'attachments/prism', vehicles: 'vehicles/firetruck', tools: 'weapons/keepout', items: 'items/crate', weather: 'weather/tornado', guide: 'places/xray', lore: 'lore/ship', events: 'events/ny_2027b', supporter: 'supporter/steve', controls: 'maps/lab', history: 'history/' + G.version };
 /** 玩法頁的順序跟縮圖 */
 const GUIDES = { start: 'maps/lab', body: 'places/xray', firstaid: 'weapons/aed', survival: 'places/police', multiplayer: 'history/0.2.1-room', phone: 'places/phone', circuit: 'clips/032-circuit', mods: 'maps/dklab', account: 'places/people', ballistics: 'maps/range' };
 /** 世界觀頁（同玩法頁：content/<語言>/lore/<id>.md）*/
 const LORE = { uma: 'lore/camp', news: 'lore/tower', offshore: 'lore/ship', hospital: 'lore/well', stores: 'maps/heist', eggs: 'maps/ktown', wip: 'lore/wip/first', author: 'lore/author' };
+/** 辦過的活動（照時間排，新的加在最後；圖在 assets/img/events/）*/
+const EVENTS = { 'halloween-2026': 'events/hw_menu', 'discord-1000': 'events/dc1000', 'xmas-2026': 'events/xmas_ktown', 'accounts-2000': 'events/cape2000', 'newyear-2027': 'events/ny_2027b' };
 /** 支持者的分區（12-25 開發者要求：特權分類寫在這裡；其他頁面還是不寫）*/
 const SUPP = { overview: 'supporter/gun2', terminal: 'supporter/steve', disasters: 'weather/tornado', launcher: 'supporter/gun1', fireworks: 'supporter/fw_px', style: 'supporter/edance', modes: 'maps/ktown' };
-const DOCS = { guide: GUIDES, lore: LORE, supporter: SUPP };
+const DOCS = { guide: GUIDES, lore: LORE, events: EVENTS, supporter: SUPP };
 
 // ── 內容 ──────────────────────────────────────────────────
 const content = {};
 for (const l of LANGS) {
-  content[l] = { guide: {}, lore: {}, supporter: {} };
+  content[l] = { guide: {}, lore: {}, events: {}, supporter: {} };
   for (const s of ['maps', 'scen', 'weapons', 'attachments', 'tools', 'vehicles', 'items', 'weather']) content[l][s] = split(fs.readFileSync(path.join(HERE, `content/${l}/${s}.md`), 'utf8'));
   for (const k of Object.keys(DOCS)) for (const g of Object.keys(DOCS[k])) {
     const s = fs.readFileSync(path.join(HERE, `content/${l}/${k}/${g}.md`), 'utf8'), m = s.match(/^# (.+)\n([\s\S]*)/);
@@ -390,7 +392,7 @@ for (const l of LANGS) {
 <a class="cap" href="maps/ktown/">${esc(nameOf('maps', 'ktown', l))}</a><div class="dots" hidden>${HERO.map((m, i) => `<button type="button"${i ? '' : ' class="on"'} aria-label="${i + 1}"></button>`).join('')}</div></section>
 <div class="wrap">
 <section class="gp secs"><div class="grid four">${['maps', 'scen', 'weapons', 'vehicles'].map((s) => card({ href: `${s}/`, title: u[s], small: `${cnt(s)}`, pic: `<img src="${im(COVER[s])}" alt="" width="960" height="600">`, desc: LINE[l][s] })).join('')}</div>
-<div class="mini">${['attachments', 'tools', 'items', 'weather', 'guide', 'lore', 'supporter', 'controls', 'history'].map((s) => thumb(`${s}/`, `<img src="${im(COVER[s])}" alt="" width="160" height="100" loading="lazy">`, u[s], LINE[l][s])).join('')}</div></section>
+<div class="mini">${['attachments', 'tools', 'items', 'weather', 'guide', 'lore', 'events', 'supporter', 'controls', 'history'].map((s) => thumb(`${s}/`, `<img src="${im(COVER[s])}" alt="" width="160" height="100" loading="lazy">`, u[s], LINE[l][s])).join('')}</div></section>
 <section class="gp tour"><a class="ph" href="maps/ktown/"><img src="${im('maps/top/ktown')}" alt="${esc(nameOf('maps', 'ktown', l))}" width="1142" height="1400" loading="lazy">${PL.maps.ktown.pins.map((p) => `<i style="left:${((p[0] + 540) / 1060 * 100).toFixed(1)}%;top:${((p[1] + 540) / 1300 * 100).toFixed(1)}%"></i>`).join('')}</a>
 <div><h2>${u.ktt}</h2><p>${u.ktx.replace('{n}', PL.maps.ktown.pins.length)}</p><div class="grid">${['places/kt_beach', 'places/kt_crater', 'places/airport', 'places/kt_harbor'].map((f) => { const p = PL.maps.ktown.pins.find((x) => x[6] === f); return card({ href: `maps/ktown/#${PL.maps.ktown.pins.indexOf(p) + 1}`, title: p[2 + li(l)], pic: `<img src="${im(f)}" alt="" width="960" height="600" loading="lazy">` }); }).join('')}</div><a class="btn go" href="maps/ktown/">${u.ktb}</a></div></section>
 <section class="gp"><h2>${u.newt}</h2><div class="grid four">${['start', 'body', 'firstaid', 'multiplayer'].map((g) => card(doc('guide', g, R))).join('')}</div></section>

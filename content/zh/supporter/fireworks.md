@@ -20,5 +20,10 @@
 | 劈啪 | 一連串小爆炸 |
 | 悶響 | 很遠的地方傳來的低音 |
 | 啵 | 像開瓶蓋 |
+## 跨年煙火秀的結尾
+[[events/newyear-2027]]的煙火秀，支持者會多看到一段：無人機寫下「And thank you for Support !」，接著是全場最大的一發。
+
+![And thank you for Support !](events/ny_fin1.webp)
+![最後一發](events/ny_fin2.webp)
 
 基本玩法、推力和引信的數字都在[[weapons/firework]]。

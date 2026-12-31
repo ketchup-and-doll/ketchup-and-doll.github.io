@@ -507,7 +507,8 @@ figcaption{padding:9px 12px;background:var(--row);font-size:13px;line-height:1.5
 .tshot>div>div{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:12px}
 
 /* ── 窄一點的螢幕：導覽列收進選單 ── */
-@media (max-width:1360px){.top .bar{gap:12px}.top nav a{padding:0 8px;font-size:13.5px}.act .find{min-width:96px}}
+@media (max-width:1500px){.top .bar{gap:12px}.top nav a{padding:0 8px;font-size:13.5px}.act .find{min-width:96px}}
+@media (max-width:1360px){.top nav a{padding:0 6px;font-size:13px}.act{gap:4px}.act .find{min-width:0}.act .find kbd{display:none}}
 @media (max-width:1240px){
   .top nav{position:absolute;left:0;right:0;top:var(--top);display:none;background:var(--nav);max-height:calc(100dvh - var(--top));overflow:auto;padding:8px 24px 24px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
   .top nav.show{display:grid}

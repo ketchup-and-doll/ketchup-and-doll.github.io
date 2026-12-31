@@ -19,6 +19,7 @@ node serve.mjs     本機看：http://localhost:8090
 | Tier list | 不用改，照上面的條目自動產生。哪幾區可以排：`build.mjs` 的 `TIERS`；互動在 `assets/tier.js`，排名只存在看的人的瀏覽器裡 |
 | 玩法頁 | `content/zh/guide/*.md`、`content/en/guide/*.md` |
 | 世界觀、彩蛋 | `content/zh/lore/*.md`、`content/en/lore/*.md`（圖在 `assets/img/lore/`；施工現場圖集在 `lore/wip/`，「身體與傷勢」拖線比較的圖在 `assets/img/guide/anat/部位-版本.webp`，部位和版本的清單是 `build.mjs` 的 `ANAT`）|
+| 活動 | `content/zh/events/*.md`、`content/en/events/*.md`，圖在 `assets/img/events/`。新活動要加進 `build.mjs` 的 `EVENTS`（照時間排）。不要寫出禮物碼或序號 |
 | 槍的圖表 | `tools/charts.mjs`（數字由 `tools/pull.mjs` 從遊戲抓，不用手改）|
 | 互動地圖的地點（編號、說明、照片） | `data/places.json`，俯視圖在 `assets/img/maps/top/` |
 | 版本歷史的圖、短片 | `data/history.json` + `assets/img/history/`、`assets/clips/` |
